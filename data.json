@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-11-30T07:00:04+09:00",
+  "updated_at": "2026-11-30T07:05:03+09:00",
   "current": {
-    "date": "2026-11-29",
-    "score": 74.1,
+    "date": "2026-11-30",
+    "score": 73.3,
     "grade": "탐욕",
-    "daily_score": 57.4,
-    "hybrid_score": 52.8,
-    "hybrid_grade": "중립",
+    "daily_score": 65.2,
+    "hybrid_score": null,
+    "hybrid_grade": null,
     "signal": "neutral",
-    "signal_label": "관망",
+    "signal_label": "관망 (탐욕 접근)",
     "realtime": true,
-    "realtime_time": "2026-11-30 06:30:11"
+    "realtime_time": "2026-11-30 07:00:12"
   },
   "nasdaq": {
     "price": 24129.5,
@@ -380,6 +380,13 @@
       "hybrid": 52.8,
       "nasdaq_close": null,
       "nasdaq_pct": null
+    },
+    {
+      "date": "2026-11-30",
+      "score": 65.2,
+      "hybrid": null,
+      "nasdaq_close": null,
+      "nasdaq_pct": null
     }
   ],
   "history_full": [
@@ -586,6 +593,10 @@
     {
       "date": "2026-11-29",
       "score": 57.4
+    },
+    {
+      "date": "2026-11-30",
+      "score": 65.2
     }
   ],
   "backtest": {
@@ -625,31 +636,31 @@
   "cnn_comparison": {
     "cnn_score": 24.9,
     "cnn_grade": "극단적 공포",
-    "our_score": 74.1,
+    "our_score": 73.3,
     "our_grade": "탐욕"
   },
   "action_detail": {
-    "action": "관망",
+    "action": "관망 (탐욕 접근)",
     "action_key": "neutral",
     "confidence": "-",
-    "reason": "FG 57, RSI 46 — 뚜렷한 방향성 없음",
+    "reason": "FG 65으로 탐욕 쪽 접근 중 — 과열 징후 모니터링",
     "proximity": {
       "buy": {
-        "fg_gap": -17.4,
+        "fg_gap": -25.2,
         "rsi_gap": -11.3,
         "pct": 12
       },
       "sell": {
-        "fg_gap": -17.6,
+        "fg_gap": -9.8,
         "rsi_gap": -28.7,
-        "pct": 0
+        "pct": 17
       }
     },
     "indicators": [
       {
         "name": "공포탐욕",
-        "value": "57.4",
-        "status": "중립"
+        "value": "65.2",
+        "status": "탐욕 접근"
       },
       {
         "name": "RSI(14)",
@@ -658,18 +669,18 @@
       },
       {
         "name": "MA이탈",
-        "value": "-0.2%",
+        "value": "-0.0%",
         "status": "정상"
       }
     ],
     "similar_history": {
-      "count": 8,
-      "win_5d": 16.7,
-      "avg_5d": -3.25,
+      "count": 6,
+      "win_5d": 40.0,
+      "avg_5d": -1.46,
       "win_10d": 0.0,
-      "avg_10d": -7.24,
+      "avg_10d": -7.53,
       "win_20d": 0.0,
-      "avg_20d": -7.86
+      "avg_20d": -6.32
     }
   },
   "signal_chart": [
@@ -927,13 +938,14 @@
       "date": "2026-11-29",
       "composite": 0.0,
       "signal": "neutral"
+    },
+    {
+      "date": "2026-11-30",
+      "composite": -12.2,
+      "signal": "neutral"
     }
   ],
   "realtime_24h": [
-    {
-      "score": 35.9,
-      "time": "07:00"
-    },
     {
       "score": 35.4,
       "time": "07:30"
@@ -1121,6 +1133,10 @@
     {
       "score": 70.7,
       "time": "06:30"
+    },
+    {
+      "score": 74.5,
+      "time": "07:00"
     }
   ],
   "shortpos": null,
@@ -1273,6 +1289,11 @@
     {
       "date": "2026-11-29",
       "index": 82,
+      "hot": false
+    },
+    {
+      "date": "2026-11-30",
+      "index": 92,
       "hot": false
     }
   ]

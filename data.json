@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T02:05:02+09:00",
+  "updated_at": "2026-11-30T02:10:03+09:00",
   "current": {
     "date": "2026-11-29",
     "score": 55.7,
@@ -18,8 +18,8 @@
     "change_pct": 2.31
   },
   "hangang": {
-    "temp": 8.8,
-    "time": "01:00",
+    "temp": 8.7,
+    "time": "02:00",
     "ymd": "20261130",
     "station": "선유"
   },
@@ -700,7 +700,7 @@
     },
     {
       "date": "2026-10-15",
-      "composite": 4.7,
+      "composite": 4.0,
       "signal": "neutral"
     },
     {
@@ -720,7 +720,7 @@
     },
     {
       "date": "2026-10-19",
-      "composite": 31.2,
+      "composite": 26.5,
       "signal": "neutral"
     },
     {
@@ -730,7 +730,7 @@
     },
     {
       "date": "2026-10-21",
-      "composite": -11.8,
+      "composite": -10.0,
       "signal": "neutral"
     },
     {
@@ -760,7 +760,7 @@
     },
     {
       "date": "2026-10-27",
-      "composite": -11.1,
+      "composite": -9.4,
       "signal": "neutral"
     },
     {
@@ -770,12 +770,12 @@
     },
     {
       "date": "2026-10-29",
-      "composite": 2.9,
+      "composite": 2.5,
       "signal": "neutral"
     },
     {
       "date": "2026-10-30",
-      "composite": 14.5,
+      "composite": 12.3,
       "signal": "neutral"
     },
     {
@@ -795,17 +795,17 @@
     },
     {
       "date": "2026-11-03",
-      "composite": 6.8,
+      "composite": 5.8,
       "signal": "neutral"
     },
     {
       "date": "2026-11-04",
-      "composite": -2.2,
+      "composite": -1.9,
       "signal": "neutral"
     },
     {
       "date": "2026-11-05",
-      "composite": 19.8,
+      "composite": 16.8,
       "signal": "weak_buy"
     },
     {
@@ -825,13 +825,13 @@
     },
     {
       "date": "2026-11-09",
-      "composite": 37.3,
+      "composite": 31.7,
       "signal": "weak_buy"
     },
     {
       "date": "2026-11-10",
-      "composite": -17.2,
-      "signal": "weak_sell"
+      "composite": -14.6,
+      "signal": "neutral"
     },
     {
       "date": "2026-11-11",
@@ -840,12 +840,12 @@
     },
     {
       "date": "2026-11-12",
-      "composite": -19.3,
+      "composite": -16.4,
       "signal": "weak_sell"
     },
     {
       "date": "2026-11-13",
-      "composite": 4.0,
+      "composite": 3.4,
       "signal": "neutral"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
       "date": "2026-11-17",
-      "composite": 8.2,
+      "composite": 7.0,
       "signal": "neutral"
     },
     {
@@ -875,12 +875,12 @@
     },
     {
       "date": "2026-11-19",
-      "composite": 12.2,
+      "composite": 10.3,
       "signal": "neutral"
     },
     {
       "date": "2026-11-20",
-      "composite": 24.8,
+      "composite": 33.0,
       "signal": "weak_buy"
     },
     {
@@ -900,17 +900,17 @@
     },
     {
       "date": "2026-11-24",
-      "composite": 6.9,
+      "composite": 5.8,
       "signal": "neutral"
     },
     {
       "date": "2026-11-25",
-      "composite": -0.6,
+      "composite": -0.5,
       "signal": "neutral"
     },
     {
       "date": "2026-11-26",
-      "composite": -31.3,
+      "composite": -26.6,
       "signal": "weak_sell"
     },
     {

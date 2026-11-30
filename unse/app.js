@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, kstDate, marketAge } from './engine.js?v=0379549f';
-import { stockCompatibility, compatLine } from './compat.js?v=0379549f';
-import { SECTOR_KO } from './zodiac.js?v=0379549f';
-import { renderShareCard } from './share.js?v=0379549f';
+import { buildFortune, kstDate, marketAge } from './engine.js?v=928f71d4';
+import { stockCompatibility, compatLine } from './compat.js?v=928f71d4';
+import { SECTOR_KO } from './zodiac.js?v=928f71d4';
+import { renderShareCard } from './share.js?v=928f71d4';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';

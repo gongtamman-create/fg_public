@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T06:35:03+09:00",
+  "updated_at": "2026-12-02T06:40:03+09:00",
   "current": {
     "date": "2026-12-01",
     "score": 65.6,
@@ -6765,30 +6765,16 @@
     }
   ],
   "shortpos": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "activity": 253,
-    "shorts": [
-      {
-        "ticker": "QQQ",
-        "count": 2
-      },
-      {
-        "ticker": "SOXX",
-        "count": 2
-      }
-    ],
+    "shorts": [],
     "longs": [
       {
         "ticker": "USO",
-        "count": 4
+        "count": 5
       }
     ],
     "trend": [
-      {
-        "date": "2026-10-18",
-        "short": 1,
-        "long": 3
-      },
       {
         "date": "2026-10-19",
         "short": 0,
@@ -6796,7 +6782,7 @@
       },
       {
         "date": "2026-10-20",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6851,7 +6837,7 @@
       },
       {
         "date": "2026-10-31",
-        "short": 2,
+        "short": 0,
         "long": 0
       },
       {
@@ -6876,7 +6862,7 @@
       },
       {
         "date": "2026-11-05",
-        "short": 1,
+        "short": 0,
         "long": 2
       },
       {
@@ -6901,7 +6887,7 @@
       },
       {
         "date": "2026-11-10",
-        "short": 1,
+        "short": 0,
         "long": 1
       },
       {
@@ -6921,7 +6907,7 @@
       },
       {
         "date": "2026-11-14",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6956,7 +6942,7 @@
       },
       {
         "date": "2026-11-21",
-        "short": 1,
+        "short": 0,
         "long": 1
       },
       {
@@ -6971,7 +6957,7 @@
       },
       {
         "date": "2026-11-24",
-        "short": 1,
+        "short": 0,
         "long": 1
       },
       {
@@ -6981,7 +6967,7 @@
       },
       {
         "date": "2026-11-26",
-        "short": 3,
+        "short": 0,
         "long": 2
       },
       {
@@ -7006,18 +6992,23 @@
       },
       {
         "date": "2026-12-01",
-        "short": 2,
+        "short": 0,
         "long": 4
+      },
+      {
+        "date": "2026-12-02",
+        "short": 0,
+        "long": 5
       }
     ],
-    "trendShortTicker": "QQQ",
+    "trendShortTicker": null,
     "trendLongTicker": "USO",
     "strength": {
-      "score": 62,
-      "share": 0.8,
-      "heatZ": 0.7,
-      "repPerPost": 3.5,
-      "ticker": "QQQ"
+      "score": 29,
+      "share": 0.0,
+      "heatZ": 0.6,
+      "repPerPost": 3.9,
+      "ticker": null
     },
     "note": "개미가 하락(숏)·상승(롱) 베팅하는 종목 — 검증된 신호 아님, 군중심리 참고용"
   },

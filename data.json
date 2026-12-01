@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-02T06:00:03+09:00",
+  "updated_at": "2026-12-02T06:05:02+09:00",
   "current": {
     "date": "2026-12-01",
-    "score": 70.9,
+    "score": 69.0,
     "grade": "탐욕",
     "daily_score": 66.6,
     "hybrid_score": 64.9,
@@ -10,11 +10,11 @@
     "signal": "neutral",
     "signal_label": "관망 (탐욕 접근)",
     "realtime": true,
-    "realtime_time": "2026-12-02 05:30:12"
+    "realtime_time": "2026-12-02 06:00:10"
   },
   "nasdaq": {
-    "price": 24801.08,
-    "change": 321.87,
+    "price": 24800.05,
+    "change": 320.84,
     "change_pct": 1.31
   },
   "hangang": {
@@ -6069,9 +6069,9 @@
     ]
   },
   "cnn_comparison": {
-    "cnn_score": 35.2,
+    "cnn_score": 35.0,
     "cnn_grade": "공포",
-    "our_score": 70.9,
+    "our_score": 69.0,
     "our_grade": "탐욕"
   },
   "action_detail": {
@@ -6572,10 +6572,6 @@
   ],
   "realtime_24h": [
     {
-      "score": 54.1,
-      "time": "06:00"
-    },
-    {
       "score": 61.3,
       "time": "06:30"
     },
@@ -6762,6 +6758,10 @@
     {
       "score": 71.4,
       "time": "05:30"
+    },
+    {
+      "score": 65.6,
+      "time": "06:00"
     }
   ],
   "shortpos": {

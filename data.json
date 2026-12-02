@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T04:05:02+09:00",
+  "updated_at": "2026-12-03T04:10:03+09:00",
   "current": {
     "date": "2026-12-02",
     "score": 54.3,
@@ -13,13 +13,13 @@
     "realtime_time": "2026-12-03 04:00:11"
   },
   "nasdaq": {
-    "price": 24722.32,
-    "change": -77.73,
-    "change_pct": -0.31
+    "price": 24743.2,
+    "change": -56.85,
+    "change_pct": -0.23
   },
   "hangang": {
-    "temp": 9.5,
-    "time": "03:00",
+    "temp": 9.4,
+    "time": "04:00",
     "ymd": "20261203",
     "station": "선유"
   },

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T00:15:03+09:00",
+  "updated_at": "2026-12-03T00:20:02+09:00",
   "current": {
     "date": "2026-12-02",
     "score": 65.1,
@@ -13,9 +13,9 @@
     "realtime_time": "2026-12-03 00:00:11"
   },
   "nasdaq": {
-    "price": 24666.55,
-    "change": -133.5,
-    "change_pct": -0.54
+    "price": 24627.57,
+    "change": -172.48,
+    "change_pct": -0.7
   },
   "hangang": {
     "temp": 9.5,

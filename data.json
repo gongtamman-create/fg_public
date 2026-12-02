@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-02T09:50:02+09:00",
+  "updated_at": "2026-12-02T09:55:04+09:00",
   "current": {
     "date": "2026-12-02",
     "score": 54.1,
     "grade": "중립",
     "daily_score": 70.0,
-    "hybrid_score": null,
-    "hybrid_grade": null,
+    "hybrid_score": 70.0,
+    "hybrid_grade": "탐욕",
     "signal": "neutral",
     "signal_label": "관망 (탐욕 접근)",
     "realtime": true,
@@ -650,7 +650,7 @@
     {
       "date": "2026-12-02",
       "score": 70.0,
-      "hybrid": null,
+      "hybrid": 70.0,
       "nasdaq_close": null,
       "nasdaq_pct": null
     }

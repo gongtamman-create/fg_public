@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T15:00:03+09:00",
+  "updated_at": "2026-12-02T15:05:03+09:00",
   "current": {
     "date": "2026-12-02",
     "score": 29.2,
@@ -10,7 +10,7 @@
     "signal": "neutral",
     "signal_label": "관망 (탐욕 접근)",
     "realtime": true,
-    "realtime_time": "2026-12-02 14:30:11"
+    "realtime_time": "2026-12-02 15:00:11"
   },
   "nasdaq": {
     "price": 24800.05,
@@ -6576,10 +6576,6 @@
   ],
   "realtime_24h": [
     {
-      "score": 47.6,
-      "time": "15:00"
-    },
-    {
       "score": 43.1,
       "time": "15:30"
     },
@@ -6766,6 +6762,10 @@
     {
       "score": 33.0,
       "time": "14:30"
+    },
+    {
+      "score": 26.6,
+      "time": "15:00"
     }
   ],
   "shortpos": {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T06:15:02+09:00",
+  "updated_at": "2026-12-04T06:20:02+09:00",
   "current": {
     "date": "2026-12-03",
     "score": 51.6,
@@ -6077,7 +6077,7 @@
     ]
   },
   "cnn_comparison": {
-    "cnn_score": 46.9,
+    "cnn_score": 47.2,
     "cnn_grade": "중립",
     "our_score": 51.6,
     "our_grade": "중립"

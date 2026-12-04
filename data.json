@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T06:35:02+09:00",
+  "updated_at": "2026-12-05T06:40:02+09:00",
   "current": {
     "date": "2026-12-04",
     "score": 43.4,
@@ -6081,7 +6081,7 @@
     ]
   },
   "cnn_comparison": {
-    "cnn_score": 39.9,
+    "cnn_score": 39.8,
     "cnn_grade": "공포",
     "our_score": 43.4,
     "our_grade": "중립"
@@ -6777,29 +6777,28 @@
     }
   ],
   "shortpos": {
-    "date": "2026-12-04",
-    "activity": 250,
-    "shorts": [
+    "date": "2026-12-05",
+    "activity": 253,
+    "shorts": [],
+    "longs": [
       {
         "ticker": "SOXX",
         "count": 1
-      }
-    ],
-    "longs": [],
-    "trend": [
-      {
-        "date": "2026-10-21",
-        "short": 3,
-        "long": 0
       },
       {
+        "ticker": "USO",
+        "count": 1
+      }
+    ],
+    "trend": [
+      {
         "date": "2026-10-22",
-        "short": 3,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-10-23",
-        "short": 2,
+        "short": 0,
         "long": 0
       },
       {
@@ -6810,7 +6809,7 @@
       {
         "date": "2026-10-25",
         "short": 0,
-        "long": 0
+        "long": 1
       },
       {
         "date": "2026-10-26",
@@ -6819,12 +6818,12 @@
       },
       {
         "date": "2026-10-27",
-        "short": 2,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-10-28",
-        "short": 4,
+        "short": 0,
         "long": 0
       },
       {
@@ -6839,13 +6838,13 @@
       },
       {
         "date": "2026-10-31",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-01",
         "short": 0,
-        "long": 0
+        "long": 1
       },
       {
         "date": "2026-11-02",
@@ -6854,12 +6853,12 @@
       },
       {
         "date": "2026-11-03",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-04",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6870,16 +6869,16 @@
       {
         "date": "2026-11-06",
         "short": 0,
-        "long": 0
+        "long": 1
       },
       {
         "date": "2026-11-07",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-08",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6894,17 +6893,17 @@
       },
       {
         "date": "2026-11-11",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-12",
-        "short": 3,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-13",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6914,17 +6913,17 @@
       },
       {
         "date": "2026-11-15",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-16",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-17",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6939,17 +6938,17 @@
       },
       {
         "date": "2026-11-20",
-        "short": 5,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-21",
-        "short": 4,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-22",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6960,7 +6959,7 @@
       {
         "date": "2026-11-24",
         "short": 0,
-        "long": 0
+        "long": 1
       },
       {
         "date": "2026-11-25",
@@ -6970,7 +6969,7 @@
       {
         "date": "2026-11-26",
         "short": 0,
-        "long": 0
+        "long": 2
       },
       {
         "date": "2026-11-27",
@@ -6979,12 +6978,12 @@
       },
       {
         "date": "2026-11-28",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
         "date": "2026-11-29",
-        "short": 1,
+        "short": 0,
         "long": 0
       },
       {
@@ -6994,7 +6993,7 @@
       },
       {
         "date": "2026-12-01",
-        "short": 2,
+        "short": 0,
         "long": 0
       },
       {
@@ -7009,18 +7008,23 @@
       },
       {
         "date": "2026-12-04",
-        "short": 1,
+        "short": 0,
         "long": 0
+      },
+      {
+        "date": "2026-12-05",
+        "short": 0,
+        "long": 1
       }
     ],
-    "trendShortTicker": "SOXX",
-    "trendLongTicker": null,
+    "trendShortTicker": null,
+    "trendLongTicker": "SOXX",
     "strength": {
-      "score": 51,
-      "share": 0.4,
-      "heatZ": -2.5,
-      "repPerPost": 3.3,
-      "ticker": "SOXX"
+      "score": 29,
+      "share": 0.0,
+      "heatZ": 0.7,
+      "repPerPost": 3.9,
+      "ticker": null
     },
     "note": "개미가 하락(숏)·상승(롱) 베팅하는 종목 — 검증된 신호 아님, 군중심리 참고용"
   },

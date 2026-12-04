@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T23:55:03+09:00",
+  "updated_at": "2026-12-05T00:00:03+09:00",
   "current": {
     "date": "2026-12-04",
     "score": 54.6,
@@ -13,9 +13,9 @@
     "realtime_time": "2026-12-04 23:30:11"
   },
   "nasdaq": {
-    "price": 24314.92,
-    "change": -458.1,
-    "change_pct": -1.85
+    "price": 24299.15,
+    "change": -473.87,
+    "change_pct": -1.91
   },
   "hangang": {
     "temp": 9.7,
@@ -6090,7 +6090,7 @@
     "action": "관망",
     "action_key": "neutral",
     "confidence": "-",
-    "reason": "FG 52, RSI 54 — 뚜렷한 방향성 없음",
+    "reason": "FG 52 — 중립 구간 [휴장]",
     "proximity": {
       "buy": {
         "fg_gap": -11.5,
@@ -6111,13 +6111,13 @@
       },
       {
         "name": "RSI(14)",
-        "value": "54.5",
-        "status": "중립"
+        "value": "54.5 (전일)",
+        "status": "중립 (휴장)"
       },
       {
         "name": "MA이탈",
-        "value": "+3.0%",
-        "status": "과열 접근"
+        "value": "+3.0% (전일)",
+        "status": "과열 접근 (휴장)"
       }
     ],
     "similar_history": {

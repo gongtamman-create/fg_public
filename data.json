@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-05T07:00:03+09:00",
+  "updated_at": "2026-12-05T07:05:02+09:00",
   "current": {
-    "date": "2026-12-04",
-    "score": 43.4,
-    "grade": "중립",
-    "daily_score": 51.5,
-    "hybrid_score": 56.7,
-    "hybrid_grade": "중립",
+    "date": "2026-12-05",
+    "score": 37.3,
+    "grade": "공포",
+    "daily_score": 59.7,
+    "hybrid_score": null,
+    "hybrid_grade": null,
     "signal": "neutral",
     "signal_label": "관망",
     "realtime": true,
-    "realtime_time": "2026-12-05 06:30:12"
+    "realtime_time": "2026-12-05 07:00:11"
   },
   "nasdaq": {
     "price": 24186.78,
@@ -24,13 +24,6 @@
     "station": "선유"
   },
   "history": [
-    {
-      "date": "2026-09-06",
-      "score": 59.6,
-      "hybrid": 59.0,
-      "nasdaq_close": null,
-      "nasdaq_pct": null
-    },
     {
       "date": "2026-09-07",
       "score": 37.9,
@@ -651,6 +644,13 @@
       "date": "2026-12-04",
       "score": 51.5,
       "hybrid": 56.7,
+      "nasdaq_close": 24186.78,
+      "nasdaq_pct": -2.37
+    },
+    {
+      "date": "2026-12-05",
+      "score": 59.7,
+      "hybrid": null,
       "nasdaq_close": null,
       "nasdaq_pct": null
     }
@@ -5995,11 +5995,15 @@
     {
       "date": "2026-12-04",
       "score": 51.5
+    },
+    {
+      "date": "2026-12-05",
+      "score": 59.7
     }
   ],
   "backtest": {
-    "period": "2022-01-03 ~ 2026-12-03",
-    "trading_days": 921,
+    "period": "2022-01-03 ~ 2026-12-04",
+    "trading_days": 922,
     "zones": [
       {
         "name": "매수 시그널",
@@ -6024,9 +6028,9 @@
       },
       {
         "name": "극공포 (<=20)",
-        "trades": 31,
-        "return": 5.6,
-        "win_rate": 71.0,
+        "trades": 32,
+        "return": 5.1,
+        "win_rate": 69.0,
         "hold_days": 40
       },
       {
@@ -6045,9 +6049,9 @@
       },
       {
         "name": "공포 (<=30)",
-        "trades": 74,
-        "return": 6.7,
-        "win_rate": 80.0,
+        "trades": 75,
+        "return": 6.4,
+        "win_rate": 79.0,
         "hold_days": 40
       },
       {
@@ -6066,8 +6070,8 @@
       },
       {
         "name": "공포 (<=35)",
-        "trades": 120,
-        "return": 5.6,
+        "trades": 121,
+        "return": 5.4,
         "win_rate": 78.0,
         "hold_days": 40
       },
@@ -6083,59 +6087,54 @@
   "cnn_comparison": {
     "cnn_score": 39.8,
     "cnn_grade": "공포",
-    "our_score": 43.4,
-    "our_grade": "중립"
+    "our_score": 37.3,
+    "our_grade": "공포"
   },
   "action_detail": {
     "action": "관망",
     "action_key": "neutral",
     "confidence": "-",
-    "reason": "FG 52 — 중립 구간 [휴장]",
+    "reason": "FG 60 — 중립 구간 [휴장]",
     "proximity": {
       "buy": {
-        "fg_gap": -11.5,
-        "rsi_gap": -19.5,
-        "pct": 12
+        "fg_gap": -19.7,
+        "rsi_gap": -11.7,
+        "pct": 11
       },
       "sell": {
-        "fg_gap": -23.5,
-        "rsi_gap": -20.5,
+        "fg_gap": -15.3,
+        "rsi_gap": -28.3,
         "pct": 0
       }
     },
     "indicators": [
       {
         "name": "공포탐욕",
-        "value": "51.5",
+        "value": "59.7",
         "status": "중립"
       },
       {
         "name": "RSI(14)",
-        "value": "54.5 (전일)",
+        "value": "46.7 (전일)",
         "status": "중립 (휴장)"
       },
       {
         "name": "MA이탈",
-        "value": "+3.0% (전일)",
-        "status": "과열 접근 (휴장)"
+        "value": "+0.9% (전일)",
+        "status": "정상 (휴장)"
       }
     ],
     "similar_history": {
-      "count": 290,
-      "win_5d": 54.4,
-      "avg_5d": -0.17,
-      "win_10d": 53.7,
-      "avg_10d": -0.19,
-      "win_20d": 53.5,
-      "avg_20d": -0.03
+      "count": 283,
+      "win_5d": 50.9,
+      "avg_5d": -0.21,
+      "win_10d": 47.8,
+      "avg_10d": -0.72,
+      "win_20d": 48.3,
+      "avg_20d": -0.45
     }
   },
   "signal_chart": [
-    {
-      "date": "2026-09-06",
-      "composite": 0.0,
-      "signal": "neutral"
-    },
     {
       "date": "2026-09-07",
       "composite": 4.2,
@@ -6580,13 +6579,14 @@
       "date": "2026-12-04",
       "composite": 0.0,
       "signal": "neutral"
+    },
+    {
+      "date": "2026-12-05",
+      "composite": 0.0,
+      "signal": "neutral"
     }
   ],
   "realtime_24h": [
-    {
-      "score": 70.8,
-      "time": "07:00"
-    },
     {
       "score": 63.3,
       "time": "07:30"
@@ -6774,6 +6774,10 @@
     {
       "score": 28.9,
       "time": "06:30"
+    },
+    {
+      "score": 39.7,
+      "time": "07:00"
     }
   ],
   "shortpos": {
@@ -7202,6 +7206,11 @@
     {
       "date": "2026-12-04",
       "index": 76,
+      "hot": false
+    },
+    {
+      "date": "2026-12-05",
+      "index": 123,
       "hot": false
     }
   ]

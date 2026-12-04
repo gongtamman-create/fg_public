@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-04T23:00:04+09:00",
+  "updated_at": "2026-12-04T23:05:03+09:00",
   "current": {
     "date": "2026-12-04",
-    "score": 70.4,
+    "score": 63.5,
     "grade": "탐욕",
     "daily_score": 51.5,
     "hybrid_score": 56.7,
@@ -10,7 +10,7 @@
     "signal": "neutral",
     "signal_label": "관망",
     "realtime": true,
-    "realtime_time": "2026-12-04 22:30:14"
+    "realtime_time": "2026-12-04 23:00:12"
   },
   "nasdaq": {
     "price": 24773.02,
@@ -6081,9 +6081,9 @@
     ]
   },
   "cnn_comparison": {
-    "cnn_score": 44.3,
+    "cnn_score": 44.2,
     "cnn_grade": "공포",
-    "our_score": 70.4,
+    "our_score": 63.5,
     "our_grade": "탐욕"
   },
   "action_detail": {
@@ -6584,10 +6584,6 @@
   ],
   "realtime_24h": [
     {
-      "score": 60.2,
-      "time": "23:00"
-    },
-    {
       "score": 70.2,
       "time": "23:30"
     },
@@ -6774,6 +6770,10 @@
     {
       "score": 58.5,
       "time": "22:30"
+    },
+    {
+      "score": 54.4,
+      "time": "23:00"
     }
   ],
   "shortpos": {

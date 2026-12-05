@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>공포·탐욕 지수 읽는 법 — 개미공탐지수</title>
+<meta name="description" content="개미공탐지수 첫 화면을 위에서부터 차례로 읽는 법. 게이지 점수, 일일·AI 하이브리드·괴리, CNN 지수와의 차이, 추이 차트와 달력, 백테스트 칸을 볼 때 살필 점을 정리했습니다.">
+<link rel="canonical" href="https://gongtam.com/guide">
+<meta property="og:title" content="공포·탐욕 지수 읽는 법 — 개미공탐지수">
+<meta property="og:description" content="개미공탐지수 첫 화면을 위에서부터 차례로 읽는 법. 게이지 점수, 일일·AI 하이브리드·괴리, CNN 지수와의 차이, 추이 차트와 달력, 백테스트 칸을 볼 때 살필 점을 정리했습니다.">
+<meta property="og:image" content="https://gongtam.com/assets/og-image.png">
+<meta property="og:url" content="https://gongtam.com/guide">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="/">개미공탐지수</a>
+  <a class="updated" href="/">오늘 점수 보기 &rarr;</a>
+</header>
+
+<nav class="chip-nav" aria-label="읽을거리">
+  <a class="chip" href="/about">소개·문의</a>
+  <a class="chip active" href="/guide" aria-current="page">읽는 법</a>
+  <a class="chip" href="/levels">구간별 뜻</a>
+  <a class="chip" href="/faq">자주 묻는 질문</a>
+</nav>
+
+<main>
+<h1 style="font-size:20px;font-weight:900;margin:14px 0 6px;">공포·탐욕 지수 읽는 법</h1>
+<p style="font-size:12px;color:#6e6e8a;">최종 수정: 2026년 12월 5일</p>
+<p style="font-size:14px;line-height:1.75;margin:10px 0 14px;">첫 화면에는 숫자가 여러 개 나옵니다. 위에서부터 차례로, 각 숫자가 무엇을 뜻하고 어떤 순서로 보면 좋은지 정리했습니다.</p>
+<section class="card">
+<h2 class="section-title">가장 큰 숫자: 지금 점수</h2>
+<p style="font-size:14px;line-height:1.75;">맨 위 반원 게이지 한가운데의 큰 숫자가 지금 점수입니다. 0에 가까울수록 커뮤니티에 겁먹은 글이 많고, 100에 가까울수록 들뜬 글이 많다는 뜻입니다. 30분마다 다시 계산하고(게이지 숫자는 최근 세 번의 평균입니다), 하루 안에서도 구간을 두세 개 넘나드는 날이 있습니다. 숫자 아래 글자(예: 중립)는 점수가 속한 구간의 이름이고, 숫자와 바늘의 색도 구간에 따라 바뀝니다.</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">게이지 아래 세 숫자</h2>
+<ul style="margin:0 0 10px 18px;font-size:14px;line-height:1.75;">
+  <li><strong>일일(어제 마감)</strong> — 매일 오전 7시(한국 시간)에 그때까지 올라온 글로 한 번 확정하는 점수입니다. 미국 장이 끝난 직후라 간밤 장에 대한 반응이 주로 담깁니다. 하루 동안 바뀌지 않아 날짜끼리 견주기 좋습니다.</li>
+  <li><strong>AI 하이브리드</strong> — 키워드로 낸 점수에 AI의 글 분류 결과를 더해 하루 한 번 내는 점수입니다.</li>
+  <li><strong>괴리(실시간−일일)</strong> — 지금 점수에서 일일 점수를 뺀 값입니다. 플러스면 아침에 확정한 값보다 분위기가 밝아진 것이고, 마이너스면 어두워진 것입니다.</li>
+</ul>
+<p style="font-size:14px;line-height:1.75;">괴리가 0에 가까우면 아침에 확정한 분위기가 지금까지 이어지고 있다는 뜻입니다. 괴리가 크게 벌어진 날은 그사이 무슨 일이 있었는지 뉴스를 확인해 볼 만합니다.</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">개미공탐과 CNN 월가</h2>
+<p style="font-size:14px;line-height:1.75;">그 아래 ‘개미공탐 · 괴리 · CNN 월가’ 줄은 개미공탐지수와 CNN의 공포·탐욕 지수(Fear &amp; Greed Index)를 나란히 놓은 것입니다. CNN 지수는 주가 흐름·옵션·변동성 같은 시장 데이터로 만들고, 개미공탐지수는 사람들이 쓴 글로 만듭니다. 재료가 다르니 숫자가 다른 것이 정상입니다. 눈여겨볼 것은 차이의 크기와 방향입니다. 시장 지표는 차분한데 커뮤니티만 유독 겁을 먹었거나 그 반대라면, 개인 투자자의 체감이 시장 가격과 어긋나 있다는 뜻입니다.</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">추이 차트 · 달력 · 일별 기록</h2>
+<p style="font-size:14px;line-height:1.75;">하루치 숫자보다 흐름이 더 많은 것을 알려 줍니다. ‘공탐지수 추이’는 30·60·90일 동안 점수가 걸어온 길을 그립니다(파란 선이 키워드 점수, 주황 점선이 AI 하이브리드). ‘공탐 달력’은 날마다 구간 색을 칠해 한 달의 분위기를 한눈에 보여 주고, ‘일별 기록’ 표에서는 그날의 점수와 나스닥 등락을 나란히 볼 수 있습니다. 붉은 칸이 며칠째 이어지는지, 초록 칸이 얼마나 오래 계속되는지처럼 ‘며칠째인가’를 세어 보는 것이 요령입니다.</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">백테스트 칸을 볼 때</h2>
+<p style="font-size:14px;line-height:1.75;">‘백테스트 성과’ 칸은 과거에 점수가 낮았던 날들 뒤의 결과를 20·40·120거래일 단위로 정리한 기록입니다. 수익률보다 칸 위에 적힌 기간과 각 항목의 횟수를 먼저 확인하세요. 횟수가 적으면 한두 번의 결과에 숫자가 크게 흔들립니다. 그리고 이 칸은 지나간 기록일 뿐, 다음에도 같은 일이 일어난다는 약속이 아닙니다.</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">그 밖의 칸</h2>
+<p style="font-size:14px;line-height:1.75;">게이지 아래 통계 칸의 나스닥 값은 미국 장이 열려 있으면 ‘1분갱신’, 닫혀 있으면 ‘종가’라고 표시됩니다. ‘개미 베팅 지형’은 개인 투자자들이 어느 종목의 하락(숏)과 상승(롱)에 걸고 있는지를 보여 주는데, 화면에도 적혀 있듯 검증된 신호가 아니라 군중심리를 구경하는 자료입니다. 나스닥 방향 투표(질문은 요일에 따라 바뀝니다)는 방문자가 직접 누른 결과이고, 한강 수온은 투자자들 사이의 오랜 농담을 옮겨 놓은 칸입니다. 둘 다 지수 계산에는 들어가지 않습니다.</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">읽을 때 지킬 세 가지</h2>
+<ol style="margin:0 0 10px 18px;font-size:14px;line-height:1.75;">
+  <li><strong>숫자 하나로 결론 내리지 않기.</strong> 이 지수는 분위기를 재는 온도계이지 방향을 알려 주는 나침반이 아닙니다.</li>
+  <li><strong>어제·지난주와 견주기.</strong> 같은 45점이라도 70에서 내려온 45와 20에서 올라온 45는 뜻이 다릅니다.</li>
+  <li><strong>내 기분과 견주기.</strong> 모두가 겁먹은 날 나도 겁이 나는지, 모두가 들뜬 날 나도 마음이 급해지는지 비춰 보는 거울로 쓰는 것이 가장 쓸모 있는 사용법입니다.</li>
+</ol>
+<p style="font-size:12px;color:#6e6e8a;">다섯 구간이 각각 어떤 분위기인지는 <a href="/levels">점수 구간별 뜻</a>에서 이어집니다.</p>
+</section>
+</main>
+
+<footer class="footer">
+  <p class="footer-disc">본 지표는 참고용이며 투자 권유가 아닙니다. 과거 성과가 미래를 보장하지 않습니다.</p>
+  <p class="footer-links">
+    <a href="/about">소개·문의</a> · <a href="/guide">지수 읽는 법</a> · <a href="/levels">점수 구간별 뜻</a> · <a href="/faq">자주 묻는 질문</a>
+  </p>
+  <p class="footer-links">
+    <a href="/disclaimer">면책조항</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/unse/">오늘의 투자 운세</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터</a>
+  </p>
+  <p class="footer-copy">&copy; 2026 개미공탐지수 · gongtam.com</p>
+</footer>
+
+<!-- first-party 방문 통계 — 첫 화면과 같은 파일(assets/beacon.js). 쿠키 없음, 개인정보처리방침 1절. -->
+<script src="/assets/beacon.js" defer></script>
+</body>
+</html>

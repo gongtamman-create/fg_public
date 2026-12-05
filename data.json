@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T06:35:02+09:00",
+  "updated_at": "2026-12-06T06:40:03+09:00",
   "current": {
     "date": "2026-12-05",
     "score": 62.5,
@@ -6781,25 +6781,16 @@
     }
   ],
   "shortpos": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "activity": 253,
     "shorts": [],
     "longs": [
       {
         "ticker": "SOXX",
         "count": 1
-      },
-      {
-        "ticker": "USO",
-        "count": 1
       }
     ],
     "trend": [
-      {
-        "date": "2026-10-22",
-        "short": 0,
-        "long": 0
-      },
       {
         "date": "2026-10-23",
         "short": 0,
@@ -7019,6 +7010,11 @@
         "date": "2026-12-05",
         "short": 0,
         "long": 1
+      },
+      {
+        "date": "2026-12-06",
+        "short": 0,
+        "long": 1
       }
     ],
     "trendShortTicker": null,
@@ -7026,8 +7022,8 @@
     "strength": {
       "score": 29,
       "share": 0.0,
-      "heatZ": 0.7,
-      "repPerPost": 3.9,
+      "heatZ": 0.6,
+      "repPerPost": 4.0,
       "ticker": null
     },
     "note": "개미가 하락(숏)·상승(롱) 베팅하는 종목 — 검증된 신호 아님, 군중심리 참고용"

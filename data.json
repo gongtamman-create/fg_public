@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-06T07:00:04+09:00",
+  "updated_at": "2026-12-06T07:05:02+09:00",
   "current": {
-    "date": "2026-12-05",
-    "score": 62.5,
-    "grade": "탐욕",
-    "daily_score": 59.7,
-    "hybrid_score": 52.1,
-    "hybrid_grade": "중립",
+    "date": "2026-12-06",
+    "score": 56.3,
+    "grade": "중립",
+    "daily_score": 52.7,
+    "hybrid_score": null,
+    "hybrid_grade": null,
     "signal": "neutral",
     "signal_label": "관망",
     "realtime": true,
-    "realtime_time": "2026-12-06 06:30:12"
+    "realtime_time": "2026-12-06 07:00:12"
   },
   "nasdaq": {
     "price": 24186.78,
@@ -24,13 +24,6 @@
     "station": "선유"
   },
   "history": [
-    {
-      "date": "2026-09-07",
-      "score": 37.9,
-      "hybrid": 40.7,
-      "nasdaq_close": null,
-      "nasdaq_pct": null
-    },
     {
       "date": "2026-09-08",
       "score": 18.2,
@@ -651,6 +644,13 @@
       "date": "2026-12-05",
       "score": 59.7,
       "hybrid": 52.1,
+      "nasdaq_close": null,
+      "nasdaq_pct": null
+    },
+    {
+      "date": "2026-12-06",
+      "score": 52.7,
+      "hybrid": null,
       "nasdaq_close": null,
       "nasdaq_pct": null
     }
@@ -5999,6 +5999,10 @@
     {
       "date": "2026-12-05",
       "score": 59.7
+    },
+    {
+      "date": "2026-12-06",
+      "score": 52.7
     }
   ],
   "backtest": {
@@ -6087,22 +6091,22 @@
   "cnn_comparison": {
     "cnn_score": 39.9,
     "cnn_grade": "공포",
-    "our_score": 62.5,
-    "our_grade": "탐욕"
+    "our_score": 56.3,
+    "our_grade": "중립"
   },
   "action_detail": {
     "action": "관망",
     "action_key": "neutral",
     "confidence": "-",
-    "reason": "FG 60 — 중립 구간 [휴장]",
+    "reason": "FG 53 — 중립 구간 [휴장]",
     "proximity": {
       "buy": {
-        "fg_gap": -19.7,
+        "fg_gap": -12.7,
         "rsi_gap": -11.7,
-        "pct": 11
+        "pct": 19
       },
       "sell": {
-        "fg_gap": -15.3,
+        "fg_gap": -22.3,
         "rsi_gap": -28.3,
         "pct": 0
       }
@@ -6110,7 +6114,7 @@
     "indicators": [
       {
         "name": "공포탐욕",
-        "value": "59.7",
+        "value": "52.7",
         "status": "중립"
       },
       {
@@ -6120,26 +6124,21 @@
       },
       {
         "name": "MA이탈",
-        "value": "+0.9% (전일)",
+        "value": "+1.0% (전일)",
         "status": "정상 (휴장)"
       }
     ],
     "similar_history": {
       "count": 283,
-      "win_5d": 50.9,
-      "avg_5d": -0.21,
-      "win_10d": 47.8,
-      "avg_10d": -0.72,
-      "win_20d": 48.3,
-      "avg_20d": -0.45
+      "win_5d": 48.4,
+      "avg_5d": -0.32,
+      "win_10d": 49.5,
+      "avg_10d": -0.55,
+      "win_20d": 49.6,
+      "avg_20d": -0.35
     }
   },
   "signal_chart": [
-    {
-      "date": "2026-09-07",
-      "composite": 4.2,
-      "signal": "neutral"
-    },
     {
       "date": "2026-09-08",
       "composite": 32.0,
@@ -6584,13 +6583,14 @@
       "date": "2026-12-05",
       "composite": 0.0,
       "signal": "neutral"
+    },
+    {
+      "date": "2026-12-06",
+      "composite": 0.0,
+      "signal": "neutral"
     }
   ],
   "realtime_24h": [
-    {
-      "score": 39.7,
-      "time": "07:00"
-    },
     {
       "score": 46.1,
       "time": "07:30"
@@ -6778,6 +6778,10 @@
     {
       "score": 59.6,
       "time": "06:30"
+    },
+    {
+      "score": 47.0,
+      "time": "07:00"
     }
   ],
   "shortpos": {
@@ -7207,6 +7211,11 @@
     {
       "date": "2026-12-05",
       "index": 123,
+      "hot": false
+    },
+    {
+      "date": "2026-12-06",
+      "index": 104,
       "hot": false
     }
   ]

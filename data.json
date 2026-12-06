@@ -1,10 +1,11 @@
 {
-  "updated_at": "2026-12-06T17:35:02+09:00",
+  "updated_at": "2026-12-06T17:41:36+09:00",
   "current": {
     "date": "2026-12-06",
     "score": 54.0,
     "grade": "중립",
     "daily_score": 52.7,
+    "daily_grade": "중립",
     "hybrid_score": 51.6,
     "hybrid_grade": "중립",
     "signal": "neutral",

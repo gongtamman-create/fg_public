@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T23:55:03+09:00",
+  "updated_at": "2026-12-07T00:00:02+09:00",
   "current": {
     "date": "2026-12-06",
     "score": 84.9,
@@ -6099,7 +6099,7 @@
     "action": "관망",
     "action_key": "neutral",
     "confidence": "-",
-    "reason": "FG 53 — 중립 구간 [휴장]",
+    "reason": "FG 53, RSI 47 — 뚜렷한 방향성 없음",
     "proximity": {
       "buy": {
         "fg_gap": -12.7,
@@ -6120,13 +6120,13 @@
       },
       {
         "name": "RSI(14)",
-        "value": "46.7 (전일)",
-        "status": "중립 (휴장)"
+        "value": "46.7",
+        "status": "중립"
       },
       {
         "name": "MA이탈",
-        "value": "+1.0% (전일)",
-        "status": "정상 (휴장)"
+        "value": "+1.0%",
+        "status": "정상"
       }
     ],
     "similar_history": {

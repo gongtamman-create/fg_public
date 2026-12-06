@@ -641,3 +641,17 @@ a:hover { text-decoration: underline; }
 @media (min-width: 1040px) and (min-height: 940px) {
   .rail { position: sticky; top: 14px; }
 }
+
+/* 2026-12-06 월별 기록(/m/) — 표 · 달 이동 */
+main.months h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; margin: 8px 0 14px; }
+main.months h2 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
+main.months .card p { font-size: 14px; line-height: 1.75; margin: 0; }
+main.months table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+main.months caption { text-align: left; font-size: 12px; color: var(--dim); padding-bottom: 8px; }
+main.months th { text-align: left; color: var(--dim); font-weight: 600; font-size: 12px; padding: 7px 10px; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
+main.months td { padding: 8px 10px; border-bottom: 1px solid rgba(30,30,58,0.5); }
+main.months tbody tr:last-child td { border-bottom: 0; }
+main.months td:nth-child(2), main.months td a { font-weight: 700; }
+.month-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; font-size: 13px; }
+.month-nav a { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); text-decoration: none; white-space: nowrap; }
+.month-nav a:hover { border-color: var(--dim); text-decoration: none; }

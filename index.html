@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 옛 SW/캐시 자가정리 — 인라인이었으나 CSP(script-src 무 unsafe-inline)를 위해 외부 파일로. 동기 로드 필수(defer 금지). -->
-<script src="assets/boot.js?v=8f753eb3"></script>
+<script src="assets/boot.js?v=1f8fc6f2"></script>
 <title>개미공탐지수 — 한국 투자자 감정 기반 공포·탐욕 지수</title>
 <meta name="description" content="한국 온라인 투자자 커뮤니티 글을 매일 분석해 만든 공포·탐욕 지수. 나스닥과 견준 과거 검증 결과를 함께 공개합니다. 매일 업데이트.">
 <meta name="keywords" content="공포탐욕지수,fear and greed index,미국주식,나스닥,투자심리,개미투자자">
@@ -23,16 +23,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8f753eb3">
+<link rel="stylesheet" href="assets/style.css?v=1f8fc6f2">
 </head>
-<body>
+<body class="home">
 <div id="app">
 
   <!-- ── 헤더 ── -->
   <header class="header">
     <h1 class="logo">개미공탐지수 <span style="font-size:0.8em;">🧑‍🦽</span></h1>
     <span class="updated" id="updated">로딩 중...</span>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="/" aria-current="page">오늘 지수</a>
+      <a href="/guide">지수 읽는 법</a>
+      <a href="/levels">점수 구간별 뜻</a>
+      <a href="/faq">자주 묻는 질문</a>
+      <a href="/about">소개·문의</a>
+      <a href="/unse/">투자 운세</a>
+    </nav>
   </header>
+
+  <!-- ── 본문: 왼쪽(오늘) · 오른쪽(흐름과 기록). 좁은 화면에서는 위에서 아래로 한 줄 ── -->
+  <div class="layout">
+  <aside class="rail" aria-label="오늘">
 
   <!-- ── 게이지 ── -->
   <section class="gauge-section">
@@ -112,36 +124,6 @@
     <p class="vs-note" id="vs-note"></p>
   </section>
 
-  <!-- 오늘의 투자 운세 -->
-  <a class="unse-banner" href="/unse/">
-    <span class="unse-icon">&#10022;</span>
-    <span class="unse-copy">
-      <b>오늘의 투자 운세</b>
-      <small>생년월일로 보는 오늘의 기운과 인연 종목</small>
-    </span>
-    <span class="unse-go">&rarr;</span>
-  </a>
-
-  <!-- ── 섹션 칩 내비 (개선안 A: 긴 단일 스크롤에 앵커) ── -->
-  <nav class="chip-nav" id="chip-nav">
-    <button class="chip active" data-target="trend-card">추이</button>
-    <button class="chip" data-target="bt-card">백테스트</button>
-    <button class="chip" data-target="shortpos-section">숏 군중</button>
-    <button class="chip" data-target="method-card">방법</button>
-  </nav>
-
-  <!-- ── 24시간 실시간 추이 ── -->
-  <section class="spark-section" id="spark-section" style="display:none;">
-    <div class="spark-label">24시간 추이</div>
-    <svg id="spark-svg" class="spark-svg"></svg>
-    <div class="chart-tooltip" id="spark-tooltip"></div>
-    <div class="spark-range">
-      <span id="spark-min"></span>
-      <span id="spark-max"></span>
-    </div>
-  </section>
-
-
   <!-- ── 스탯 카드 (3열) ── -->
   <section class="stats-row">
     <div class="stat-card">
@@ -161,9 +143,6 @@
     </div>
   </section>
 
-  <!-- ── 광고 슬롯 1 ── -->
-  <div class="ad-slot" id="ad-1"></div>
-
   <!-- ── 실시간 투표 ── -->
   <section class="card vote-card" id="vote-section">
     <h3 class="section-title">오늘 나스닥 오를까?</h3>
@@ -179,6 +158,42 @@
         <span class="vote-pct up" id="vote-up-pct">50%</span>
         <span class="vote-pct down" id="vote-down-pct">50%</span>
       </div>
+    </div>
+  </section>
+
+  <!-- ── 광고 슬롯 1 ── -->
+  <div class="ad-slot" id="ad-1"></div>
+
+  <!-- 오늘의 투자 운세 -->
+  <a class="unse-banner" href="/unse/">
+    <span class="unse-icon">&#10022;</span>
+    <span class="unse-copy">
+      <b>오늘의 투자 운세</b>
+      <small>생년월일로 보는 오늘의 기운과 인연 종목</small>
+    </span>
+    <span class="unse-go">&rarr;</span>
+  </a>
+
+  </aside>
+
+  <main class="main" aria-label="흐름과 기록">
+
+  <!-- ── 섹션 칩 내비 (개선안 A: 긴 단일 스크롤에 앵커) ── -->
+  <nav class="chip-nav" id="chip-nav">
+    <button class="chip active" data-target="trend-card">추이</button>
+    <button class="chip" data-target="bt-card">백테스트</button>
+    <button class="chip" data-target="shortpos-section">숏 군중</button>
+    <button class="chip" data-target="method-card">방법</button>
+  </nav>
+
+  <!-- ── 24시간 실시간 추이 ── -->
+  <section class="spark-section" id="spark-section" style="display:none;">
+    <div class="spark-label">24시간 추이</div>
+    <svg id="spark-svg" class="spark-svg"></svg>
+    <div class="chart-tooltip" id="spark-tooltip"></div>
+    <div class="spark-range">
+      <span id="spark-min"></span>
+      <span id="spark-max"></span>
     </div>
   </section>
 
@@ -216,6 +231,27 @@
     <div class="bt-cards" id="bt-cards"></div>
   </section>
 
+  <!-- ── 산출 방법론 ── -->
+  <section class="card method-card" id="method-card">
+    <h3 class="section-title">산출 방법</h3>
+    <p class="method-desc">온라인 투자자 커뮤니티 게시글의 공포·탐욕 표현을 키워드로 분석해 산출합니다. 하루 한 번 AI 분류를 더한 'AI 하이브리드' 점수도 함께 냅니다.</p>
+    <div class="method-stats" style="grid-template-columns:repeat(3,1fr);">
+      <div class="method-stat">
+        <div class="method-num">30분</div>
+        <div class="method-label">실시간 점수 갱신</div>
+      </div>
+      <div class="method-stat">
+        <div class="method-num">07:00</div>
+        <div class="method-label">일일 점수 집계 (KST)</div>
+      </div>
+      <div class="method-stat">
+        <div class="method-num">0~100</div>
+        <div class="method-label">0 공포 · 100 탐욕</div>
+      </div>
+    </div>
+    <p class="method-desc" style="margin:12px 0 0;">과거 검증 결과는 위 '백테스트 성과' 칸에 기간과 횟수를 붙여 그대로 공개합니다. 표본이 적은 동안에는 결과가 크게 흔들릴 수 있고, 과거 결과가 미래 수익을 보장하지 않습니다.</p>
+  </section>
+
   <!-- ── 개미 숏/롱 포지션 (베팅 지형 관찰) ── -->
   <section class="card" id="shortpos-section" style="display:none;">
     <h3 class="section-title">🩳 개미 베팅 지형 (숏 vs 롱)</h3>
@@ -248,11 +284,8 @@
     <p class="shortpos-note" id="shortpos-note" style="font-size:11px;color:#777;margin-top:8px;line-height:1.5;"></p>
   </section>
 
-  <!-- ── 광고 슬롯 2 ── -->
-  <div class="ad-slot" id="ad-2"></div>
-
   <!-- ── 공탐 달력 (히트맵) ── -->
-  <section class="card">
+  <section class="card cal-card" id="cal-card">
     <div class="cal-header">
       <h3 class="section-title">공탐 달력</h3>
       <div class="cal-nav">
@@ -275,29 +308,11 @@
     <div class="cal-tooltip" id="cal-tooltip"></div>
   </section>
 
-  <!-- ── 산출 방법론 ── -->
-  <section class="card method-card" id="method-card">
-    <h3 class="section-title">산출 방법</h3>
-    <p class="method-desc">온라인 투자자 커뮤니티 게시글의 공포·탐욕 표현을 키워드로 분석해 산출합니다. 하루 한 번 AI 분류를 더한 'AI 하이브리드' 점수도 함께 냅니다.</p>
-    <div class="method-stats" style="grid-template-columns:repeat(3,1fr);">
-      <div class="method-stat">
-        <div class="method-num">30분</div>
-        <div class="method-label">실시간 점수 갱신</div>
-      </div>
-      <div class="method-stat">
-        <div class="method-num">07:00</div>
-        <div class="method-label">일일 점수 집계 (KST)</div>
-      </div>
-      <div class="method-stat">
-        <div class="method-num">0~100</div>
-        <div class="method-label">0 공포 · 100 탐욕</div>
-      </div>
-    </div>
-    <p class="method-desc" style="margin:12px 0 0;">과거 검증 결과는 위 '백테스트 성과' 칸에 기간과 횟수를 붙여 그대로 공개합니다. 표본이 적은 동안에는 결과가 크게 흔들릴 수 있고, 과거 결과가 미래 수익을 보장하지 않습니다.</p>
-  </section>
+  <!-- ── 광고 슬롯 2 ── -->
+  <div class="ad-slot" id="ad-2"></div>
 
   <!-- ── 일별 기록 ── -->
-  <section class="card">
+  <section class="card day-card" id="day-card">
     <h3 class="section-title">일별 기록</h3>
     <p style="font-size:11px;color:#6e6e8a;margin-bottom:8px;">미장 마감 후 투자자 반응을 익일 07:00(KST)에 집계한 결과입니다.</p>
     <div class="table-scroll">
@@ -307,6 +322,9 @@
       </table>
     </div>
   </section>
+
+  </main>
+  </div>
 
   <!-- ── 광고 슬롯 3 ── -->
   <div class="ad-slot" id="ad-3"></div>
@@ -346,10 +364,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" integrity="sha384-sEVIly94UBRLKWdkYoPpSG7GD/e79YHMrxVyZaOk712Ga7+EAw6w1EFi+xBzBdd+" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" integrity="sha384-EkqK+ezBWJuvO3hfrSx2iVqr3YQbhmnzn8kPhOpBZ+0GMVU5oGSgptwIu8D84HjE" crossorigin="anonymous"></script>
-<script src="assets/app.js?v=8f753eb3"></script>
-<script src="assets/activity-chart.js?v=8f753eb3" defer></script>
-<script src="assets/chat.js?v=8f753eb3"></script>
+<script src="assets/app.js?v=1f8fc6f2"></script>
+<script src="assets/activity-chart.js?v=1f8fc6f2" defer></script>
+<script src="assets/chat.js?v=1f8fc6f2"></script>
 <!-- first-party 방문 통계 (2026-08-15) — assets/beacon.js (인라인이었으나 CSP 를 위해 외부 파일로, 2026-10-05) -->
-<script src="assets/beacon.js?v=8f753eb3" defer></script>
+<script src="assets/beacon.js?v=1f8fc6f2" defer></script>
 </body>
 </html>

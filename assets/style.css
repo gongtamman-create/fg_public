@@ -201,7 +201,7 @@ body {
 /* ── SVG 차트 ── */
 .chart-header { display: flex; justify-content: space-between; align-items: center; }
 .chart-tabs { display: flex; gap: 4px; }
-.chart-tab {
+.chart-tab, .bt-tab {
   background: none;
   border: 1px solid var(--card-border);
   color: var(--dim);
@@ -212,7 +212,7 @@ body {
   cursor: pointer;
   transition: all .2s;
 }
-.chart-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.chart-tab.active, .bt-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 .svg-chart-wrap { position: relative; margin-top: 12px; }
 .trend-svg { width: 100%; height: 200px; display: block; }
 .chart-tooltip {
@@ -599,3 +599,45 @@ a:hover { text-decoration: underline; }
 .home-summary-title { font-size: 12px; font-weight: 700; color: var(--dim); margin: 0 0 6px; }
 .home-summary p { font-size: 14px; line-height: 1.7; color: var(--text); margin: 0; word-break: keep-all; }
 .home-summary .home-summary-note { font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+/* ══════════════════════════════════════════
+   2026-12-06 화면 개편 — 위 메뉴 · 넓은 화면 두 단 · 빈 광고 자리 접기
+   좁은 화면은 종전처럼 위에서 아래로 한 줄(.rail → .main 차례)
+   ══════════════════════════════════════════ */
+.header { flex-wrap: wrap; gap: 6px 14px; }
+.site-nav {
+  order: 3; display: flex; gap: 4px; width: 100%;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  margin: 2px 0 0; padding-bottom: 2px;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a {
+  flex: none; padding: 6px 11px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 12.5px; font-weight: 500; color: #9a9ab0; text-decoration: none; white-space: nowrap;
+}
+.site-nav a:hover { color: var(--text); text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--text); background: var(--card); border-color: var(--card-border); font-weight: 700; }
+.ad-slot:empty { display: none; }
+
+@media (min-width: 720px) {
+  body { max-width: 720px; padding-left: 24px; padding-right: 24px; }
+  .chat-wrap { max-width: 720px; }
+}
+
+@media (min-width: 1040px) {
+  body.home { max-width: 1240px; padding-left: 32px; padding-right: 32px; }
+  body.home .header { padding: 22px 0 16px; margin-bottom: 18px; border-bottom: 1px solid var(--card-border); flex-wrap: nowrap; }
+  body.home .logo { font-size: 22px; }
+  body.home .site-nav { order: 0; flex: 1; width: auto; margin: 0 0 0 18px; }
+  body.home .site-nav a { font-size: 13.5px; padding: 7px 13px; }
+  body.home .updated { order: 5; margin-left: auto; }
+  .layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .rail { min-width: 0; }
+  .main { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: start; }
+  .main > * { grid-column: 1 / -1; }
+  .main > #bt-card, .main > #method-card, .main > #shortpos-section, .main > #cal-card { grid-column: auto; }
+  body.home .chat-wrap { left: auto; right: 24px; transform: none; width: 360px; max-width: 360px; }
+}
+@media (min-width: 1040px) and (min-height: 940px) {
+  .rail { position: sticky; top: 14px; }
+}

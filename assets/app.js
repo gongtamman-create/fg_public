@@ -747,7 +747,8 @@
     const sub = $("#shortpos-str-sub");
     if (sub) {
       const heat = (typeof st.heatZ === "number" && st.heatZ > 0) ? `과열 +${st.heatZ}σ · ` : "";
-      sub.textContent = `${tier} · 오늘 글의 ${st.share}%가 ${st.ticker} 숏 · ${heat}글당 댓글 ${st.repPerPost} (활동량 보정·역대 백분위)`;
+      const lead = st.ticker ? `오늘 글의 ${st.share}%가 ${st.ticker} 숏 · ` : "";   // 숏 종목이 없는 날 "null 숏" 이 화면에 나오던 것
+      sub.textContent = `${tier} · ${lead}${heat}글당 댓글 ${st.repPerPost} (활동량 보정·역대 백분위)`;
     }
     // 스탯 3열의 숏 군중 카드 — 위 강도 계산과 같은 값(별도 계산 금지)
     const stv = $("#stat-short");

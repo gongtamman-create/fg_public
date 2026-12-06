@@ -586,3 +586,16 @@ a:hover { text-decoration: underline; }
 .unse-copy b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
 .unse-copy small { display: block; font-size: 11.5px; color: var(--dim); margin-top: 2px; }
 .unse-go { flex: 0 0 auto; color: var(--yellow); font-size: 17px; opacity: .75; }
+
+/* ── 오늘 숫자 문단(일일 집계) — 첫 응답 HTML · static_build.py 가 5분마다 갱신 (2026-12-06) ── */
+.home-summary {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  text-align: left;
+}
+.home-summary-title { font-size: 12px; font-weight: 700; color: var(--dim); margin: 0 0 6px; }
+.home-summary p { font-size: 14px; line-height: 1.7; color: var(--text); margin: 0; word-break: keep-all; }
+.home-summary .home-summary-note { font-size: 11px; color: var(--dim); margin-top: 6px; }

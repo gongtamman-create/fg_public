@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-07T07:00:04+09:00",
+  "updated_at": "2026-12-07T07:05:02+09:00",
   "current": {
-    "date": "2026-12-06",
-    "score": 63.7,
+    "date": "2026-12-07",
+    "score": 61.8,
     "grade": "탐욕",
-    "daily_score": 52.7,
-    "daily_grade": "중립",
-    "hybrid_score": 51.6,
-    "hybrid_grade": "중립",
+    "daily_score": 64.6,
+    "daily_grade": "탐욕",
+    "hybrid_score": null,
+    "hybrid_grade": null,
     "signal": "neutral",
-    "signal_label": "관망",
+    "signal_label": "관망 (탐욕 접근)",
     "realtime": true,
-    "realtime_time": "2026-12-07 06:30:11"
+    "realtime_time": "2026-12-07 07:00:12"
   },
   "nasdaq": {
     "price": 24186.78,
@@ -25,13 +25,6 @@
     "station": "선유"
   },
   "history": [
-    {
-      "date": "2026-09-08",
-      "score": 18.2,
-      "hybrid": 16.8,
-      "nasdaq_close": 26421.41,
-      "nasdaq_pct": -0.32
-    },
     {
       "date": "2026-09-09",
       "score": 61.4,
@@ -652,6 +645,13 @@
       "date": "2026-12-06",
       "score": 52.7,
       "hybrid": 51.6,
+      "nasdaq_close": null,
+      "nasdaq_pct": null
+    },
+    {
+      "date": "2026-12-07",
+      "score": 64.6,
+      "hybrid": null,
       "nasdaq_close": null,
       "nasdaq_pct": null
     }
@@ -6004,6 +6004,10 @@
     {
       "date": "2026-12-06",
       "score": 52.7
+    },
+    {
+      "date": "2026-12-07",
+      "score": 64.6
     }
   ],
   "backtest": {
@@ -6092,31 +6096,31 @@
   "cnn_comparison": {
     "cnn_score": 39.8,
     "cnn_grade": "공포",
-    "our_score": 63.7,
+    "our_score": 61.8,
     "our_grade": "탐욕"
   },
   "action_detail": {
-    "action": "관망",
+    "action": "관망 (탐욕 접근)",
     "action_key": "neutral",
     "confidence": "-",
-    "reason": "FG 53, RSI 47 — 뚜렷한 방향성 없음",
+    "reason": "FG 65으로 탐욕 쪽 접근 중 — 과열 징후 모니터링",
     "proximity": {
       "buy": {
-        "fg_gap": -12.7,
+        "fg_gap": -24.6,
         "rsi_gap": -11.7,
-        "pct": 19
+        "pct": 11
       },
       "sell": {
-        "fg_gap": -22.3,
+        "fg_gap": -10.4,
         "rsi_gap": -28.3,
-        "pct": 0
+        "pct": 15
       }
     },
     "indicators": [
       {
         "name": "공포탐욕",
-        "value": "52.7",
-        "status": "중립"
+        "value": "64.6",
+        "status": "탐욕 접근"
       },
       {
         "name": "RSI(14)",
@@ -6130,21 +6134,16 @@
       }
     ],
     "similar_history": {
-      "count": 283,
-      "win_5d": 48.4,
-      "avg_5d": -0.32,
-      "win_10d": 49.5,
-      "avg_10d": -0.55,
-      "win_20d": 49.6,
-      "avg_20d": -0.35
+      "count": 235,
+      "win_5d": 49.8,
+      "avg_5d": -0.34,
+      "win_10d": 48.0,
+      "avg_10d": -0.74,
+      "win_20d": 50.7,
+      "avg_20d": -0.36
     }
   },
   "signal_chart": [
-    {
-      "date": "2026-09-08",
-      "composite": 32.0,
-      "signal": "weak_buy"
-    },
     {
       "date": "2026-09-09",
       "composite": -2.0,
@@ -6589,13 +6588,14 @@
       "date": "2026-12-06",
       "composite": 0.0,
       "signal": "neutral"
+    },
+    {
+      "date": "2026-12-07",
+      "composite": -10.8,
+      "signal": "neutral"
     }
   ],
   "realtime_24h": [
-    {
-      "score": 47.0,
-      "time": "07:00"
-    },
     {
       "score": 50.0,
       "time": "07:30"
@@ -6783,6 +6783,10 @@
     {
       "score": 57.8,
       "time": "06:30"
+    },
+    {
+      "score": 59.3,
+      "time": "07:00"
     }
   ],
   "shortpos": {
@@ -7217,6 +7221,11 @@
     {
       "date": "2026-12-06",
       "index": 104,
+      "hot": false
+    },
+    {
+      "date": "2026-12-07",
+      "index": 87,
       "hot": false
     }
   ]

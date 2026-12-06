@@ -653,3 +653,8 @@ main.months td:nth-child(2), main.months td a { font-weight: 700; }
 .month-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; font-size: 13px; }
 .month-nav a { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); text-decoration: none; white-space: nowrap; }
 .month-nav a:hover { border-color: var(--dim); text-decoration: none; }
+
+/* 2026-12-07 일별 기록 아래 — 월별 기록으로 가는 길 */
+.more-link { margin: 10px 0 0; font-size: 12.5px; text-align: right; }
+.more-link a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.more-link a:hover { text-decoration: underline; }

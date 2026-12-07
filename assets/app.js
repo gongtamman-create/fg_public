@@ -731,9 +731,9 @@
     const st = sp && sp.strength;
     if (!st || typeof st.score !== "number") {
       wrap.style.display = "none";
-      // 강도 데이터 없어도 스탯 카드는 활동 건수로 폴백 (빈 '--' 방지)
+      // 강도 데이터가 없으면 '자료 준비 중' — 글 건수는 공개 화면에 쓰지 않는다(공개 규칙, 2026-12-08).
       const stv = $("#stat-short");
-      if (stv && sp && typeof sp.activity === "number") { stv.textContent = sp.activity; stv.style.color = C.dim; const sts = $("#stat-short-sub"); if (sts) sts.textContent = "오늘 활동(건)"; }
+      if (stv) { stv.textContent = "—"; stv.style.color = C.dim; const sts = $("#stat-short-sub"); if (sts) sts.textContent = "자료 준비 중"; }
       return;
     }
     wrap.style.display = "";

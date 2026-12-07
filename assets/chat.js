@@ -50,11 +50,8 @@
     "돌고래","올빼미","사자","판다","코알라","토끼","수달","원숭이","두더지","고래",
   ];
 
-  /* ── 닉네임 색상 (12색) ── */
-  const NICK_COLORS = [
-    "#FF6B6B","#4ECDC4","#45B7D1","#96CEB4","#FFEAA7","#DDA0DD",
-    "#98D8C8","#F7DC6F","#BB8FCE","#85C1E9","#F0B27A","#82E0AA",
-  ];
+  /* ── 닉네임 색상 (12색) — 색값은 style.css :root 의 --nick-1~12 (2026-12-08). 여기서는 번호만 고른다 ── */
+  const NICK_COLORS = Array.from({ length: 12 }, (_, i) => `var(--nick-${i + 1})`);
 
   /* ── DOM 참조 ── */
   const $ = (s) => document.querySelector(s);
@@ -174,7 +171,7 @@
 
   function renderNick() {
     chatNick.textContent = myNick;
-    chatNick.style.color = isAdmin ? "#E10600" : nickColor(myNick);
+    chatNick.style.color = isAdmin ? "var(--red)" : nickColor(myNick);
   }
 
   function nickColor(nick) {
@@ -212,14 +209,14 @@
   function showAdminLogin() {
 
     const overlay = document.createElement("div");
-    overlay.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;";
-    overlay.innerHTML = `<div style="background:#1a1a2e;border:1px solid #2a2a4a;border-radius:12px;padding:24px;width:280px;text-align:center;">
-      <div style="font-size:24px;margin-bottom:12px;">🪳 살충제 로그인</div>
-      <input id="adm-email" type="email" placeholder="이메일" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#0d1117;color:#e6edf3;box-sizing:border-box;">
-      <input id="adm-pw" type="password" placeholder="비밀번호" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#0d1117;color:#e6edf3;box-sizing:border-box;">
-      <button id="adm-btn" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:none;background:#E10600;color:#fff;font-weight:700;cursor:pointer;">로그인</button>
-      <div id="adm-msg" style="margin-top:8px;font-size:12px;color:#FFAB00;"></div>
-      <button id="adm-close" style="margin-top:8px;background:none;border:none;color:#6e6e8a;cursor:pointer;font-size:12px;">닫기</button>
+    overlay.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:var(--overlay-bg);z-index:9999;display:flex;align-items:center;justify-content:center;";
+    overlay.innerHTML = `<div style="background:var(--track);border:1px solid var(--card-border);border-radius:12px;padding:24px;width:280px;text-align:center;">
+      <div style="font-size:24px;margin-bottom:12px;">살충제 로그인</div>
+      <input id="adm-email" type="email" placeholder="이메일" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid var(--card-border);background:var(--bg);color:var(--text);box-sizing:border-box;">
+      <input id="adm-pw" type="password" placeholder="비밀번호" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid var(--card-border);background:var(--bg);color:var(--text);box-sizing:border-box;">
+      <button id="adm-btn" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:none;background:var(--red);color:var(--on-accent);font-weight:700;cursor:pointer;">로그인</button>
+      <div id="adm-msg" style="margin-top:8px;font-size:12px;color:var(--orange);"></div>
+      <button id="adm-close" style="margin-top:8px;background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;">닫기</button>
     </div>`;
     document.body.appendChild(overlay);
 
@@ -230,7 +227,7 @@
       const msg = overlay.querySelector("#adm-msg");
       try {
         await firebase.auth().signInWithEmailAndPassword(email, pw);
-        msg.style.color = "#00C853";
+        msg.style.color = "var(--green)";
         msg.textContent = "살충 준비 완료. 새로고침합니다...";
         setTimeout(() => { location.href = location.pathname; }, 1000);
       } catch (e) {
@@ -441,7 +438,7 @@
     const nickSpan = document.createElement("span");
     nickSpan.className = "chat-msg-nick";
     nickSpan.textContent = msg.nick;
-    nickSpan.style.color = msg.admin ? "#E10600" : nickColor(msg.nick);
+    nickSpan.style.color = msg.admin ? "var(--red)" : nickColor(msg.nick);
 
     // 관리자: 닉 클릭 시 살충 버튼
     if (isAdmin && !msg.admin && msg.ip) {
@@ -452,7 +449,7 @@
 
         const btn = document.createElement("button");
         btn.className = "chat-admin-action";
-        btn.textContent = "🚫 살충하기";
+        btn.textContent = "살충하기";
         btn.addEventListener("click", async (e) => {
           e.stopPropagation();
           await banUser(msg.ip);

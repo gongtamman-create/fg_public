@@ -16,7 +16,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -36,7 +35,7 @@
 
 <main>
 <h1 style="font-size:20px;font-weight:900;margin:14px 0 6px;">점수 구간별 뜻 — 0~100 다섯 구간</h1>
-<p style="font-size:12px;color:#6e6e8a;">최종 수정: 2026년 12월 5일</p>
+<p style="font-size:12px;color:var(--dim);">최종 수정: 2026년 12월 5일</p>
 <p style="font-size:14px;line-height:1.75;margin:10px 0 14px;">개미공탐지수는 0에서 100까지의 점수를 다섯 구간으로 나누고 구간마다 이름과 색을 붙입니다. 게이지와 달력에 쓰이는 색이 바로 이 구간 색입니다.</p>
 <section class="card">
 <h2 class="section-title">한눈에 보기</h2>
@@ -44,15 +43,15 @@
   <table class="day-table">
     <thead><tr><th>점수</th><th>구간</th><th>색</th></tr></thead>
     <tbody>
-      <tr><td class="mono">0~20</td><td>극단적 공포</td><td><span class="cal-dot" style="background:#E10600;"></span> 빨강</td></tr>
-      <tr><td class="mono">20 초과~40</td><td>공포</td><td><span class="cal-dot" style="background:#FFAB00;"></span> 주황</td></tr>
-      <tr><td class="mono">40 초과~60</td><td>중립</td><td><span class="cal-dot" style="background:#FFD600;"></span> 노랑</td></tr>
-      <tr><td class="mono">60 초과~80</td><td>탐욕</td><td><span class="cal-dot" style="background:#00C853;"></span> 초록</td></tr>
-      <tr><td class="mono">80 초과~100</td><td>극단적 탐욕</td><td><span class="cal-dot" style="background:#009624;"></span> 짙은 초록</td></tr>
+      <tr><td class="mono">0~20</td><td>극단적 공포</td><td><span class="cal-dot" style="background:var(--red);"></span> 빨강</td></tr>
+      <tr><td class="mono">20 초과~40</td><td>공포</td><td><span class="cal-dot" style="background:var(--orange);"></span> 주황</td></tr>
+      <tr><td class="mono">40 초과~60</td><td>중립</td><td><span class="cal-dot" style="background:var(--yellow);"></span> 노랑</td></tr>
+      <tr><td class="mono">60 초과~80</td><td>탐욕</td><td><span class="cal-dot" style="background:var(--green);"></span> 초록</td></tr>
+      <tr><td class="mono">80 초과~100</td><td>극단적 탐욕</td><td><span class="cal-dot" style="background:var(--green-dark);"></span> 짙은 초록</td></tr>
     </tbody>
   </table>
 </div>
-<p style="font-size:12px;color:#6e6e8a;margin-top:10px;">경계에 딱 걸린 점수(20·40·60·80)는 아래쪽 구간에 넣습니다. 화면의 점수는 반올림해 보여 주므로 40으로 보여도 실제 값이 40을 조금 넘으면 중립으로 표시됩니다. 달력 범례에서는 이름을 줄여 극공포·극탐욕으로 적습니다.</p>
+<p style="font-size:12px;color:var(--dim);margin-top:10px;">경계에 딱 걸린 점수(20·40·60·80)는 아래쪽 구간에 넣습니다. 화면의 점수는 반올림해 보여 주므로 40으로 보여도 실제 값이 40을 조금 넘으면 중립으로 표시됩니다. 달력 범례에서는 이름을 줄여 극공포·극탐욕으로 적습니다.</p>
 </section>
 
 <section class="card">
@@ -61,27 +60,27 @@
 </section>
 
 <section class="card">
-<h2 class="section-title"><span class="cal-dot" style="background:#E10600;"></span> 극단적 공포 · 0~20</h2>
+<h2 class="section-title"><span class="cal-dot" style="background:var(--red);"></span> 극단적 공포 · 0~20</h2>
 <p style="font-size:14px;line-height:1.75;">커뮤니티가 손실과 불안 이야기로 덮이는 구간입니다. 급락 직후나 나쁜 소식이 겹친 날 같은 때 나타나곤 하며, 체념하거나 화를 내는 글이 늘어나는 모습입니다. 군중이 겁 쪽으로 가장 심하게 쏠린 상태입니다. 이 구간 자체는 지금까지 사흘을 넘겨 이어진 적이 없지만, 공포 구간과 오가며 겁먹은 분위기가 열흘 넘게 간 적은 있습니다. 점수가 낮다는 사실만으로 바닥이라고 볼 수 없는 까닭입니다.</p>
 </section>
 
 <section class="card">
-<h2 class="section-title"><span class="cal-dot" style="background:#FFAB00;"></span> 공포 · 20 초과~40</h2>
+<h2 class="section-title"><span class="cal-dot" style="background:var(--orange);"></span> 공포 · 20 초과~40</h2>
 <p style="font-size:14px;line-height:1.75;">불안이 우세하지만 공황까지는 아닌 구간입니다. 하락이 며칠 이어지거나 큰 발표를 앞두고 몸을 사리는 때 같은 상황에서 볼 수 있고, 더 빠질까 하는 걱정과 손절 고민이 글의 중심이 됩니다. 얼마나 오래 머무는지를 보세요. 하루 이틀 만에 중립으로 돌아오면 잠깐 놀란 것이고, 며칠째 벗어나지 못하면 투자자들이 지쳐 가고 있다는 뜻으로 읽습니다.</p>
 </section>
 
 <section class="card">
-<h2 class="section-title"><span class="cal-dot" style="background:#FFD600;"></span> 중립 · 40 초과~60</h2>
+<h2 class="section-title"><span class="cal-dot" style="background:var(--yellow);"></span> 중립 · 40 초과~60</h2>
 <p style="font-size:14px;line-height:1.75;">공포 표현과 탐욕 표현의 비중이 평소(지난 기록의 평균)와 비슷한 구간이고, 지금까지 가장 자주 나온 구간이기도 합니다. 중립이라고 아무 일도 없다는 뜻은 아닙니다. 겁먹은 글과 들뜬 글이 함께 늘어도 비중이 평소와 같으면 중립으로 나옵니다. 이럴 때는 숫자보다 방향을 봅니다. 공포 쪽에서 올라온 50점과 탐욕 쪽에서 내려온 50점은 같은 숫자여도 분위기가 다릅니다.</p>
 </section>
 
 <section class="card">
-<h2 class="section-title"><span class="cal-dot" style="background:#00C853;"></span> 탐욕 · 60 초과~80</h2>
+<h2 class="section-title"><span class="cal-dot" style="background:var(--green);"></span> 탐욕 · 60 초과~80</h2>
 <p style="font-size:14px;line-height:1.75;">수익 이야기와 낙관적인 전망이 늘어나는 구간입니다. 오르는 장이 이어질 때 자연스럽게 나타나며 그 자체가 나쁜 신호는 아닙니다. 여러 날 계속되기도 합니다. 여기서 살필 것은 시장보다 내 행동입니다. 평소보다 큰 금액을 넣고 싶어지거나 잘 모르는 종목 이야기에 마음이 급해진다면 분위기에 끌려가고 있는 것입니다.</p>
 </section>
 
 <section class="card">
-<h2 class="section-title"><span class="cal-dot" style="background:#009624;"></span> 극단적 탐욕 · 80 초과~100</h2>
+<h2 class="section-title"><span class="cal-dot" style="background:var(--green-dark);"></span> 극단적 탐욕 · 80 초과~100</h2>
 <p style="font-size:14px;line-height:1.75;">커뮤니티 전체가 들떠 있는 구간입니다. 지금 안 사면 늦는다는 말이 돌고, 조심하자는 글이 놀림을 받기 시작합니다. 다섯 구간 가운데 가장 드물게 나오며, 군중이 낙관 쪽으로 가장 심하게 쏠린 상태입니다. 무언가를 새로 결정하기 전에 한 번 더 따져 볼 때입니다. 그렇다고 곧 떨어진다는 뜻은 아닙니다. 들뜬 분위기가 예상보다 오래가는 일은 흔합니다.</p>
 </section>
 

@@ -12,27 +12,28 @@
   let DATA = null;
   let calendarMonth = null; // 현재 표시 중인 월 (YYYY-MM)
 
+  /* 색은 assets/style.css 의 :root 한 곳에서 정한다 — 여기서는 그 값을 읽기만 한다(2026-12-08).
+     값을 못 읽으면 글자색(currentColor)을 따른다. */
+  const _rootStyle = (() => { try { return getComputedStyle(document.documentElement); } catch (_) { return null; } })();
+  const tok = (name) => ((_rootStyle && _rootStyle.getPropertyValue(name)) || "").trim() || "currentColor";
+  const C = {
+    red: tok("--red"), orange: tok("--orange"), yellow: tok("--yellow"), green: tok("--green"),
+    greenDark: tok("--green-dark"), blue: tok("--blue"), dim: tok("--dim"), line: tok("--card-border"),
+    track: tok("--track"), cool: tok("--cool"), mild: tok("--mild"), warm: tok("--warm"),
+  };
+
   /* ════════════════════════════════════════
-     등급 / 시그널 판정
+     등급 판정
      ════════════════════════════════════════ */
   function getGrade(score) {
-    if (score == null) return { label: "--", color: "#6e6e8a" };
-    if (score <= 20) return { label: "극단적 공포", color: "#E10600" };
-    if (score <= 40) return { label: "공포", color: "#FFAB00" };
-    if (score <= 60) return { label: "중립", color: "#FFD600" };
-    if (score <= 80) return { label: "탐욕", color: "#00C853" };
-    return { label: "극단적 탐욕", color: "#009624" };
+    if (score == null) return { label: "--", color: C.dim };
+    if (score <= 20) return { label: "극단적 공포", color: C.red };
+    if (score <= 40) return { label: "공포", color: C.orange };
+    if (score <= 60) return { label: "중립", color: C.yellow };
+    if (score <= 80) return { label: "탐욕", color: C.green };
+    return { label: "극단적 탐욕", color: C.greenDark };
   }
 
-  function getSignal(score) {
-    if (score == null) return { text: "데이터 없음", color: "#6e6e8a", border: "#1e1e3a" };
-    if (score <= 20) return { text: "🚨 강력 매수", color: "#E10600", border: "#E10600" };
-    if (score <= 30) return { text: "📢 매수", color: "#00C853", border: "#00C853" };
-    if (score <= 35) return { text: "👀 매수 대기", color: "#00C853", border: "#1e3a1e" };
-    if (score >= 80) return { text: "⚠️ 극단적 과열", color: "#E10600", border: "#E10600" };
-    if (score >= 65) return { text: "📊 경계", color: "#FFAB00", border: "#FFAB00" };
-    return { text: "😐 관망", color: "#FFD600", border: "#3a3a1e" };
-  }
 
   function scoreColor(score) {
     return getGrade(score).color;
@@ -42,8 +43,10 @@
      SVG 게이지
      ════════════════════════════════════════ */
   const GAUGE_CX = 140, GAUGE_CY = 155, GAUGE_R = 120;
-  const START_ANGLE = Math.PI * 0.8;
-  const END_ANGLE = Math.PI * 0.2;
+  // 눈금의 양 끝(0점·100점)이 그림 틀(높이 170) 안에 들어오게 거의 반원으로 둔다 — 0.8π~0.2π 였을 때는
+  // 11점 아래·89점 위에서 바늘이 틀 밖(y=225)으로 나가 보이지 않았다(2026-12-08).
+  const START_ANGLE = Math.PI * 0.985;
+  const END_ANGLE = Math.PI * 0.015;
   const ARC_SPAN = (2 * Math.PI) - (START_ANGLE - END_ANGLE);
 
   function polarToXY(cx, cy, r, angle) {
@@ -161,7 +164,7 @@
         const gv = $("#pill-gap-v");
         gv.textContent = (gap >= 0 ? "+" : "") + gap;
         // 방향 색: 공포 쪽 이동=빨강, 탐욕 쪽=초록, 미미(±3)는 회색 — 서술이지 신호 아님
-        gv.style.color = Math.abs(gap) <= 3 ? "#6e6e8a" : gap < 0 ? "#E10600" : "#00C853";
+        gv.style.color = Math.abs(gap) <= 3 ? C.dim : gap < 0 ? C.red : C.green;
       }
     }
     if (hasHybrid) {
@@ -248,7 +251,7 @@
     // 50점 기준선
     const y50 = PAD.top + ch - ((50 - minS) / range) * ch;
     if (y50 > PAD.top && y50 < H - PAD.bottom) {
-      html += `<line x1="0" y1="${y50}" x2="${W}" y2="${y50}" stroke="#333" stroke-width="0.5" stroke-dasharray="3,3"/>`;
+      html += `<line x1="0" y1="${y50}" x2="${W}" y2="${y50}" stroke="${C.line}" stroke-width="0.5" stroke-dasharray="3,3"/>`;
     }
 
     html += `<path d="${areaPath}" fill="url(#sparkGrad)"/>`;
@@ -263,13 +266,13 @@
     const hi = points[maxIdx];
     const hiLabelY = hi.y - 6 < PAD.top ? hi.y + 12 : hi.y - 6;
     html += `<circle cx="${hi.x}" cy="${hi.y}" r="3" fill="${scoreColor(hi.score)}"/>`;
-    html += `<text x="${hi.x}" y="${hiLabelY}" fill="${scoreColor(hi.score)}" font-size="9" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">${Math.round(maxS)}</text>`;
+    html += `<text x="${hi.x}" y="${hiLabelY}" fill="${scoreColor(hi.score)}" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">${Math.round(maxS)}</text>`;
 
     // 최저점 표시
     const lo = points[minIdx];
     const loLabelY = lo.y + 12 > H - PAD.bottom ? lo.y - 6 : lo.y + 12;
     html += `<circle cx="${lo.x}" cy="${lo.y}" r="3" fill="${scoreColor(lo.score)}"/>`;
-    html += `<text x="${lo.x}" y="${loLabelY}" fill="${scoreColor(lo.score)}" font-size="9" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">${Math.round(minS)}</text>`;
+    html += `<text x="${lo.x}" y="${loLabelY}" fill="${scoreColor(lo.score)}" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">${Math.round(minS)}</text>`;
 
     // 마지막 점 (현재)
     const last = points[points.length - 1];
@@ -363,9 +366,9 @@
       $("#stat-hangang").textContent = h.temp + "°C";
       $("#stat-hangang-time").textContent = h.time ? h.time + " 측정" : "";
       // 수온별 색상
-      if (h.temp <= 10) $("#stat-hangang").style.color = "#4FC3F7";
-      else if (h.temp <= 20) $("#stat-hangang").style.color = "#81C784";
-      else $("#stat-hangang").style.color = "#FF8A65";
+      if (h.temp <= 10) $("#stat-hangang").style.color = C.cool;
+      else if (h.temp <= 20) $("#stat-hangang").style.color = C.mild;
+      else $("#stat-hangang").style.color = C.warm;
     } catch (e) {
       $("#stat-hangang").textContent = "--";
     }
@@ -398,7 +401,7 @@
   const VOTE_QUESTIONS = [
     "이번 주 나스닥 오를까?",       // 월 0→일요일 getDay, but we use 1=월
     "이번 주 나스닥 오를까?",       // 월
-    "오늘 매수할 타이밍?",          // 화
+    "오늘 나스닥 오를까?",          // 화 (공개 화면에 매수·매도 낱말을 쓰지 않는다)
     "이번 주 반등할까?",           // 수
     "오늘 시장 분위기는?",          // 목
     "주말 전에 정리해야 할까?",      // 금
@@ -459,8 +462,8 @@
     $("#vote-buttons").style.display = "none";
     $("#vote-result").style.display = "block";
     $("#vote-bar-up").style.width = result.up + "%";
-    $("#vote-up-pct").textContent = `🟢 ${result.up}%`;
-    $("#vote-down-pct").textContent = `🔴 ${result.down}%`;
+    $("#vote-up-pct").textContent = `오른다 ${result.up}%`;
+    $("#vote-down-pct").textContent = `내린다 ${result.down}%`;
 
     // 참여 수 표시
     if (result.total) {
@@ -468,7 +471,7 @@
       if (!note) {
         note = document.createElement("div");
         note.className = "vote-total";
-        note.style.cssText = "font-size:11px;color:#6e6e8a;text-align:center;margin-top:4px;";
+        note.style.cssText = "font-size:11px;color:var(--dim);text-align:center;margin-top:4px;";
         $("#vote-result").appendChild(note);
       }
       note.textContent = `${result.total}명 참여`;
@@ -502,21 +505,21 @@
       const nasdaqUp = prevDay.nasdaq_pct >= 0;
       const majorityUp = prevResult.up > 50;
       if (majorityUp === nasdaqUp) {
-        verdict = `✅ 다수 의견 적중! (나스닥 ${prevDay.nasdaq_pct >= 0 ? "+" : ""}${prevDay.nasdaq_pct.toFixed(2)}%)`;
+        verdict = `다수 의견 적중 (나스닥 ${prevDay.nasdaq_pct >= 0 ? "+" : ""}${prevDay.nasdaq_pct.toFixed(2)}%)`;
       } else {
-        verdict = `❌ 다수 의견 빗나감 (나스닥 ${prevDay.nasdaq_pct >= 0 ? "+" : ""}${prevDay.nasdaq_pct.toFixed(2)}%)`;
+        verdict = `다수 의견 빗나감 (나스닥 ${prevDay.nasdaq_pct >= 0 ? "+" : ""}${prevDay.nasdaq_pct.toFixed(2)}%)`;
       }
     }
 
     // 어제 결과 DOM 삽입
-    let prevEl = $("#vote-prev");
+    let prevEl = _raw$("#vote-prev"); // $() 는 없을 때도 참인 대체 객체를 돌려줘 아래 생성 분기가 영영 안 돌았다(2026-12-08)
     if (!prevEl) {
       prevEl = document.createElement("div");
       prevEl.id = "vote-prev";
-      prevEl.style.cssText = "margin-top:10px;padding-top:10px;border-top:1px solid #1e1e3a;font-size:11px;color:#6e6e8a;";
+      prevEl.style.cssText = "margin-top:10px;padding-top:10px;border-top:1px solid var(--card-border);font-size:11px;color:var(--dim);";
       $("#vote-section").appendChild(prevEl);
     }
-    prevEl.textContent = `어제 (${prevDate.slice(5)}): 🟢${prevResult.up}% 🔴${prevResult.down}% (${prevResult.total}명) ${verdict}`;
+    prevEl.textContent = `어제 (${prevDate.slice(5)}): 오른다 ${prevResult.up}% · 내린다 ${prevResult.down}% (${prevResult.total}명) ${verdict}`;
   }
 
   /* ════════════════════════════════════════
@@ -539,11 +542,11 @@
 
     // 구간 배경 밴드
     const bands = [
-      { y1: 0, y2: 20, fill: "rgba(255,23,68,0.08)" },
-      { y1: 20, y2: 40, fill: "rgba(255,109,0,0.06)" },
-      { y1: 40, y2: 60, fill: "rgba(255,214,0,0.04)" },
-      { y1: 60, y2: 80, fill: "rgba(0,230,118,0.06)" },
-      { y1: 80, y2: 100, fill: "rgba(0,200,83,0.08)" },
+      { y1: 0, y2: 20, fill: C.red, op: 0.08 },
+      { y1: 20, y2: 40, fill: C.orange, op: 0.07 },
+      { y1: 40, y2: 60, fill: C.yellow, op: 0.06 },
+      { y1: 60, y2: 80, fill: C.green, op: 0.07 },
+      { y1: 80, y2: 100, fill: C.greenDark, op: 0.09 },
     ];
 
     let html = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -552,14 +555,14 @@
     bands.forEach((b) => {
       const ry1 = PAD.top + ch - (b.y2 / 100) * ch;
       const ry2 = PAD.top + ch - (b.y1 / 100) * ch;
-      html += `<rect x="${PAD.left}" y="${ry1}" width="${cw}" height="${ry2 - ry1}" fill="${b.fill}"/>`;
+      html += `<rect x="${PAD.left}" y="${ry1}" width="${cw}" height="${ry2 - ry1}" fill="${b.fill}" fill-opacity="${b.op}"/>`;
     });
 
     // Y축 눈금
     [0, 25, 50, 75, 100].forEach((v) => {
       const y = PAD.top + ch - (v / 100) * ch;
-      html += `<line x1="${PAD.left}" y1="${y}" x2="${W - PAD.right}" y2="${y}" stroke="#1e1e3a" stroke-width="0.5"/>`;
-      html += `<text x="${PAD.left - 4}" y="${y + 3}" fill="#6e6e8a" font-size="9" text-anchor="end" font-family="JetBrains Mono">${v}</text>`;
+      html += `<line x1="${PAD.left}" y1="${y}" x2="${W - PAD.right}" y2="${y}" stroke="${C.line}" stroke-width="0.5"/>`;
+      html += `<text x="${PAD.left - 4}" y="${y + 3}" fill="${C.dim}" font-size="9" text-anchor="end" font-family="Inter, sans-serif">${v}</text>`;
     });
 
     // 데이터 포인트
@@ -572,7 +575,7 @@
 
     // 키워드 라인
     const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-    html += `<path d="${linePath}" fill="none" stroke="#448aff" stroke-width="2" stroke-linejoin="round"/>`;
+    html += `<path d="${linePath}" fill="none" stroke="${C.blue}" stroke-width="2" stroke-linejoin="round"/>`;
 
     // AI보강 라인
     const hybridPoints = points.filter((p) => p.hybrid != null);
@@ -584,7 +587,7 @@
         return { x, y };
       }).filter(Boolean);
       const hLine = hPath.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-      html += `<path d="${hLine}" fill="none" stroke="#FFAB00" stroke-width="1.5" stroke-dasharray="4 2" stroke-linejoin="round" opacity="0.7"/>`;
+      html += `<path d="${hLine}" fill="none" stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="4 2" stroke-linejoin="round"/>`;
     }
 
     // 인터랙션 영역 (투명 사각형)
@@ -598,7 +601,7 @@
     data.forEach((d, i) => {
       if (i % labelInterval === 0 || i === data.length - 1) {
         const x = PAD.left + i * xStep;
-        html += `<text x="${x}" y="${H - 4}" fill="#6e6e8a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">${d.date.slice(5)}</text>`;
+        html += `<text x="${x}" y="${H - 4}" fill="${C.dim}" font-size="9" text-anchor="middle" font-family="Inter, sans-serif">${d.date.slice(5)}</text>`;
       }
     });
 
@@ -684,7 +687,7 @@
     }).join("");
 
     if (!zones.length) {
-      el.innerHTML = '<div style="color:#6e6e8a;font-size:13px;text-align:center;padding:16px;">데이터 부족</div>';
+      el.innerHTML = '<div style="color:var(--dim);font-size:13px;text-align:center;padding:16px;">데이터 부족</div>';
     }
   }
 
@@ -701,21 +704,21 @@
     }
     sec.style.display = "";
     const sub = $("#shortpos-sub");
-    if (sub) sub.textContent = `${sp.date} · 개미 베팅 ${sp.activity || 0}건 언급 기준`;
+    if (sub) sub.textContent = `${sp.date} · 개미 베팅 언급 기준`; // 건수는 공개 화면에 쓰지 않는다(공개 규칙)
     const maxAll = Math.max(1, ...shorts.map((t) => t.count || 0), ...longs.map((t) => t.count || 0));
     const rows = (arr, color) => arr.map((t, i) => {
       const pct = Math.round(((t.count || 0) / maxAll) * 100);
-      const lead = i === 0 ? "🔥 " : "";
+      const lead = "";
       return `<div style="display:flex;align-items:center;gap:6px;margin:5px 0;">
-        <span class="mono" style="width:56px;font-weight:700;color:${i === 0 ? color : "#bbb"};font-size:13px;">${lead}${t.ticker}</span>
-        <div style="flex:1;height:12px;background:#1a1a2e;border-radius:3px;overflow:hidden;">
-          <div style="width:${pct}%;height:100%;background:${color};border-radius:3px;opacity:${i === 0 ? 1 : 0.6};"></div>
+        <span class="mono" style="width:56px;font-weight:700;color:${i === 0 ? color : C.dim};font-size:13px;">${lead}${t.ticker}</span>
+        <div style="flex:1;height:12px;background:var(--track);border-radius:3px;overflow:hidden;">
+          <div style="width:${pct}%;height:100%;background:${color};border-radius:3px;opacity:${i === 0 ? 1 : 0.8};"></div>
         </div>
-        <span class="mono" style="width:28px;text-align:right;color:#888;font-size:11px;">${t.count}</span>
+        <span class="mono" style="width:28px;text-align:right;color:var(--dim);font-size:11px;">${t.count}</span>
       </div>`;
-    }).join("") || '<div style="color:#666;font-size:12px;">—</div>';
-    if ($("#shortpos-short-list")) $("#shortpos-short-list").innerHTML = rows(shorts, "#FFAB00");
-    if ($("#shortpos-long-list")) $("#shortpos-long-list").innerHTML = rows(longs, "#009624");
+    }).join("") || '<div style="color:var(--dim);font-size:12px;">—</div>';
+    if ($("#shortpos-short-list")) $("#shortpos-short-list").innerHTML = rows(shorts, C.orange);
+    if ($("#shortpos-long-list")) $("#shortpos-long-list").innerHTML = rows(longs, C.greenDark);
     renderShortposStrength(sp);
     renderShortposTrend(sp);
     const note = $("#shortpos-note");
@@ -730,16 +733,16 @@
       wrap.style.display = "none";
       // 강도 데이터 없어도 스탯 카드는 활동 건수로 폴백 (빈 '--' 방지)
       const stv = $("#stat-short");
-      if (stv && sp && typeof sp.activity === "number") { stv.textContent = sp.activity; stv.style.color = "#9a9ab0"; const sts = $("#stat-short-sub"); if (sts) sts.textContent = "오늘 활동(건)"; }
+      if (stv && sp && typeof sp.activity === "number") { stv.textContent = sp.activity; stv.style.color = C.dim; const sts = $("#stat-short-sub"); if (sts) sts.textContent = "오늘 활동(건)"; }
       return;
     }
     wrap.style.display = "";
     const score = Math.max(0, Math.min(100, st.score));
     // 색: 약함(회색)→중간(주황)→강함(빨강)
-    const color = score >= 80 ? "#E10600" : score >= 50 ? "#FFAB00" : "#888";
+    const color = score >= 80 ? C.red : score >= 50 ? C.orange : C.dim;
     const tier = score >= 80 ? "역대급 쏠림" : score >= 50 ? "평균 이상" : "평이";
     const lbl = $("#shortpos-str-label");
-    if (lbl) lbl.textContent = `🔥 ${st.ticker || ""} 숏 쏠림 강도`;
+    if (lbl) lbl.textContent = `${st.ticker || ""} 숏 쏠림 강도`.trim();
     const sc = $("#shortpos-str-score");
     if (sc) { sc.textContent = `${score} / 100`; sc.style.color = color; }
     const bar = $("#shortpos-str-bar");
@@ -768,19 +771,19 @@
     const lTk = sp.trendLongTicker || "롱";
     const title = $("#shortpos-trend-title");
     if (title) title.innerHTML = `최근 ${trend.length}일 쏠림 추이 · ` +
-      `<span style="color:#FFAB00;">▲ ${sTk} 숏</span> / <span style="color:#009624;">▼ ${lTk} 롱</span>`;
+      `<span style="color:var(--orange);">▲ ${sTk} 숏</span> / <span style="color:var(--green-dark);">▼ ${lTk} 롱</span>`;
     const W = 520, H = 90, mid = H / 2, n = trend.length;
     const gap = 1.5;
     const bw = Math.max(2, (W - gap * (n - 1)) / n);
     const maxV = Math.max(1, ...trend.map((t) => Math.max(t.short || 0, t.long || 0)));
     const sc = (mid - 6) / maxV; // 위/아래 여유 6px
-    let html = `<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="#333" stroke-width="1"/>`;
+    let html = `<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="${C.line}" stroke-width="1"/>`;
     trend.forEach((t, i) => {
       const x = i * (bw + gap);
       const sh = (t.short || 0) * sc;
       const lh = (t.long || 0) * sc;
-      if (sh > 0) html += `<rect x="${x.toFixed(1)}" y="${(mid - sh).toFixed(1)}" width="${bw.toFixed(1)}" height="${sh.toFixed(1)}" fill="#FFAB00" opacity="0.85"/>`;
-      if (lh > 0) html += `<rect x="${x.toFixed(1)}" y="${mid.toFixed(1)}" width="${bw.toFixed(1)}" height="${lh.toFixed(1)}" fill="#009624" opacity="0.85"/>`;
+      if (sh > 0) html += `<rect x="${x.toFixed(1)}" y="${(mid - sh).toFixed(1)}" width="${bw.toFixed(1)}" height="${sh.toFixed(1)}" fill="${C.orange}"/>`;
+      if (lh > 0) html += `<rect x="${x.toFixed(1)}" y="${mid.toFixed(1)}" width="${bw.toFixed(1)}" height="${lh.toFixed(1)}" fill="${C.greenDark}"/>`;
     });
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("preserveAspectRatio", "none");
@@ -834,7 +837,7 @@
     for (let day = 1; day <= lastDay; day++) {
       const dateStr = `${month}-${String(day).padStart(2, "0")}`;
       const score = scoreMap[dateStr];
-      const bg = score != null ? scoreColor(score) : "#1a1a2e";
+      const bg = score != null ? scoreColor(score) : C.track;
       const title = score != null ? `${dateStr}: ${Math.round(score)}점` : dateStr;
       html += `<div class="cal-cell" style="background:${bg}" data-date="${dateStr}" data-score="${score ?? ''}" title="${title}">${day}</div>`;
     }

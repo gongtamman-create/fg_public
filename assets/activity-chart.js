@@ -32,23 +32,26 @@
   const VIEW_W = 320;
   const VIEW_H = 90;
 
-  const COLOR_HOT = "#E10600";
-  const COLOR_WARM = "#FFAB00";
-  const COLOR_NORMAL = "#45B7D1";
-  const COLOR_QUIET = "#2a2a4a";
+  // 색은 assets/style.css 의 :root 에서 읽는다(2026-12-08). 못 읽으면 글자색을 따른다.
+  const _rootStyle = (() => { try { return getComputedStyle(document.documentElement); } catch (_) { return null; } })();
+  const tok = (name) => ((_rootStyle && _rootStyle.getPropertyValue(name)) || "").trim() || "currentColor";
+  const COLOR_HOT = tok("--red");
+  const COLOR_WARM = tok("--orange");
+  const COLOR_NORMAL = tok("--calm");
+  const COLOR_QUIET = tok("--quiet");
 
   const CSS = `
 .act-wrap{position:relative;}
 .act-svg{width:100%;height:100px;display:block;overflow:visible;}
 .act-bar{transition:opacity .15s;cursor:pointer;}
 .act-bar:hover{opacity:.75;}
-.act-axis{display:flex;justify-content:space-between;font-size:10px;color:#666;margin-top:2px;}
-.act-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#777;margin-top:8px;}
+.act-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:2px;}
+.act-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--dim);margin-top:8px;}
 .act-legend span{display:inline-flex;align-items:center;gap:4px;}
 .act-dot{width:8px;height:8px;border-radius:2px;display:inline-block;}
-.act-note{font-size:11px;color:#777;margin-top:8px;line-height:1.5;}
-.act-tip{position:absolute;pointer-events:none;background:#1a1a2e;border:1px solid #2a2a4a;
-  border-radius:6px;padding:5px 8px;font-size:11px;color:#e6edf3;white-space:nowrap;
+.act-note{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5;}
+.act-tip{position:absolute;pointer-events:none;background:var(--tooltip-bg);border:0;
+  border-radius:6px;padding:5px 8px;font-size:11px;color:var(--on-accent);white-space:nowrap;
   opacity:0;transition:opacity .12s;z-index:5;}
 .act-tip.on{opacity:1;}
 `;
@@ -85,7 +88,7 @@
     section.id = "activity-section";
     section.innerHTML = `
       <h3 class="section-title">투자자 활동량 추이</h3>
-      <p class="bt-sub" style="font-size:11px;color:#6e6e8a;margin-bottom:8px;">
+      <p class="bt-sub" style="font-size:11px;color:var(--dim);margin-bottom:8px;">
         평소(같은 요일 최근 4주) 대비 게시 활동량. 100 = 평소 수준.
       </p>
       <div class="act-wrap">
@@ -122,7 +125,7 @@
     const line = document.createElementNS(NS, "line");
     line.setAttribute("x1", 0); line.setAttribute("x2", VIEW_W);
     line.setAttribute("y1", baseY); line.setAttribute("y2", baseY);
-    line.setAttribute("stroke", "#3a3a5a");
+    line.setAttribute("stroke", tok("--dim"));
     line.setAttribute("stroke-width", "1");
     line.setAttribute("stroke-dasharray", "3 3");
     line.setAttribute("vector-effect", "non-scaling-stroke");
@@ -145,11 +148,10 @@
       if (row.index > CLAMP_INDEX) {
         const cut = document.createElementNS(NS, "rect");
         cut.setAttribute("x", i * slot + (slot - barW) / 2);
-        cut.setAttribute("y", 0);
+        cut.setAttribute("y", 4); // 막대 안쪽에 끊긴 금을 낸다 — 맨 위에 흰 띠를 두면 흰 바탕에서 막대가 짧아 보일 뿐이다
         cut.setAttribute("width", barW);
         cut.setAttribute("height", 2);
-        cut.setAttribute("fill", "#fff");
-        cut.setAttribute("opacity", "0.85");
+        cut.setAttribute("fill", tok("--card"));
         cut.setAttribute("pointer-events", "none");
         svg.appendChild(cut);
       }

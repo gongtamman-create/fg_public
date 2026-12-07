@@ -35,7 +35,7 @@
 #                 'unsafe-inline' 없음: 인라인 <script> 는 2026-10-05 전부 외부 파일(assets/boot.js, beacon.js)로 분리했다.
 #                 index.html 에 인라인 <script> 를 다시 넣으면 차단된다 — 외부 파일로 둘 것.
 #   style-src   : 'unsafe-inline' 필요 — index.html style= 속성 35개 + privacy/disclaimer 의 style= + 채팅 관리자 overlay innerHTML.
-#                 fonts.googleapis.com(JetBrains Mono/Noto Sans KR) + cdn.jsdelivr.net(unse Pretendard CSS).
+#                 fonts.googleapis.com(Inter/Noto Sans KR — assets/style.css 맨 위 @import 한 곳에서 부른다, 2026-12-08) + cdn.jsdelivr.net(unse Pretendard CSS).
 #   font-src    : fonts.gstatic.com + cdn.jsdelivr.net(Pretendard woff2).
 #   connect-src : 'self'(data.json, /api/nasdaq·vote·chat·presence) + *.firebaseio.com https/wss(RTDB 구독 — wss 빠지면 구독 실패)
 #                 + *.googleapis.com(Firebase Auth REST: identitytoolkit/securetoken/www) + redalert.red(방문 비콘) + cloudflareinsights.com.

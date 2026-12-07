@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:40:02+09:00",
+  "updated_at": "2026-12-08T05:45:02+09:00",
   "current": {
     "date": "2026-12-07",
     "score": 40.6,
@@ -14,9 +14,9 @@
     "realtime_time": "2026-12-08 05:30:11"
   },
   "nasdaq": {
-    "price": 23802.75,
-    "change": -384.03,
-    "change_pct": -1.59
+    "price": 23795.44,
+    "change": -391.34,
+    "change_pct": -1.62
   },
   "hangang": {
     "temp": 8.9,
@@ -6791,7 +6791,6 @@
   ],
   "shortpos": {
     "date": "2026-12-07",
-    "activity": 252,
     "shorts": [],
     "longs": [
       {

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-07T11:00:03+09:00",
+  "updated_at": "2026-12-07T11:05:02+09:00",
   "current": {
     "date": "2026-12-07",
-    "score": 39.5,
-    "grade": "공포",
+    "score": 46.8,
+    "grade": "중립",
     "daily_score": 64.6,
     "daily_grade": "탐욕",
     "hybrid_score": 62.2,
@@ -11,7 +11,7 @@
     "signal": "neutral",
     "signal_label": "관망 (탐욕 접근)",
     "realtime": true,
-    "realtime_time": "2026-12-07 10:30:12"
+    "realtime_time": "2026-12-07 11:00:13"
   },
   "nasdaq": {
     "price": 24186.78,
@@ -6096,8 +6096,8 @@
   "cnn_comparison": {
     "cnn_score": 39.8,
     "cnn_grade": "공포",
-    "our_score": 39.5,
-    "our_grade": "공포"
+    "our_score": 46.8,
+    "our_grade": "중립"
   },
   "action_detail": {
     "action": "관망 (탐욕 접근)",
@@ -6597,10 +6597,6 @@
   ],
   "realtime_24h": [
     {
-      "score": 52.3,
-      "time": "11:00"
-    },
-    {
       "score": 50.4,
       "time": "11:30"
     },
@@ -6787,6 +6783,10 @@
     {
       "score": 44.3,
       "time": "10:30"
+    },
+    {
+      "score": 66.3,
+      "time": "11:00"
     }
   ],
   "shortpos": {

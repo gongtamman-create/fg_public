@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T22:35:02+09:00",
+  "updated_at": "2026-12-07T22:40:02+09:00",
   "current": {
     "date": "2026-12-07",
     "score": 62.6,
@@ -6094,7 +6094,7 @@
     ]
   },
   "cnn_comparison": {
-    "cnn_score": 39.5,
+    "cnn_score": 39.6,
     "cnn_grade": "공포",
     "our_score": 62.6,
     "our_grade": "탐욕"

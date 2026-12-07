@@ -16,20 +16,42 @@ const W = 1080;
 const H = 1350;
 const PAD = 76;
 
-const C = {
-  bg: '#0b0d17',
-  card: '#161a2c',
-  line: '#272d4c',
-  text: '#eceef8',
-  text2: '#c8cee6',
-  muted: '#8f97bd',
-  faint: '#5a6288',
-  gold: '#f2cd82',
-  goldHi: '#ffdf9e',
-  goldDim: '#b08d4c',
-  up: '#ff6b6b',
-  down: '#5aa9f0',
+/**
+ * 색은 화면과 같은 한 곳(style.css 의 :root)에서 읽는다. 여기에 색 값을 따로 적지 않는다.
+ * 스타일을 못 읽은 경우에만 아래 흑백 기본값으로 그린다(그림이 비지 않게).
+ */
+const INK = '#131722';
+const PAPER = '#ffffff';
+const TOKENS = {
+  bg: ['--bg', PAPER],
+  card: ['--card-1', PAPER],
+  sky: ['--sky-card', PAPER],
+  line: ['--line', INK],
+  text: ['--text', INK],
+  muted: ['--muted', INK],
+  faint: ['--faint', INK],
+  gold: ['--gold', INK],
+  goldHi: ['--gold-hi', INK],
+  goldDim: ['--gold-dim', INK],
+  down: ['--down', INK],
 };
+
+/** 캔버스가 색으로 읽을 수 있는 값인지 본다(그라디언트 같은 값이 들어오면 그리기가 죽는다). */
+function isColor(v) {
+  try { return Boolean(v) && CSS.supports('color', v); } catch { return false; }
+}
+
+/** 그림을 그릴 때마다 한 번 읽는다. */
+function palette() {
+  let cs = null;
+  try { cs = getComputedStyle(document.documentElement); } catch { /* 기본값으로 */ }
+  const out = {};
+  for (const [key, [name, fallback]] of Object.entries(TOKENS)) {
+    const v = cs?.getPropertyValue(name).trim();
+    out[key] = isColor(v) ? v : fallback;
+  }
+  return out;
+}
 
 const FONT = `'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo',
   'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif`;
@@ -80,7 +102,7 @@ function roundRect(g, x, y, w, h, r) {
 }
 
 /** 여섯 효를 그린다. lines 는 아래에서 위 순서. */
-function hexagram(g, x, y, w, lines, movingLine) {
+function hexagram(g, C, x, y, w, lines, movingLine) {
   const bh = 9;
   const gap = 9;
   [...lines].reverse().forEach((v, i) => {
@@ -115,6 +137,8 @@ export async function renderShareCard(fortune) {
   // 웹폰트가 아직 안 실려 있으면 시스템 폰트로 그려져 화면과 달라 보인다.
   try { await document.fonts?.ready; } catch { /* 무시 */ }
 
+  const C = palette();
+
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
@@ -124,25 +148,12 @@ export async function renderShareCard(fortune) {
   g.fillStyle = C.bg;
   g.fillRect(0, 0, W, H);
 
+  // 위쪽의 은은한 금빛 — 화면 배경과 같은 결. 불투명한 두 색 사이로만 흐르게 한다.
   const glow = g.createRadialGradient(W * 0.5, -120, 40, W * 0.5, -120, 900);
-  glow.addColorStop(0, 'rgba(126,110,214,.42)');
-  glow.addColorStop(1, 'rgba(126,110,214,0)');
+  glow.addColorStop(0, C.sky);
+  glow.addColorStop(1, C.bg);
   g.fillStyle = glow;
   g.fillRect(0, 0, W, H);
-
-  // 별 — 위치를 날짜로 고정해 같은 날 같은 그림이 나오게 한다.
-  let seed = 0;
-  for (const ch of fortune.date) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-  for (let i = 0; i < 90; i++) {
-    const x = rnd() * W;
-    const y = rnd() * H;
-    const r = 0.8 + rnd() * 1.5;
-    g.fillStyle = `rgba(255,255,255,${(0.15 + rnd() * 0.45).toFixed(2)})`;
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill();
-  }
 
   let y = PAD + 16;
 
@@ -207,7 +218,7 @@ export async function renderShareCard(fortune) {
   g.stroke();
   y += 46;
 
-  hexagram(g, PAD, y - 6, 96, b.hexagram.lines, b.hexagram.movingLine);
+  hexagram(g, C, PAD, y - 6, 96, b.hexagram.lines, b.hexagram.movingLine);
 
   g.fillStyle = C.text;
   g.font = f(32, 700);
@@ -236,7 +247,7 @@ export async function renderShareCard(fortune) {
 
   for (const t of fortune.tickers.slice(0, 3)) {
     roundRect(g, PAD, y, W - PAD * 2, 108, 18);
-    g.fillStyle = 'rgba(255,255,255,.035)';
+    g.fillStyle = C.card;
     g.fill();
     g.strokeStyle = C.line;
     g.lineWidth = 2;
@@ -267,7 +278,7 @@ export async function renderShareCard(fortune) {
   }
 
   // 꼬리말
-  g.fillStyle = C.goldDim;
+  g.fillStyle = C.gold;
   g.font = f(26, 700);
   g.textAlign = 'center';
   g.fillText('gongtam.com/unse', W / 2, H - PAD + 6);

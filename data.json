@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-09T01:00:03+09:00",
+  "updated_at": "2026-12-09T01:05:02+09:00",
   "current": {
     "date": "2026-12-08",
-    "score": 50.3,
+    "score": 47.2,
     "grade": "중립",
     "daily_score": 58.1,
     "daily_grade": "중립",
     "hybrid_score": 52.2,
     "hybrid_grade": "중립",
     "realtime": true,
-    "realtime_time": "2026-12-09 00:30:15"
+    "realtime_time": "2026-12-09 01:00:12"
   },
   "nasdaq": {
-    "price": 23834.28,
-    "change": 8.24,
-    "change_pct": 0.03
+    "price": 23815.79,
+    "change": -10.25,
+    "change_pct": -0.04
   },
   "hangang": {
     "temp": 9.2,
@@ -6013,16 +6013,12 @@
     }
   ],
   "cnn_comparison": {
-    "cnn_score": 30.6,
+    "cnn_score": 29.7,
     "cnn_grade": "공포",
-    "our_score": 50.3,
+    "our_score": 47.2,
     "our_grade": "중립"
   },
   "realtime_24h": [
-    {
-      "score": 68.9,
-      "time": "01:00"
-    },
     {
       "score": 65.3,
       "time": "01:30"
@@ -6210,6 +6206,10 @@
     {
       "score": 34.2,
       "time": "00:30"
+    },
+    {
+      "score": 49.6,
+      "time": "01:00"
     }
   ],
   "shortpos": {

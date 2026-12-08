@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gongtam.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://gongtam.com/unse/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://gongtam.com/w/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://gongtam.com/w/2026-12-08/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://gongtam.com/about</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://gongtam.com/guide</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://gongtam.com/levels</loc><changefreq>monthly</changefreq></url>

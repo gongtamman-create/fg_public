@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 옛 SW/캐시 자가정리 — 인라인이었으나 CSP(script-src 무 unsafe-inline)를 위해 외부 파일로. 동기 로드 필수(defer 금지). -->
-<script src="assets/boot.js?v=09d29d3a"></script>
+<script src="assets/boot.js?v=ba72179a"></script>
 <title>개미공탐지수 — 한국 투자자 감정 기반 공포·탐욕 지수</title>
-<meta name="description" content="한국 온라인 투자자 커뮤니티 글을 매일 분석해 만든 공포·탐욕 지수. 나스닥과 견준 과거 검증 결과를 함께 공개합니다. 매일 업데이트.">
+<meta name="description" content="한국 온라인 투자자 커뮤니티 글을 매일 분석해 만든 공포·탐욕 지수. 30분마다 지금 분위기를, 매일 아침 하루 점수를 냅니다. 매일 업데이트.">
 <meta name="keywords" content="공포탐욕지수,fear and greed index,미국주식,나스닥,투자심리,개미투자자">
 <meta property="og:title" content="개미공탐지수 — 오늘 점수 확인">
 <meta property="og:description" content="한국 개미투자자 감정 기반 공포·탐욕 지수">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=09d29d3a">
+<link rel="stylesheet" href="assets/style.css?v=ba72179a">
 </head>
 <body class="home">
 <div id="app">
@@ -181,7 +181,6 @@
   <!-- ── 섹션 칩 내비 (개선안 A: 긴 단일 스크롤에 앵커) ── -->
   <nav class="chip-nav" id="chip-nav">
     <button class="chip active" data-target="trend-card">추이</button>
-    <button class="chip" data-target="bt-card">백테스트</button>
     <button class="chip" data-target="shortpos-section">숏 군중</button>
     <button class="chip" data-target="method-card">방법</button>
   </nav>
@@ -217,20 +216,6 @@
     </div>
   </section>
 
-  <!-- ── 백테스트 성과 ── -->
-  <section class="card" id="bt-card">
-    <div class="chart-header">
-      <h3 class="section-title">백테스트 성과</h3>
-      <div class="chart-tabs">
-        <button class="bt-tab active" data-hold="20">20일</button>
-        <button class="bt-tab" data-hold="40">40일</button>
-        <button class="bt-tab" data-hold="120">120일</button>
-      </div>
-    </div>
-    <p class="bt-sub" id="bt-period"></p>
-    <div class="bt-cards" id="bt-cards"></div>
-  </section>
-
   <!-- ── 산출 방법론 ── -->
   <section class="card method-card" id="method-card">
     <h3 class="section-title">산출 방법</h3>
@@ -249,7 +234,7 @@
         <div class="method-label">0 공포 · 100 탐욕</div>
       </div>
     </div>
-    <p class="method-desc" style="margin:12px 0 0;">과거 검증 결과는 위 '백테스트 성과' 칸에 기간과 횟수를 붙여 그대로 공개합니다. 표본이 적은 동안에는 결과가 크게 흔들릴 수 있고, 과거 결과가 미래 수익을 보장하지 않습니다.</p>
+    <p class="method-desc" style="margin:12px 0 0;">이 지수는 분위기를 보여 줄 뿐 매매 시점을 알려 주지 않습니다. 그래서 지난 점수 뒤의 성과 숫자는 싣지 않습니다.</p>
   </section>
 
   <!-- ── 개미 숏/롱 포지션 (베팅 지형 관찰) ── -->
@@ -365,10 +350,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" integrity="sha384-sEVIly94UBRLKWdkYoPpSG7GD/e79YHMrxVyZaOk712Ga7+EAw6w1EFi+xBzBdd+" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" integrity="sha384-EkqK+ezBWJuvO3hfrSx2iVqr3YQbhmnzn8kPhOpBZ+0GMVU5oGSgptwIu8D84HjE" crossorigin="anonymous"></script>
-<script src="assets/app.js?v=09d29d3a"></script>
-<script src="assets/activity-chart.js?v=09d29d3a" defer></script>
-<script src="assets/chat.js?v=09d29d3a"></script>
+<script src="assets/app.js?v=ba72179a"></script>
+<script src="assets/activity-chart.js?v=ba72179a" defer></script>
+<script src="assets/chat.js?v=ba72179a"></script>
 <!-- first-party 방문 통계 (2026-08-15) — assets/beacon.js (인라인이었으나 CSP 를 위해 외부 파일로, 2026-10-05) -->
-<script src="assets/beacon.js?v=09d29d3a" defer></script>
+<script src="assets/beacon.js?v=ba72179a" defer></script>
 </body>
 </html>

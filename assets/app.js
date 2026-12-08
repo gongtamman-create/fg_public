@@ -193,10 +193,6 @@
     initChartTabs();
     initChipNav();
 
-    // 백테스트
-    renderBacktest(d.backtest, 20);
-    initBtTabs();
-
     // 숏 군중 (개미 하락 베팅 관찰)
     renderShortpos(d.shortpos);
 
@@ -664,32 +660,6 @@
     });
   }
 
-  /* ════════════════════════════════════════
-     백테스트 카드
-     ════════════════════════════════════════ */
-  function renderBacktest(bt, holdDays) {
-    if (!bt) return;
-    holdDays = holdDays || 20;
-    $("#bt-period").textContent = `${bt.period} (${bt.trading_days}거래일)`;
-
-    const zoneNames = ["극공포 (<=20)", "공포 (<=30)", "공포 (<=35)"];
-    const zones = (bt.zones || []).filter((z) => zoneNames.includes(z.name) && z.hold_days === holdDays);
-
-    const el = $("#bt-cards");
-    el.innerHTML = zones.map((z) => {
-      const cls = z.return >= 0 ? "up" : "down";
-      return `<div class="bt-card">
-        <div class="bt-name">${z.name}</div>
-        <div class="bt-return mono ${cls}">${z.return >= 0 ? "+" : ""}${z.return}%</div>
-        <div class="bt-win">승률 ${z.win_rate}%</div>
-        <div class="bt-trades">${z.trades}회</div>
-      </div>`;
-    }).join("");
-
-    if (!zones.length) {
-      el.innerHTML = '<div style="color:var(--dim);font-size:13px;text-align:center;padding:16px;">데이터 부족</div>';
-    }
-  }
 
   // 개미 베팅 지형 관찰 — 종목별 순숏(하락 베팅) vs 순롱(상승 베팅).
   // ⚠ 검증된 신호 아님(백테스트 누적 중). 군중심리 관찰 데이터만. 성과 숫자/출처 노출 없음.
@@ -795,15 +765,6 @@
     }
   }
 
-  function initBtTabs() {
-    $$(".bt-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        $$(".bt-tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderBacktest(DATA.backtest, +btn.dataset.hold);
-      });
-    });
-  }
 
   /* ════════════════════════════════════════
      달력 히트맵

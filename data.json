@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T23:10:02+09:00",
+  "updated_at": "2026-12-09T23:15:01+09:00",
   "current": {
     "date": "2026-12-09",
     "score": 81.7,
@@ -6017,7 +6017,7 @@
     }
   ],
   "cnn_comparison": {
-    "cnn_score": 30.2,
+    "cnn_score": 30.3,
     "cnn_grade": "공포",
     "our_score": 81.7,
     "our_grade": "극단적 탐욕"

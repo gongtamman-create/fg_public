@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-10T07:00:03+09:00",
+  "updated_at": "2026-12-10T07:05:02+09:00",
   "current": {
-    "date": "2026-12-09",
-    "score": 52.8,
+    "date": "2026-12-10",
+    "score": 50.9,
     "grade": "중립",
-    "daily_score": 53.9,
+    "daily_score": 52.2,
     "daily_grade": "중립",
-    "hybrid_score": 47.0,
-    "hybrid_grade": "중립",
+    "hybrid_score": null,
+    "hybrid_grade": "",
     "realtime": true,
-    "realtime_time": "2026-12-10 06:30:11"
+    "realtime_time": "2026-12-10 07:00:12"
   },
   "nasdaq": {
     "price": 24063.38,
@@ -23,13 +23,6 @@
     "station": "선유"
   },
   "history": [
-    {
-      "date": "2026-09-11",
-      "score": 38.1,
-      "hybrid": 36.1,
-      "nasdaq_close": 26333.04,
-      "nasdaq_pct": 0.96
-    },
     {
       "date": "2026-09-12",
       "score": 73.7,
@@ -650,6 +643,13 @@
       "date": "2026-12-09",
       "score": 53.9,
       "hybrid": 47.0,
+      "nasdaq_close": 24063.38,
+      "nasdaq_pct": 0.16
+    },
+    {
+      "date": "2026-12-10",
+      "score": 52.2,
+      "hybrid": null,
       "nasdaq_close": null,
       "nasdaq_pct": null
     }
@@ -6014,19 +6014,19 @@
     {
       "date": "2026-12-09",
       "score": 53.9
+    },
+    {
+      "date": "2026-12-10",
+      "score": 52.2
     }
   ],
   "cnn_comparison": {
     "cnn_score": 28.8,
     "cnn_grade": "공포",
-    "our_score": 52.8,
+    "our_score": 50.9,
     "our_grade": "중립"
   },
   "realtime_24h": [
-    {
-      "score": 57.2,
-      "time": "07:00"
-    },
     {
       "score": 43.9,
       "time": "07:30"
@@ -6214,6 +6214,10 @@
     {
       "score": 69.8,
       "time": "06:30"
+    },
+    {
+      "score": 31.2,
+      "time": "07:00"
     }
   ],
   "shortpos": {
@@ -6668,6 +6672,11 @@
       "date": "2026-12-09",
       "index": 58,
       "hot": false
+    },
+    {
+      "date": "2026-12-10",
+      "index": 165,
+      "hot": true
     }
   ]
 }

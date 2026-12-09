@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T09:55:03+09:00",
+  "updated_at": "2026-12-09T10:00:03+09:00",
   "current": {
     "date": "2026-12-09",
     "score": 35.5,
     "grade": "공포",
     "daily_score": 53.9,
     "daily_grade": "중립",
-    "hybrid_score": null,
-    "hybrid_grade": "",
+    "hybrid_score": 47.0,
+    "hybrid_grade": "중립",
     "realtime": true,
     "realtime_time": "2026-12-09 09:30:12"
   },
@@ -649,7 +649,7 @@
     {
       "date": "2026-12-09",
       "score": 53.9,
-      "hybrid": null,
+      "hybrid": 47.0,
       "nasdaq_close": null,
       "nasdaq_pct": null
     }

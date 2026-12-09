@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:15:02+09:00",
+  "updated_at": "2026-12-10T04:20:02+09:00",
   "current": {
     "date": "2026-12-09",
     "score": 61.9,
@@ -12,9 +12,9 @@
     "realtime_time": "2026-12-10 04:00:11"
   },
   "nasdaq": {
-    "price": 23835.91,
-    "change": -190.2,
-    "change_pct": -0.79
+    "price": 23806.15,
+    "change": -219.96,
+    "change_pct": -0.92
   },
   "hangang": {
     "temp": 8.7,
@@ -6017,7 +6017,7 @@
     }
   ],
   "cnn_comparison": {
-    "cnn_score": 29.1,
+    "cnn_score": 29,
     "cnn_grade": "공포",
     "our_score": 61.9,
     "our_grade": "탐욕"

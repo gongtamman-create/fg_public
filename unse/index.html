@@ -2,6 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- CSP: 종목 이름 같은 외부 글이 innerHTML 로 들어가므로 이스케이프가 풀려도 스크립트가 돌지 않게 하는 둘째 둑.
+     정적 호스팅이라 머리글 대신 meta 로 건다. 광고·분석 스크립트를 붙일 때는 script-src 에 그 출처를 더해야 한다
+     (tests/engine.test.js 'CSP' 시험도 함께). style 은 innerHTML 의 style="width:…" 때문에 'unsafe-inline' 을 둔다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 투자 운세 — 별자리 · 띠로 보는 하루</title>
 <meta name="description" content="생년월일로 사주 일주와 별자리를 세워 보는 오늘의 운세. 주역 64괘와 시장 데이터로 오늘 당신과 인연이 닿은 종목을 찾아드립니다.">
@@ -25,7 +30,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="./style.css?v=d5746744">
+<link rel="stylesheet" href="./style.css?v=8858f8e1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 투자 운세","url":"https://gongtam.com/unse/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
 </head>
 <body>
@@ -229,6 +234,6 @@
   <p class="credit footer-links"><a href="/">개미공탐지수 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/disclaimer">면책조항</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터 RED ALERT</a></p>
 </footer>
 
-<script type="module" src="./app.js?v=d5746744"></script>
+<script type="module" src="./app.js?v=8858f8e1"></script>
 </body>
 </html>

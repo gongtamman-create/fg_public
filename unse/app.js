@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, kstDate, marketAge } from './engine.js?v=d5746744';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=d5746744';
-import { SECTOR_KO } from './zodiac.js?v=d5746744';
-import { renderShareCard } from './share.js?v=d5746744';
+import { buildFortune, kstDate, marketAge } from './engine.js?v=8858f8e1';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=8858f8e1';
+import { SECTOR_KO } from './zodiac.js?v=8858f8e1';
+import { renderShareCard } from './share.js?v=8858f8e1';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -408,10 +408,19 @@ function runLookup(query) {
 
   if (!CURRENT) return;
 
-  const found = findTickers(query);
+  const q = String(query ?? '').trim();
+  if (!q) {
+    // 빈 칸으로 누르면 "'' 로는 찾지 못했습니다" 가 나가던 것을 입력 안내로 바꾼다.
+    list.innerHTML = '';
+    msg.textContent = '종목 티커나 회사 이름을 넣어 주세요. 예: AAPL, 삼성전자';
+    msg.hidden = false;
+    return;
+  }
+
+  const found = findTickers(q);
   if (!found.length) {
     list.innerHTML = '';
-    msg.textContent = `'${query}' 로는 찾지 못했습니다. 미국 S&P 500과 한국 코스피 종목을 검색할 수 있습니다.`;
+    msg.textContent = `'${q}' 로는 찾지 못했습니다. 미국 S&P 500과 한국 코스피 종목을 검색할 수 있습니다.`;
     msg.hidden = false;
     return;
   }

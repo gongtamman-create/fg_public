@@ -11,7 +11,7 @@
  * 생일과 오늘의 육십갑자 인덱스를 더해 연지수 자리에 넣고, 시에는 별자리 번호를 쓴다.
  */
 
-import { isCalendarDate } from './saju.js?v=d5746744';
+import { isCalendarDate } from './saju.js?v=8858f8e1';
 
 /** 선천팔괘 수. 1건 2태 3리 4진 5손 6감 7간 8곤. */
 export const TRIGRAMS = {

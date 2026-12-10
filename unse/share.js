@@ -315,5 +315,9 @@ export async function renderShareCard(fortune) {
   g.font = f(19, 500);
   g.fillText('오락 목적이며 투자 자문이 아닙니다', W / 2, H - PAD + 40);
 
-  return new Promise((resolve) => c.toBlob(resolve, 'image/jpeg', 0.92));
+  // 그림을 못 만들면 toBlob 은 null 을 준다. 그대로 넘기면 'null' 네 글자 파일이 JPEG 으로 공유된다.
+  return new Promise((resolve, reject) => c.toBlob(
+    (blob) => (blob ? resolve(blob) : reject(new Error('공유 그림을 만들지 못했습니다.'))),
+    'image/jpeg', 0.92
+  ));
 }

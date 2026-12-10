@@ -22,11 +22,11 @@
 import {
   sectorAffinity, SECTOR_KO, ELEMENT_KO, CHINESE,
   getWesternZodiac, getChineseZodiac,
-} from './zodiac.js?v=203db9a4';
-import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=203db9a4';
-import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=203db9a4';
-import { castHexagram } from './iching.js?v=203db9a4';
-import { stockCompatibility, compatLine } from './compat.js?v=203db9a4';
+} from './zodiac.js?v=d5746744';
+import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=d5746744';
+import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=d5746744';
+import { castHexagram } from './iching.js?v=d5746744';
+import { stockCompatibility, compatLine } from './compat.js?v=d5746744';
 
 /* ── 날짜 (KST 달력 · 시세 기준일 나이) ─────────────────────── */
 

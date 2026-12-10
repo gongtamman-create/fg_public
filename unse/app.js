@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, kstDate, marketAge } from './engine.js?v=203db9a4';
-import { stockCompatibility, compatLine } from './compat.js?v=203db9a4';
-import { SECTOR_KO } from './zodiac.js?v=203db9a4';
-import { renderShareCard } from './share.js?v=203db9a4';
+import { buildFortune, kstDate, marketAge } from './engine.js?v=d5746744';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=d5746744';
+import { SECTOR_KO } from './zodiac.js?v=d5746744';
+import { renderShareCard } from './share.js?v=d5746744';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -233,7 +233,7 @@ function renderBasis(b, total) {
   // 접힌 셈법 — 여기서만 용어와 숫자를 드러낸다.
   const rows = [
     ['나', `일주 ${b.pillar.name} · 오늘 천간과 ${b.tenGod.label}`, b.tenGod.score],
-    ['날', `${b.ganji.name}일 · 일지 ${b.pillar.ji}와 ${b.dayRelation.detail}`, b.dayRelation.score],
+    ['날', `${b.ganji.name}일 · 일지 ${b.pillar.ji}${josa(b.pillar.ji, '과', '와')} ${b.dayRelation.detail}`, b.dayRelation.score],
     ['띠', `${b.yearRelation.detail} · ${b.yearRelation.label}`, b.yearRelation.score],
     ['괘', `제${hx.no}괘 ${hx.ko} · ${hx.movingLine}효 동 · ${hx.fortuneLabel}`, hx.score],
     ['하늘', `${b.aspect.label}${b.aspect.key === 'none' ? '' : ` ${b.aspect.separation}°`}`, b.aspect.score],
@@ -379,8 +379,10 @@ function renderFortune(f) {
 
 /**
  * 티커 또는 회사 이름으로 종목을 찾는다.
- * 티커 완전 일치를 가장 앞에 두고, 그다음 이름이 그 말로 시작하는 것,
+ * 티커 완전 일치, 이름 완전 일치를 가장 앞에 두고, 그다음 이름이 그 말로 시작하는 것,
  * 마지막으로 이름 어딘가에 들어 있는 것 순으로 최대 3개까지 돌려준다.
+ * 이름 완전 일치를 따로 두지 않으면 'SK'·'GS'·'CJ' 같은 지주사가 같은 말로 시작하는
+ * 계열사에 밀려 세 자리 밖으로 빠진다.
  */
 function findTickers(query, limit = 3) {
   const q = query.trim().toUpperCase();
@@ -393,7 +395,7 @@ function findTickers(query, limit = 3) {
   for (const t of TICKERS) {
     const tk = t.ticker.toUpperCase();
     const nm = (t.name ?? '').toUpperCase();
-    if (tk === q) exact.push(t);
+    if (tk === q || nm === q) exact.push(t);
     else if (tk.startsWith(q) || nm.startsWith(q)) starts.push(t);
     else if (nm.includes(q)) contains.push(t);
   }

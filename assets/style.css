@@ -128,7 +128,7 @@ body {
 .spark-label { font-size: 11px; color: var(--dim); margin-bottom: 4px; }
 .spark-svg { width: 100%; height: 60px; display: block; }
 .spark-section { position: relative; overflow: hidden; }
-.spark-range { display: flex; justify-content: space-between; font-size: 10px; color: var(--dim); margin-top: 2px; }
+.spark-range { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-top: 2px; }
 
 /* ── 시그널 배지 ── */
 .signal-section { text-align: center; margin: 10px 0; }
@@ -171,7 +171,7 @@ body {
   margin-bottom: 10px;
 }
 .badge {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--dim);
   background: var(--bg2);
@@ -271,7 +271,7 @@ body {
 .bt-name { font-size: 11px; color: var(--dim); font-weight: 600; }
 .bt-return { font-size: 22px; font-weight: 800; margin: 4px 0; }
 .bt-win { font-size: 12px; color: var(--dim); }
-.bt-trades { font-size: 10px; color: var(--dim); margin-top: 2px; }
+.bt-trades { font-size: 11px; color: var(--dim); margin-top: 2px; }
 
 /* ── 종가 맞추기 ── */
 .predict-desc { font-size: 12px; color: var(--dim); margin-bottom: 10px; }
@@ -321,10 +321,10 @@ body {
 }
 .cal-month { font-size: 13px; font-weight: 700; }
 .cal-legend { display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-.cal-leg-item { font-size: 10px; color: var(--dim); display: flex; align-items: center; gap: 3px; }
+.cal-leg-item { font-size: 11px; color: var(--dim); display: flex; align-items: center; gap: 3px; }
 .cal-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 3px; }
-.cal-weekdays span { font-size: 9px; color: var(--dim); text-align: center; font-weight: 600; }
+.cal-weekdays span { font-size: 11px; color: var(--dim); text-align: center; font-weight: 600; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cal-cell {
   aspect-ratio: 1;
@@ -335,7 +335,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--on-accent);
   font-weight: 600;
 }
@@ -360,7 +360,7 @@ body {
 .method-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .method-stat { text-align: center; padding: 8px 0; }
 .method-num { font-size: 18px; font-weight: 800; }
-.method-label { font-size: 10px; color: var(--dim); margin-top: 2px; }
+.method-label { font-size: 11px; color: var(--dim); margin-top: 2px; }
 .method-details { margin-top: 12px; }
 .method-details summary { font-size: 12px; color: var(--blue); cursor: pointer; font-weight: 600; }
 .method-details ul { margin: 8px 0 0 16px; font-size: 12px; color: var(--dim); }
@@ -392,11 +392,11 @@ body {
 
 /* ── 푸터 ── */
 .footer { text-align: center; padding: 24px 0 16px; }
-.footer-disc { font-size: 10px; color: var(--dim); max-width: 320px; margin: 0 auto 8px; }
+.footer-disc { font-size: 11px; color: var(--dim); max-width: 320px; margin: 0 auto 8px; }
 .footer-links { font-size: 11px; margin-bottom: 8px; }
 .footer-links a { color: var(--dim); text-decoration: none; }
 .footer-links a:hover { color: var(--blue); }
-.footer-copy { font-size: 10px; color: var(--dim); }
+.footer-copy { font-size: 11px; color: var(--dim); }
 
 /* ── 유틸 ── */
 .up { color: var(--green) !important; }
@@ -434,7 +434,7 @@ a:hover { text-decoration: underline; }
 .chat-title { font-size: 13px; font-weight: 700; flex: 1; }
 .chat-online { font-size: 11px; color: var(--green); font-weight: 600; }
 .chat-arrow {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--dim);
   transition: transform .3s;
 }
@@ -466,7 +466,7 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.3px;
 }
 .chat-msg-text { color: var(--text); font-size: 13px; }
-.chat-msg-time { font-size: 10px; color: var(--dim); margin-left: 6px; }
+.chat-msg-time { font-size: 11px; color: var(--dim); margin-left: 6px; }
 .chat-msg-admin .chat-msg-nick { color: var(--red) !important; }
 .chat-msg-admin .chat-msg-text { color: var(--red); }
 .chat-banned {
@@ -487,7 +487,7 @@ a:hover { text-decoration: underline; }
   background: var(--bg);
 }
 .chat-nick {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
   max-width: 90px;
@@ -523,7 +523,7 @@ a:hover { text-decoration: underline; }
   display: inline-block;
   background: var(--red);
   color: var(--on-accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 4px;
@@ -583,7 +583,7 @@ a:hover { text-decoration: underline; }
 .chip.active { border-color: var(--blue); color: var(--on-accent); background: var(--blue); }
 
 /* ── 추이 차트 범례 (개선안 A) ── */
-.chart-legend { display: flex; gap: 12px; font-size: 10px; color: var(--dim); margin: 0 0 6px; }
+.chart-legend { display: flex; gap: 12px; font-size: 11px; color: var(--dim); margin: 0 0 6px; }
 .chart-legend .leg-line { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 4px; }
 .chart-legend .leg-dash { background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px); }
 

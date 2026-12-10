@@ -45,8 +45,8 @@
 .act-svg{width:100%;height:100px;display:block;overflow:visible;}
 .act-bar{transition:opacity .15s;cursor:pointer;}
 .act-bar:hover{opacity:.75;}
-.act-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:2px;}
-.act-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--dim);margin-top:8px;}
+.act-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:2px;}
+.act-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-top:8px;}
 .act-legend span{display:inline-flex;align-items:center;gap:4px;}
 .act-dot{width:8px;height:8px;border-radius:2px;display:inline-block;}
 .act-note{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5;}

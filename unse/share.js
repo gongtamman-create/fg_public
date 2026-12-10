@@ -91,6 +91,29 @@ function wrap(g, text, maxWidth) {
   return lines;
 }
 
+/**
+ * 머리말은 한 줄이 되도록 글씨를 줄여 맞춘다(42px → 30px).
+ * 30px 로도 넘치면 두 줄까지만 쓰고 나머지는 말줄임표로 끊는다.
+ * 종목 카드 셋과 꼬리말 사이 여유가 44px 이라, 머리말 칸이 한 줄(56px)보다
+ * 그만큼 이상 길어지면 셋째 카드가 꼬리말을 덮는다. 두 줄(30px, 줄 간격 44)은 88px 이다.
+ */
+const HEAD_MAX = 42;
+const HEAD_MIN = 30;
+function fitHeadline(g, text, maxWidth) {
+  for (let size = HEAD_MAX; size >= HEAD_MIN; size -= 2) {
+    g.font = f(size, 700);
+    if (g.measureText(text).width <= maxWidth) return { size, lineHeight: 56, lines: [text] };
+  }
+  g.font = f(HEAD_MIN, 700);
+  const lines = wrap(g, text, maxWidth);
+  if (lines.length > 2) {
+    let last = lines.slice(1).join(' ');
+    while (last && g.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
+    lines.splice(1, lines.length - 1, `${last.trimEnd()}…`);
+  }
+  return { size: HEAD_MIN, lineHeight: HEAD_MIN + 14, lines };
+}
+
 function roundRect(g, x, y, w, h, r) {
   g.beginPath();
   g.moveTo(x + r, y);
@@ -189,20 +212,26 @@ export async function renderShareCard(fortune) {
   y += 168;
 
   // 총운
+  // '점'은 숫자 폭(150px 글꼴로 잰 값)의 오른쪽 끝에서 띄운다. 작은 글꼴로 재면 두 자리 숫자에 붙거나 겹친다.
+  const scoreText = String(fortune.score);
   g.fillStyle = C.goldHi;
   g.font = f(150, 800);
-  g.fillText(String(fortune.score), W / 2, y + 118);
+  g.fillText(scoreText, W / 2, y + 118);
+  const scoreRight = W / 2 + g.measureText(scoreText).width / 2;
   g.fillStyle = C.muted;
   g.font = f(30, 500);
-  g.fillText('점', W / 2 + g.measureText(String(fortune.score)).width / 2 + 92, y + 118);
+  g.textAlign = 'left';
+  g.fillText('점', scoreRight + 10, y + 118);
+  g.textAlign = 'center';
 
   y += 168;
 
   g.fillStyle = C.text;
-  g.font = f(42, 700);
-  for (const line of wrap(g, fortune.headline, W - PAD * 2 - 40)) {
+  const head = fitHeadline(g, fortune.headline ?? '', W - PAD * 2 - 40);
+  g.font = f(head.size, 700);
+  for (const line of head.lines) {
     g.fillText(line, W / 2, y);
-    y += 56;
+    y += head.lineHeight;
   }
 
   y += 30;

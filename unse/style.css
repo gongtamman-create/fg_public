@@ -155,7 +155,8 @@ input[type=date] {
   transition: border-color .18s, background .18s;
 }
 input[type=date]:focus {
-  outline: none;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
   border-color: var(--gold-dim);
   background: var(--well-focus);
 }
@@ -273,7 +274,7 @@ button:disabled { opacity: .4; cursor: default; }
   flex: 1; text-align: center; padding: 13px 6px;
   background: var(--well); border: 1px solid var(--line-soft); border-radius: 6px;
 }
-.lucky small { display: block; font-size: 10.5px; color: var(--faint); margin-bottom: 4px; }
+.lucky small { display: block; font-size: 11px; color: var(--faint); margin-bottom: 4px; }
 /* 시간대가 "진시 (07시~09시)"처럼 길어질 수 있어 줄바꿈을 허용한다. */
 .lucky b {
   font-size: 13.5px; color: var(--gold); line-height: 1.4;
@@ -436,7 +437,7 @@ button:disabled { opacity: .4; cursor: default; }
 
 .tk-meta { display: flex; gap: 7px; flex-wrap: wrap; }
 .tk-meta span {
-  font-size: 10.5px; color: var(--faint);
+  font-size: 11px; color: var(--faint);
   background: var(--chip); border-radius: 4px; padding: 3px 8px;
   font-variant-numeric: tabular-nums;
 }
@@ -451,7 +452,7 @@ button:disabled { opacity: .4; cursor: default; }
   transition: border-color .18s, background .18s;
 }
 #lookup::placeholder { color: var(--faint); }
-#lookup:focus { outline: none; border-color: var(--gold-dim); background: var(--well-focus); }
+#lookup:focus { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold-dim); background: var(--well-focus); }
 #lookup-form .primary { flex: 0 0 auto; padding: 13px 18px; font-size: 14px; }
 
 .lookup-msg {
@@ -476,7 +477,7 @@ button:disabled { opacity: .4; cursor: default; }
 .site-footer { padding: 28px 16px 48px; border-top: 1px solid var(--line-soft); margin-top: 28px; }
 .disclaimer { font-size: 11.5px; color: var(--faint); margin: 0 0 10px; line-height: 1.8; }
 .disclaimer strong { color: var(--muted); }
-.credit { font-size: 10.5px; color: var(--faint); margin: 0; }
+.credit { font-size: 11px; color: var(--faint); margin: 0; }
 .site-footer .footer-links { margin-top: 8px; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--gold-hi); }
@@ -512,3 +513,6 @@ button:disabled { opacity: .4; cursor: default; }
   * { scroll-behavior: auto !important; }
 }
 .err p { margin: 0 0 4px; }
+
+/* 키보드 초점(2026-12-11): 단추·고리·접는 칸 모두 같은 금색 테두리로 보이게 */
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

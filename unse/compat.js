@@ -11,8 +11,8 @@
  * 여기서도 난수는 쓰지 않는다.
  */
 
-import { dayGanji, jiRelation, JI } from './saju.js?v=203db9a4';
-import { CHINESE } from './zodiac.js?v=203db9a4';
+import { dayGanji, jiRelation, JI } from './saju.js?v=d5746744';
+import { CHINESE } from './zodiac.js?v=d5746744';
 
 /** 섹터에 오행을 배속한다. zodiac.js 의 오행→섹터 성향과 앞뒤가 맞도록 정했다. */
 export const SECTOR_ELEMENT = {
@@ -37,8 +37,8 @@ const KE = { wood: 'earth', earth: 'water', water: 'fire', fire: 'metal', metal:
 
 const ELEMENT_KO = { wood: '나무', fire: '불', earth: '흙', metal: '쇠', water: '물' };
 
-/** 받침 유무에 따라 조사를 고른다. */
-function josa(word, withBatchim, without) {
+/** 받침 유무에 따라 조사를 고른다. 화면(app.js)도 이것을 쓴다. */
+export function josa(word, withBatchim, without) {
   if (typeof word !== 'string' || !word.length) return without;
   const last = word.charCodeAt(word.length - 1) - 0xac00;
   if (last < 0 || last > 11171) return without; // 한글이 아니면 무난한 쪽으로
@@ -141,7 +141,7 @@ export function stockCompatibility(userJiIndex, userElement, ipoDate, sector) {
     label: grade.label,
     tone: grade.tone,
     ipoDate,
-    // 종목의 '띠'. 상장일의 지지에서 나온다.
+    // 상장일 일진의 지지. 그해의 띠가 아니므로 화면에서는 'OO일생'으로 부른다.
     stockJi: JI[ganji.jiIndex],
     stockAnimal: CHINESE[ganji.jiIndex].ko,
     stockGanji: ganji.name,
@@ -151,7 +151,10 @@ export function stockCompatibility(userJiIndex, userElement, ipoDate, sector) {
   };
 }
 
-/** 궁합을 한 줄로 이르는 말. 종목 카드에 붙는다. */
+/**
+ * 궁합을 한 줄로 이르는 말. 종목 카드에 붙는다.
+ * 종목의 지지는 상장일 일진에서 나오므로 '소띠'처럼 해의 띠로 부르지 않고 일진(기축일생)으로 적는다.
+ */
 export function compatLine(c, userAnimalKo) {
   if (!c || typeof c.ipoDate !== 'string' || !c.relation
     || typeof userAnimalKo !== 'string' || !userAnimalKo.trim()) return null;
@@ -160,5 +163,5 @@ export function compatLine(c, userAnimalKo) {
     c.relation.key === 'pyeong'
       ? '특별히 얽히지 않습니다'
       : `${c.relation.detail}${josa(c.relation.detail, '을', '를')} 이룹니다`;
-  return `${born}년에 시장에 나온 ${c.stockAnimal}띠. 당신의 ${userAnimalKo}띠와 ${rel}.`;
+  return `${born}년에 시장에 나온 ${c.stockGanji}일생. 당신의 ${userAnimalKo}띠와 ${rel}.`;
 }

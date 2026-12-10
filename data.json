@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T23:05:05+09:00",
+  "updated_at": "2026-12-10T23:10:02+09:00",
   "current": {
     "date": "2026-12-10",
     "score": 46.9,
@@ -18,7 +18,7 @@
   },
   "hangang": {
     "temp": 8.3,
-    "time": "22:00",
+    "time": "23:00",
     "ymd": "20261210",
     "station": "선유"
   },
@@ -6021,7 +6021,7 @@
     }
   ],
   "cnn_comparison": {
-    "cnn_score": 28.2,
+    "cnn_score": 27.9,
     "cnn_grade": "공포",
     "our_score": 46.9,
     "our_grade": "중립"

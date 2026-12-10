@@ -4,7 +4,8 @@
    ══════════════════════════════════════════ */
 
 /* 글꼴은 여기 한 곳에서 부른다 — 각 장의 <head> 에 글꼴 줄을 두지 않는다. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap");
+/* 2026-12-11 공용 디자인 체계와 같은 글꼴(Pretendard) — REDFIELD·HUPE·DITTO·운세와 한 벌 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css");
 
 /* 색은 여기 한 곳에서 정한다(2026-12-08 밝은 꼴). 화면 스크립트(app.js · activity-chart.js · chat.js)와
    HTML 의 style= 도 이 값을 읽는다 — 색을 바꿀 때 다른 파일은 고치지 않는다. */
@@ -42,8 +43,8 @@
   --nick-1: #b42318; --nick-2: #0b6e69; --nick-3: #175e86; --nick-4: #2b6b43;
   --nick-5: #7a5b00; --nick-6: #8a3d8a; --nick-7: #1f6f5c; --nick-8: #8a5a00;
   --nick-9: #6b3fa0; --nick-10: #2459a6; --nick-11: #9a4f12; --nick-12: #256b45;
-  --radius: 10px;
-  --font-sans: 'Inter', 'Noto Sans KR', -apple-system, sans-serif;
+  --radius: 6px;          /* 공용 체계: 칸 6 · 작은 칸 4 · 알약 999 */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -196,7 +197,7 @@ body {
   flex: 1;
   padding: 14px;
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--card);
   color: var(--text);
   font-size: 15px;
@@ -246,7 +247,7 @@ body {
   background: var(--tooltip-bg);
   color: var(--on-accent);
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 11px;
   pointer-events: none;
   z-index: 10;
@@ -260,7 +261,7 @@ body {
 .bt-card {
   flex: 1;
   background: var(--bg);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 12px;
   text-align: center;
   border: 1px solid transparent;
@@ -279,7 +280,7 @@ body {
   flex: 1;
   background: var(--bg2);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 10px 14px;
   color: var(--text);
   font-family: var(--font-sans);
@@ -291,7 +292,7 @@ body {
   background: var(--blue);
   color: var(--on-accent);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 10px 18px;
   font-size: 14px;
   font-weight: 700;
@@ -311,7 +312,7 @@ body {
   border: 1px solid var(--card-border);
   color: var(--text);
   width: 28px; height: 28px;
-  border-radius: 6px;
+  border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
   display: flex;
@@ -347,7 +348,7 @@ body {
   background: var(--tooltip-bg);
   color: var(--on-accent);
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 11px;
   pointer-events: none;
   z-index: 100;
@@ -497,7 +498,7 @@ a:hover { text-decoration: underline; }
   flex: 1;
   background: var(--bg2);
   border: 1px solid var(--input-border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 7px 10px;
   color: var(--text);
   font-size: 13px;
@@ -510,7 +511,7 @@ a:hover { text-decoration: underline; }
   background: var(--blue);
   color: var(--on-accent);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 7px 12px;
   font-size: 12px;
   font-weight: 700;
@@ -698,3 +699,10 @@ main.months td:nth-child(2), main.months td a { font-weight: 700; }
 .vote-down::before { background: var(--red); }
 /* 글 속 링크는 밑줄로 알아보게 한다(색만으로는 주변 글자와 구분이 약하다). 표·메뉴·'더 보기'는 제외. */
 main p a, main li a, .footer-copy a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 상태 칸(2026-12-11 공용 디자인 체계 .ds-state 의 밝은 꼴) — 불러오지 못함 · 다시 시도 */
+.state-note { margin: 14px 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--card-border); border-left: 3px solid var(--red); border-radius: var(--radius); }
+.state-note__title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.state-note__body { font-size: 13px; color: var(--dim); }
+.state-note button { margin-top: 10px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: var(--card); border: 1px solid var(--input-border); border-radius: 4px; cursor: pointer; }
+.state-note button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }

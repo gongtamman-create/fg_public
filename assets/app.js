@@ -127,8 +127,26 @@
       DATA = await res.json();
       render();
     } catch (e) {
-      $("#updated").textContent = "데이터 로드 실패";
+      $("#updated").textContent = "갱신 정보를 불러오지 못함";
+      showLoadError();
     }
+  }
+
+  // 불러오지 못했을 때: 숫자 자리에 '--' 만 남기지 않고 무엇이 안 됐는지와 다시 시도 단추를 보인다.
+  function showLoadError() {
+    if (document.getElementById("load-error")) return;
+    const box = document.createElement("div");
+    box.id = "load-error";
+    box.className = "state-note";
+    box.setAttribute("role", "alert");
+    box.innerHTML = '<p class="state-note__title">지수를 불러오지 못했습니다</p>' +
+      '<p class="state-note__body">잠시 뒤 다시 시도해 주세요. 네트워크가 불안정하면 생길 수 있습니다.</p>' +
+      '<button type="button">다시 시도</button>';
+    box.querySelector("button").addEventListener("click", () => { box.remove(); loadData(); });
+    const layout = document.querySelector(".layout");
+    if (layout && layout.parentNode) layout.parentNode.insertBefore(box, layout);
+    else document.body.insertBefore(box, document.body.firstChild);
+    const g = $("#gauge-grade"); if (g) g.textContent = "자료 없음";
   }
 
   function render() {

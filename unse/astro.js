@@ -10,7 +10,7 @@
  * 어스펙트 판정에 ±6~8도의 허용범위(orb)를 쓰므로 이 정도 오차는 결과에 영향을 주지 않는다.
  */
 
-import { jdn } from './saju.js?v=606dd068';
+import { jdn } from './saju.js?v=203db9a4';
 
 /** 회귀황도 12궁 순서. 양자리 0도에서 시작한다. */
 export const TROPICAL_ORDER = [
@@ -76,15 +76,16 @@ export function sunAspect(signId, y, m, d) {
   // 두 황경 사이의 각도. 0~180도로 접는다.
   let sep = Math.abs(sun - center) % 360;
   if (sep > 180) sep = 360 - sep;
+  const angles = { separation: Number(sep.toFixed(1)), sunLongitude: Number(sun.toFixed(1)) % 360 };
 
   for (const a of ASPECTS) {
     if (Math.abs(sep - a.angle) <= a.orb) {
-      return { ...a, separation: Number(sep.toFixed(1)), sunLongitude: Number(sun.toFixed(1)) };
+      return { ...a, ...angles };
     }
   }
   return {
     key: 'none', label: '무각', angle: null, score: 0, tone: 'neutral',
-    separation: Number(sep.toFixed(1)), sunLongitude: Number(sun.toFixed(1)),
+    ...angles,
   };
 }
 

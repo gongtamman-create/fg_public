@@ -11,8 +11,8 @@
  * 여기서도 난수는 쓰지 않는다.
  */
 
-import { dayGanji, jiRelation, JI } from './saju.js?v=606dd068';
-import { CHINESE } from './zodiac.js?v=606dd068';
+import { dayGanji, jiRelation, JI } from './saju.js?v=203db9a4';
+import { CHINESE } from './zodiac.js?v=203db9a4';
 
 /** 섹터에 오행을 배속한다. zodiac.js 의 오행→섹터 성향과 앞뒤가 맞도록 정했다. */
 export const SECTOR_ELEMENT = {
@@ -66,23 +66,25 @@ function elementRelation(user, stock) {
   const s = ELEMENT_KO[stock];
   const sObj = josa(s, '을', '를');
   const uObj = josa(u, '을', '를');
+  const sSubj = josa(s, '이', '가');
+  const uSubj = josa(u, '이', '가');
 
   if (KE[user] === stock) {
     return {
       key: 'wealth', label: '재성', score: 16,
-      text: `${u}이 ${s}${sObj} 다스립니다. 재물이 되는 자리이니 오래 두고 볼수록 좋습니다.`,
+      text: `${u}${uSubj} ${s}${sObj} 다스립니다. 재물이 되는 자리이니 오래 두고 볼수록 좋습니다.`,
     };
   }
   if (SHENG[stock] === user) {
     return {
       key: 'support', label: '인성', score: 12,
-      text: `${s}이 ${u}${uObj} 살립니다. 이 종목의 기운이 당신을 북돋우는 자리입니다.`,
+      text: `${s}${sSubj} ${u}${uObj} 살립니다. 이 종목의 기운이 당신을 북돋우는 자리입니다.`,
     };
   }
   if (SHENG[user] === stock) {
     return {
       key: 'output', label: '식상', score: 6,
-      text: `${u}이 ${s}${sObj} 살립니다. 당신이 내어주는 만큼 자라는 자리입니다.`,
+      text: `${u}${uSubj} ${s}${sObj} 살립니다. 당신이 내어주는 만큼 자라는 자리입니다.`,
     };
   }
   if (user === stock) {
@@ -94,7 +96,7 @@ function elementRelation(user, stock) {
   if (KE[stock] === user) {
     return {
       key: 'pressure', label: '관성', score: -12,
-      text: `${s}이 ${u}${uObj} 누릅니다. 기운이 눌리는 자리이니 한 발 떨어져 보십시오.`,
+      text: `${s}${sSubj} ${u}${uObj} 누릅니다. 기운이 눌리는 자리이니 한 발 떨어져 보십시오.`,
     };
   }
   return { key: 'none', label: '무관', score: 0, text: '' };
@@ -121,19 +123,15 @@ export function stockCompatibility(userJiIndex, userElement, ipoDate, sector) {
   if (typeof ipoDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ipoDate)
     || !Number.isInteger(userJiIndex) || userJiIndex < 0 || userJiIndex > 11
     || !Object.hasOwn(ELEMENT_KO, userElement)) return null;
-  const timestamp = Date.parse(ipoDate);
-  if (!Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0, 10) !== ipoDate) return null;
-
   const [y, m, d] = ipoDate.split('-').map(Number);
-  if (!y || !m || !d) return null;
-
   const ganji = dayGanji(y, m, d);
+  if (!y || !ganji) return null;
   const rel = jiRelation(userJiIndex, ganji.jiIndex);
 
   const stockElement = SECTOR_ELEMENT[sector];
   const elem = stockElement
     ? elementRelation(userElement, stockElement)
-    : { key: 'none', label: '무관', score: 0, text: '' };
+    : { key: 'none', label: '무관', score: 0, text: '업종 정보가 없어 궁합에는 상장일의 지지만 반영했습니다.' };
 
   const score = Math.round(Math.max(5, Math.min(99, 50 + rel.score + elem.score)));
   const grade = GRADES.find((g) => score >= g.min) ?? GRADES[GRADES.length - 1];

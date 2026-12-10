@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, kstDate, marketAge } from './engine.js?v=606dd068';
-import { stockCompatibility, compatLine } from './compat.js?v=606dd068';
-import { SECTOR_KO } from './zodiac.js?v=606dd068';
-import { renderShareCard } from './share.js?v=606dd068';
+import { buildFortune, kstDate, marketAge } from './engine.js?v=203db9a4';
+import { stockCompatibility, compatLine } from './compat.js?v=203db9a4';
+import { SECTOR_KO } from './zodiac.js?v=203db9a4';
+import { renderShareCard } from './share.js?v=203db9a4';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -23,6 +23,7 @@ let DATA = null;
 let TICKERS = null;   // 짧은 키를 엔진이 아는 이름으로 편 것
 let CURRENT = null;   // 마지막으로 그린 운세 (공유에 쓴다)
 let MARKET = 'KR';    // 인연 종목을 어느 시장에서 고를지
+let displayedDay = null; // 머리말과 시세 경고를 그린 한국 날짜
 
 /* ── 유틸 ──────────────────────────────────────────── */
 
@@ -48,9 +49,6 @@ const signClass = (v) => (!Number.isFinite(v) ? '' : v > 0 ? 'up' : v < 0 ? 'dow
  */
 const todayKST = () => kstDate(new Date());
 
-/** 시세 기준일이 평일 며칠 뒤졌는지(engine.js 의 marketAge). 빌드가 멈춰도 화면이 스스로 알아챈다. */
-const priceAge = (dateStr) => marketAge(dateStr, todayKST());
-
 /** 15분 단위 캐시 키. 빌드가 나간 뒤 최대 15분 안에 새 data.json 을 받게 한다. */
 const cacheKey = () => {
   const p = new Intl.DateTimeFormat('en-CA', {
@@ -69,7 +67,7 @@ function safeStore(fn, fallback = null) {
 
 /* ── 렌더 ──────────────────────────────────────────── */
 
-function renderMarket(market, usDate, krDate) {
+function renderMarket(market, usDate, krDate, today) {
   const fg = market.fearGreed;
   const parts = Array.isArray(fg.parts) ? fg.parts.filter(p => p && Number.isFinite(p.value)) : [];
   // 구성요소가 하나도 없으면 실린 점수가 있어도 믿지 않는다(옛 빌드는 이때 50 을 냈다).
@@ -105,8 +103,8 @@ function renderMarket(market, usDate, krDate) {
     .join('');
 
   const marketAsof = $('market-asof');
-  const usAge = priceAge(usDate);
-  const krAge = priceAge(krDate);
+  const usAge = marketAge(usDate, today);
+  const krAge = marketAge(krDate, today);
   const staleLabels = [];
   if (krAge?.stale) staleLabels.push(`한국 ${krDate} (${krAge.days}일 전)`);
   if (usAge?.stale) staleLabels.push(`미국 ${usDate} (${usAge.days}일 전)`);
@@ -114,16 +112,23 @@ function renderMarket(market, usDate, krDate) {
     marketAsof.textContent = `기준일 알림: ${staleLabels.join(' · ')} — 최신 시세가 아직 반영되지 않았습니다.`;
     marketAsof.classList.add('stale-note');
     marketAsof.hidden = false;
-  } else if (usDate || krDate) {
+  } else if (usAge || krAge) {
     const partsDate = [];
-    if (krDate) partsDate.push(`한국 ${krDate}`);
-    if (usDate) partsDate.push(`미국 ${usDate}`);
+    if (krAge) partsDate.push(`한국 ${krDate}`);
+    if (usAge) partsDate.push(`미국 ${usDate}`);
     marketAsof.textContent = `시세 기준일: ${partsDate.join(' · ')}`;
     marketAsof.classList.remove('stale-note');
     marketAsof.hidden = false;
   } else {
     marketAsof.hidden = true;
   }
+}
+
+function renderDay(today) {
+  if (displayedDay === today) return;
+  $('asof').textContent = `오늘 ${today}`;
+  renderMarket(DATA.market, DATA.date, DATA.krDate, today);
+  displayedDay = today;
 }
 
 const reducedMotion = () =>
@@ -289,7 +294,7 @@ function tickerCard(t) {
       ${compatBlock(t)}
       <div class="tk-meta">
         ${t.marketKo ? `<span class="tk-mkt">${escapeHTML(t.marketKo)}</span>` : ''}
-        <span>${escapeHTML(t.sectorKo)}</span>
+        <span>${escapeHTML(t.sectorKo || '업종 미분류')}</span>
         <span>RSI ${Number.isFinite(t.rsi14) ? t.rsi14.toFixed(0) : '—'}</span>
         <span>20일 ${fmtPct(t.ret_20d)}</span>
       </div>
@@ -316,6 +321,16 @@ function applySignImage(el, kind, id) {
   };
   el.dataset.imgId = id;
   probe.src = url;
+}
+
+function renderTickers(f) {
+  const marketDate = f.market === 'KR' ? DATA.krDate : DATA.date;
+  const marketAgeNow = marketAge(marketDate, f.date);
+  const dateNote = $('data-date');
+  if (!marketAgeNow) dateNote.textContent = '시세 기준일을 확인할 수 없습니다.';
+  else if (marketAgeNow.stale) dateNote.textContent = `마지막 시세는 ${marketAgeNow.days}일 전인 ${marketDate} 기준입니다.`;
+  else dateNote.textContent = `${marketDate} 기준 시세입니다.`;
+  $('tickers').innerHTML = f.tickers.map(tickerCard).join('');
 }
 
 function renderFortune(f) {
@@ -348,14 +363,7 @@ function renderFortune(f) {
   $('sector-line').textContent =
     `오늘 당신의 기운과 맞닿은 분야: ${f.sectors.map((s) => s.ko).join(' · ')}`;
 
-  // 한국과 미국은 장 마감일이 달라 기준일이 갈린다. 보고 있는 시장의 날짜를 적는다.
-  const marketDate = (MARKET === 'KR' ? DATA.krDate : DATA.date) ?? f.date;
-  const marketAgeNow = priceAge(marketDate);
-  $('data-date').textContent = marketAgeNow?.stale
-    ? `${marketDate} (${marketAgeNow.days}일 전 시세 — 최신 시세 미반영)`
-    : marketDate;
-
-  $('tickers').innerHTML = f.tickers.map(tickerCard).join('');
+  renderTickers(f);
 
   $('input-card').hidden = true;
   for (const el of $('result').children) el.classList.remove('reveal', 'in');
@@ -438,16 +446,22 @@ const expandTicker = (r) => ({
   vol_ratio: r.v, rs_rank: r.rs,
 });
 
-function show(birthStr) {
+function show(birthStr, today = todayKST()) {
   if (!DATA || typeof birthStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthStr)) return false;
   const [y, m, d] = birthStr.split('-').map(Number);
   if (!y || !m || !d) return false;
 
-  const next = buildFortune({ y, m, d }, todayKST(), TICKERS, DATA.ipo ?? {}, MARKET);
+  const next = buildFortune({ y, m, d }, today, TICKERS, DATA.ipo ?? {}, MARKET);
   if (!next) return false;
+  renderDay(next.date);
+  const sameReading = !$('result').hidden && CURRENT?.birth === next.birth && CURRENT.date === next.date;
   CURRENT = next;
-  safeStore(() => localStorage.setItem(STORE_KEY, birthStr));
-  renderFortune(CURRENT);
+  if (sameReading) {
+    renderTickers(next);
+  } else {
+    safeStore(() => localStorage.setItem(STORE_KEY, birthStr));
+    renderFortune(next);
+  }
   return true;
 }
 
@@ -465,8 +479,7 @@ async function init() {
     .map((t) => `<option value="${escapeHTML(t.ticker)}">${escapeHTML(t.name)}</option>`)
     .join('');
 
-  $('asof').textContent = `오늘 ${todayKST()}`;
-  renderMarket(DATA.market, DATA.date, DATA.krDate);
+  renderDay(todayKST());
 
   // 데이터가 다 실린 뒤에야 버튼을 연다.
   const btn = $('submit-btn');
@@ -490,8 +503,10 @@ $('birth-form').addEventListener('submit', (e) => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible' || !CURRENT) return;
-  if (CURRENT.date !== todayKST()) show($('birth').value);
+  if (document.visibilityState !== 'visible' || !TICKERS) return;
+  const today = todayKST();
+  if (!$('result').hidden && CURRENT && CURRENT.date !== today) show(CURRENT.birth, today);
+  else renderDay(today);
 });
 
 function selectMarket(market) {
@@ -500,7 +515,7 @@ function selectMarket(market) {
   for (const button of $('market-tabs').children) button.classList.toggle('active', button.dataset.market === MARKET);
   safeStore(() => localStorage.setItem(MARKET_KEY, MARKET));
   history.replaceState(null, '', `#market=${MARKET}`);
-  if (CURRENT) show($('birth').value);
+  if (CURRENT && !$('result').hidden) show(CURRENT.birth);
 }
 
 $('market-tabs').addEventListener('click', event => {
@@ -580,6 +595,9 @@ init().catch((e) => {
   btn.textContent = '불러오지 못했습니다';
   $('input-card').insertAdjacentHTML(
     'beforeend',
-    '<p class="err">데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>'
+    '<div class="err" role="alert"><p><b>운세 재료를 불러오지 못했습니다</b></p><p>잠시 뒤 다시 시도해 주세요.</p>' +
+    '<button type="button" class="err-retry">다시 시도</button></div>'
   );
+  const retry = document.querySelector('.err-retry');
+  if (retry) retry.addEventListener('click', () => location.reload());
 });

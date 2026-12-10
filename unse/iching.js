@@ -8,9 +8,10 @@
  *   하괘 = (수의 합 + 시) mod 8  (0이면 8)
  *   동효 = (수의 합 + 시) mod 6  (0이면 6)
  *
- * 여기서는 전통의 '연지수' 자리에 사용자 띠의 지지수를, '시' 자리에 별자리 번호를 넣는다.
- * 띠와 별자리가 각각 괘의 상·하를 가르므로 144조합이 원리에 따라 갈린다.
+ * 생일과 오늘의 육십갑자 인덱스를 더해 연지수 자리에 넣고, 시에는 별자리 번호를 쓴다.
  */
+
+import { isCalendarDate } from './saju.js?v=203db9a4';
 
 /** 선천팔괘 수. 1건 2태 3리 4진 5손 6감 7간 8곤. */
 export const TRIGRAMS = {
@@ -129,14 +130,6 @@ export const YAO_TEXT = {
 };
 
 /**
- * 매화역수로 괘를 뽑는다.
- *
- * @param {number} jiNumber   띠의 지지수 (자=1 … 해=12)
- * @param {number} month      월
- * @param {number} day        일
- * @param {number} signNumber 별자리 번호 (양자리=1 … 물고기자리=12)
- */
-/**
  * 팔괘 번호 → 세 효의 음양. 아래에서 위 순서로 [초, 중, 상], 1이 양(⚊) 0이 음(⚋).
  *
  * 선천팔괘 수 1~8(건태리진손감간곤)은 (8 - 번호)를 3자리 2진수로 쓴 것과 정확히 일치한다.
@@ -146,8 +139,12 @@ function trigramLines(n) {
   return (8 - n).toString(2).padStart(3, '0').split('').map(Number);
 }
 
-export function castHexagram(jiNumber, month, day, signNumber) {
-  const base = jiNumber + month + day;
+/** cycleSum은 두 육십갑자 인덱스(각각 0~59)의 합, signNumber는 양자리부터 센 1~12다. */
+export function castHexagram(cycleSum, month, day, signNumber) {
+  if (!Number.isInteger(cycleSum) || cycleSum < 0 || cycleSum > 118
+    || !Number.isInteger(signNumber) || signNumber < 1 || signNumber > 12
+    || !isCalendarDate(2000, month, day)) return null; // 생년을 받지 않으므로 2월 29일을 허용한다.
+  const base = cycleSum + month + day;
 
   // 나머지가 0이면 8번째(곤) / 6번째 효로 본다. 매화역수의 관례다.
   const upper = base % 8 || 8;

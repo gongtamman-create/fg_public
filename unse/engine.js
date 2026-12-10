@@ -22,11 +22,11 @@
 import {
   sectorAffinity, SECTOR_KO, ELEMENT_KO, CHINESE,
   getWesternZodiac, getChineseZodiac,
-} from './zodiac.js?v=606dd068';
-import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=606dd068';
-import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=606dd068';
-import { castHexagram } from './iching.js?v=606dd068';
-import { stockCompatibility, compatLine } from './compat.js?v=606dd068';
+} from './zodiac.js?v=203db9a4';
+import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=203db9a4';
+import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=203db9a4';
+import { castHexagram } from './iching.js?v=203db9a4';
+import { stockCompatibility, compatLine } from './compat.js?v=203db9a4';
 
 /* ── 날짜 (KST 달력 · 시세 기준일 나이) ─────────────────────── */
 
@@ -187,7 +187,7 @@ const clamp = (v) => Math.round(Math.max(5, Math.min(99, v)));
 /* ── 종목 서술 ─────────────────────────────────────────────── */
 
 function tickerOmen(row, rng, used = new Set()) {
-  const lines = [];
+  let lines = [];
 
   if (row.cross === 'GOLDEN') {
     lines.push(
@@ -262,17 +262,17 @@ function tickerOmen(row, rng, used = new Set()) {
   // 당일 변동이 크면 그것부터 말한다. 장기 추세 문구가 급락한 날에 붙는 모순을 막는다.
   if (Number.isFinite(row.chg1d)) {
     if (row.chg1d >= 3) {
-      lines.push(
+      lines = [
         '오늘 하루 성큼 발을 내디뎠습니다.',
         '하루 사이 기운이 눈에 띄게 솟았습니다.',
         '오늘만큼은 발걸음이 가벼웠습니다.'
-      );
+      ];
     } else if (row.chg1d <= -3) {
-      lines.push(
+      lines = [
         '오늘 하루 부쩍 몸을 낮췄습니다.',
         '하루 사이 기운이 눈에 띄게 꺾였습니다.',
         '오늘은 유난히 발걸음이 무거웠습니다.'
-      );
+      ];
     }
   }
 
@@ -358,26 +358,22 @@ function pickTickers(rng, snapshot, affinity, count = 3) {
  * @param {string} market   'KR' | 'US' — 인연 종목을 어느 시장에서 고를지
  */
 export function buildFortune(birth, today, snapshot, ipo = {}, market = 'KR') {
-  if (!birth || typeof birth !== 'object' || ![birth.y, birth.m, birth.d].every(Number.isInteger)
-    || isoDay(today) === null) return null;
-  const birthDate = new Date(Date.UTC(birth.y, birth.m - 1, birth.d));
+  if (!birth || typeof birth !== 'object' || isoDay(today) === null) return null;
+  const { y, m, d } = birth;
+  // 태어난 날의 간지 = 일주. 일간이 나, 일지가 내 자리다.
+  const pillar = dayGanji(y, m, d);
+  if (!pillar || y < 1900 || y > 2100) return null;
   const [ty, tm, td] = today.split('-').map(Number);
-  if (birth.y < 1900 || birth.y > 2100
-    || birthDate.getUTCFullYear() !== birth.y
-    || birthDate.getUTCMonth() + 1 !== birth.m || birthDate.getUTCDate() !== birth.d) return null;
   snapshot = Array.isArray(snapshot)
     ? snapshot.filter((r) => r && typeof r === 'object' && typeof r.ticker === 'string' && r.ticker.trim() !== '')
     : [];
   ipo = ipo && typeof ipo === 'object' && !Array.isArray(ipo) ? ipo : {};
   market = market === 'US' ? 'US' : 'KR';
-  const { y, m, d } = birth;
 
   const western = getWesternZodiac(m, d);
   const chinese = getChineseZodiac(y, m, d);
   const jiIndex = CHINESE.findIndex((c) => c.id === chinese.id);
 
-  // 태어난 날의 간지 = 일주. 일간이 나, 일지가 내 자리다.
-  const pillar = dayGanji(y, m, d);
   const ganji = dayGanji(ty, tm, td);
 
   const god = tenGod(pillar.ganIndex, ganji.ganIndex);
@@ -423,9 +419,8 @@ export function buildFortune(birth, today, snapshot, ipo = {}, market = 'KR') {
   // 인연 종목은 '후보' 표시가 있는 것 중에서만 고른다(한국은 거래대금 상위).
   // 검색은 전 종목을 대상으로 하므로 여기서만 좁힌다.
   const inMarket = snapshot.filter((r) => (r.market ?? 'US') === market);
-  const flagged = inMarket.filter((r) => r.candidate);
-  const pool = flagged.length >= 40 ? flagged : inMarket;
-  const tickers = pickTickers(rng, pool.length ? pool : snapshot, affinity);
+  const pool = market === 'KR' ? inMarket.filter((r) => r.candidate === true || r.candidate === 1) : inMarket;
+  const tickers = pickTickers(rng, pool, affinity);
 
   return {
     birth: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,

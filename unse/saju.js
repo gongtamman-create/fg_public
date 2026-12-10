@@ -16,6 +16,14 @@ export const GAN_HANJA = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛'
 export const JI = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
 export const JI_HANJA = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 
+/** 달력에 있는 양력 날짜인지 확인한다. */
+export function isCalendarDate(y, m, d) {
+  if (![y, m, d].every(Number.isInteger)) return false;
+  const date = new Date(0);
+  date.setUTCFullYear(y, m - 1, d);
+  return date.getUTCFullYear() === y && date.getUTCMonth() + 1 === m && date.getUTCDate() === d;
+}
+
 /** 율리우스 적일. 그레고리력 기준, 정오 기준 정수값. */
 export function jdn(y, m, d) {
   const a = Math.floor((14 - m) / 12);
@@ -27,6 +35,7 @@ export function jdn(y, m, d) {
 
 /** 그날의 육십갑자. 태어난 날에 쓰면 그것이 곧 일주(日柱)다. */
 export function dayGanji(y, m, d) {
+  if (!isCalendarDate(y, m, d)) return null;
   const i = ((jdn(y, m, d) - 11) % 60 + 60) % 60;
   return {
     index: i,
@@ -62,6 +71,7 @@ const KE = { wood: 'earth', earth: 'water', water: 'fire', fire: 'metal', metal:
  * @param {number} todayGan 오늘 일진의 천간 인덱스
  */
 export function tenGod(dayGan, todayGan) {
+  if (![dayGan, todayGan].every(i => Number.isInteger(i) && i >= 0 && i < GAN.length)) return null;
   const me = GAN_ELEMENT[dayGan];
   const other = GAN_ELEMENT[todayGan];
   const sameYin = GAN_YANG[dayGan] === GAN_YANG[todayGan];
@@ -126,6 +136,7 @@ const JAHYUNG = [4, 6, 9, 11]; // 진·오·유·해는 같은 지지끼리 만�
  * @param {number} b 그날 일진의 지지 인덱스
  */
 export function jiRelation(a, b) {
+  if (![a, b].every(i => Number.isInteger(i) && i >= 0 && i < JI.length)) return null;
   // 삼합 — 서로 다른 지지이면서 4로 나눈 나머지가 같을 때
   if (a !== b && a % 4 === b % 4) {
     return { key: 'samhap', label: '삼합', score: 28, tone: 'best', detail: SAMHAP_NAME[a % 4] };

@@ -434,13 +434,17 @@
     if (titleEl) titleEl.textContent = getVoteQuestion();
 
     const today = DATA.current.date;
-    const saved = localStorage.getItem("vote_" + today);
+    const saved = readStore("vote_" + today);
     if (saved) {
-      showVoteResult(JSON.parse(saved));
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.up === "number") showVoteResult(parsed);
+      } catch { /* 깨진 값은 무시하고 투표 단추를 그대로 둔다 */ }
     }
 
     // 이전 결과 표시
-    renderYesterdayVote(today);
+    renderYesterdayVote(today).catch(() => {});
+    renderMyVoteRecord(today);
   }
 
   function initVote() {
@@ -461,7 +465,8 @@
             console.warn("투표 실패:", result.error);
             return;
           }
-          localStorage.setItem("vote_" + today, JSON.stringify(result));
+          writeStore("vote_" + today, JSON.stringify(result));
+          writeStore("myvote_" + today, vote === "up" ? "up" : "down");
           showVoteResult(result);
         } catch (e) {
           // Firebase 직접 폴백 제거 (2026-06-11): votes 쓰기 규칙이 auth!=null 요구 + 익명 인증 미사용이라
@@ -490,6 +495,52 @@
       }
       note.textContent = `${result.total}명 참여`;
     }
+    // 내일 다시 볼 까닭 — 내 선택과 채점 시각
+    const mine = readStore("myvote_" + DATA.current.date);
+    if (mine === "up" || mine === "down") {
+      let me = _raw$("#vote-mine");
+      if (!me) {
+        me = document.createElement("div");
+        me.id = "vote-mine";
+        me.style.cssText = "font-size:12px;color:var(--text);text-align:center;margin-top:8px;";
+        $("#vote-result").appendChild(me);
+      }
+      me.textContent = `내 선택: ${mine === "up" ? "오른다" : "내린다"} · 맞았는지는 내일 아침 7시 점수와 함께 여기서 알려 드려요`;
+    }
+  }
+
+  // localStorage 를 못 쓰는 브라우저(사생활 모드 등)에서도 화면이 죽지 않게
+  function readStore(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* 저장 못 해도 투표는 된다 */ }
+  }
+
+  // 내 예측 기록 — 이 기기에 남긴 내 선택을 그날 나스닥 등락과 맞춰 본다(서버에 보내지 않는다)
+  function renderMyVoteRecord(today) {
+    const history = Array.isArray(DATA.history) ? DATA.history.slice(-90) : [];
+    let n = 0, hit = 0, streak = 0, last = null;
+    for (const day of history) {
+      if (!day || day.date >= today || typeof day.nasdaq_pct !== "number") continue;
+      const mine = readStore("myvote_" + day.date);
+      if (mine !== "up" && mine !== "down") continue;
+      const ok = (mine === "up") === (day.nasdaq_pct >= 0);
+      n += 1; if (ok) { hit += 1; streak += 1; } else { streak = 0; }
+      last = { date: day.date, mine, ok, pct: day.nasdaq_pct };
+    }
+    if (!n) return;
+    let el = _raw$("#vote-my-record");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "vote-my-record";
+      el.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:12px;color:var(--text);line-height:1.6;";
+      $("#vote-section").appendChild(el);
+    }
+    const pct = `${last.pct >= 0 ? "+" : ""}${last.pct.toFixed(2)}%`;
+    const lastLine = `${last.date.slice(5)} 내 선택 ${last.mine === "up" ? "오른다" : "내린다"} → ${last.ok ? "적중" : "빗나감"} (나스닥 ${pct})`;
+    el.textContent = `내 예측 기록: ${n}번 중 ${hit}번 적중${streak >= 2 ? ` · ${streak}연속 적중` : ""}\n${lastLine}`;
+    el.style.whiteSpace = "pre-line";
   }
 
   async function renderYesterdayVote(today) {

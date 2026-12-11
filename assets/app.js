@@ -193,7 +193,7 @@
     }
     // 게이지 하단 날짜줄에 실시간 시각 병기
     if (c.realtime && c.realtime_time) {
-      $("#gauge-date").textContent = `실시간 ${c.realtime_time.slice(11, 16)} · ${c.date}`;
+      $("#gauge-date").textContent = `실시간 ${c.realtime_time.slice(11, 16)} · ${c.realtime_time.slice(0, 10)}`;
     }
 
     // 24시간 스파크라인
@@ -965,7 +965,13 @@
   function renderDayTable(history) {
     if (!history) return;
     const tbody = $("#day-tbody");
-    const recent = history.slice(-10).reverse();
+    // D일 점수(D일 07:00 집계)는 그 전 미장 종가에 대한 반응 — 나스닥 칸은 앞 줄(직전 기록)의 종가를 둔다.
+    // history.nasdaq_pct 자체는 투표 적중 판정이 D일 값으로 쓰므로 바꾸지 않는다.
+    const rows = history.map((d, i) => {
+      const prev = i > 0 ? history[i - 1] : null;
+      return { ...d, nasdaq_close: prev ? prev.nasdaq_close : null, nasdaq_pct: prev ? prev.nasdaq_pct : null };
+    });
+    const recent = rows.slice(-10).reverse();
     tbody.innerHTML = recent.map((d) => {
       const pctCls = d.nasdaq_pct > 0 ? "up" : d.nasdaq_pct < 0 ? "down" : "dim";
       const pctStr = d.nasdaq_pct != null ? `${d.nasdaq_pct > 0 ? "+" : ""}${d.nasdaq_pct.toFixed(2)}%` : "—";

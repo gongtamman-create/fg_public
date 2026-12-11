@@ -26,6 +26,16 @@ export const ROOMS = {
   gongtam: { messages: "messages", rate: "chat_rate", presence: "presence" },
 };
 
+/**
+ * 요청의 room → 경로 묶음, 허용 목록에 없으면 null. 방 조회는 여기만 쓴다.
+ * `ROOMS[room]` 을 바로 쓰면 room="constructor"·"__proto__" 가 상속된 값(참)을 돌려받아 검사를 지나고,
+ * 경로가 undefined 가 되어 DB 시크릿으로 `/undefined.json` 에 쓰게 된다(규칙의 `$other` 잠금을 우회).
+ */
+export function roomPaths(room) {
+  const key = String(room ?? "");
+  return Object.prototype.hasOwnProperty.call(ROOMS, key) ? ROOMS[key] : null;
+}
+
 // CORS 허용 오리진 — 임베드 사이트가 늘면 여기만 추가.
 export const ALLOWED_ORIGINS = new Set([
   "https://gongtam.com",

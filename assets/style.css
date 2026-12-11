@@ -706,3 +706,27 @@ main p a, main li a, .footer-copy a { text-decoration: underline; text-underline
 .state-note__body { font-size: 13px; color: var(--dim); }
 .state-note button { margin-top: 10px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: var(--card); border: 1px solid var(--input-border); border-radius: 4px; cursor: pointer; }
 .state-note button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ══════════════════════════════════════════
+   2026-12-11 휴대폰 점검(iPhone 13) — 손가락으로 누르는 자리는 44px 이상, 빈 채팅 안내, 첫 화면 한 줄 소개
+   마우스 화면(pointer: fine)은 종전 크기 그대로 둔다
+   ══════════════════════════════════════════ */
+.tagline { order: 2; width: 100%; margin: 0; font-size: 12.5px; color: var(--dim); }
+.chat-messages:empty::before { content: "최근 10분 동안 올라온 말이 없습니다. 첫 마디를 남겨 보세요."; display: block; padding: 24px 4px; text-align: center; font-size: 13px; color: var(--dim); }
+@media (pointer: coarse) {
+  .site-nav a, a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .chip, .chart-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-top: 0; padding-bottom: 0; font-size: 12.5px; }
+  .chip-nav, .chart-tabs { gap: 8px; }
+  .cal-btn { width: 44px; height: 44px; }
+  .chat-wrap.collapsed { height: 44px; }
+  .chat-header { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .chat-body { height: calc(100% - 44px); }
+  #app { padding-bottom: 52px; }
+  /* 16px 아래 글자의 입력칸은 iOS 가 누르는 순간 화면을 확대한다 */
+  .chat-input { min-height: 44px; font-size: 16px; }
+  .chat-send { min-height: 44px; min-width: 52px; }
+  .footer-links a { display: inline-block; min-height: 44px; line-height: 44px; }
+  .month-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  main.months td:first-child a { display: block; min-height: 44px; line-height: 44px; margin: -8px -10px; padding: 0 10px; }
+}
+@media (min-width: 1040px) { body.home .tagline { display: none; } }

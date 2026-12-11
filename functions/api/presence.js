@@ -27,7 +27,7 @@
  *
  * 환경변수 필요: FIREBASE_DB_SECRET (chat.js · vote.js 와 동일 키). 미설정 → 500 (조용한 무시 금지).
  */
-import { DB_URL, ROOMS, jsonHeaders, preflight, dbAuth, ipHash } from "../_lib/shared.js";
+import { DB_URL, roomPaths, jsonHeaders, preflight, dbAuth, ipHash } from "../_lib/shared.js";
 
 const TTL_MS = 120_000;
 const MIN_INTERVAL_MS = 10_000;
@@ -61,7 +61,7 @@ export async function onRequestGet(context) {
     const auth = dbAuth(env);
     if (!auth) return fail(500, "server misconfigured");
     const room = new URL(request.url).searchParams.get("room") || "gongtam";
-    const paths = ROOMS[room];
+    const paths = roomPaths(room);
     if (!paths) return fail(400, "bad room");
     const data = await readNode(`${DB_URL}/${paths.presence}.json${auth}`);
     const { live } = scan(data, Date.now(), null);
@@ -90,7 +90,7 @@ export async function onRequestPost(context) {
       if (!body || typeof body !== "object") return fail(400, "bad body");
     }
     const room = String(body.room ?? "gongtam");
-    const paths = ROOMS[room];
+    const paths = roomPaths(room);
     if (!paths) return fail(400, "bad room");
 
     const hash = await ipHash(request, env);

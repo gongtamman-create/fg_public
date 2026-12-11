@@ -47,7 +47,7 @@
 // 서버는 둘을 **합쳐서** 검증하므로 차단 능력은 분리 전과 동일하다.
 import BANNED from "../../assets/banned-words.json";
 import BANNED_PRIVATE from "./banned-words-private.json";
-import { DB_URL, ROOMS, jsonHeaders, preflight, dbAuth, ipHash } from "../_lib/shared.js";
+import { DB_URL, roomPaths, jsonHeaders, preflight, dbAuth, ipHash } from "../_lib/shared.js";
 
 const MAX_MSG_LEN = 20;
 const MAX_NICK_LEN = 30;
@@ -108,7 +108,7 @@ export async function onRequestPost(context) {
     const room = String(body.room ?? "gongtam");
 
     // ── 방 화이트리스트 ──
-    const paths = ROOMS[room];
+    const paths = roomPaths(room);
     if (!paths) return fail(400, "bad room");
 
     // ── 입력 검증 (클라이언트 검사는 UX일 뿐, 여기가 정본) ──

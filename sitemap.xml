@@ -10,4 +10,7 @@
   <url><loc>https://gongtam.com/faq</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://gongtam.com/privacy</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://gongtam.com/disclaimer</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://gongtam.com/m/records</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://gongtam.com/m/weekdays</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://gongtam.com/m/after-extremes</loc><changefreq>daily</changefreq></url>
 </urlset>

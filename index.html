@@ -31,7 +31,7 @@
   <!-- ── 헤더 ── -->
   <header class="header">
     <h1 class="logo">개미공탐지수</h1>
-    <span class="updated" id="updated">로딩 중...</span>
+    <span class="updated" id="updated">1342일 분석 · 11:05 갱신</span>
     <p class="tagline">한국 개미 투자자들이 쓴 글로 매일 재는 공포·탐욕 지수 — 0에 가까울수록 공포, 100에 가까울수록 탐욕</p>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="/" aria-current="page">오늘 지수</a>
@@ -72,8 +72,8 @@
         <circle id="gauge-needle-inner" r="4"/>
       </svg>
       <div class="gauge-center">
-        <div class="gauge-score" id="gauge-score">--</div>
-        <div class="gauge-grade" id="gauge-grade">로딩 중</div>
+        <div class="gauge-score" id="gauge-score">41</div>
+        <div class="gauge-grade" id="gauge-grade">중립</div>
       </div>
     </div>
     <!-- 3눈금 병기 (개선안 A, 2026-08-28) — 실시간(게이지)·일일·AI가 갈라지는 날이 정보다.
@@ -81,17 +81,17 @@
     <div class="score-pills" id="realtime-badge" style="display:none;">
       <div class="pill" id="pill-daily" style="display:none;">
         <span class="pill-label">일일(아침 7시)</span>
-        <span class="pill-value mono" id="pill-daily-v">--</span>
+        <span class="pill-value mono" id="pill-daily-v">42</span>
       </div>
       <div class="pill-divider"></div>
       <div class="pill" id="pill-hybrid" style="display:none;">
         <span class="pill-label">AI 하이브리드</span>
-        <span class="pill-value mono" id="pill-hybrid-v">--</span>
+        <span class="pill-value mono" id="pill-hybrid-v">36</span>
       </div>
       <div class="pill-divider"></div>
       <div class="pill" id="pill-gap" style="display:none;">
         <span class="pill-label">괴리(실시간−일일)</span>
-        <span class="pill-value mono" id="pill-gap-v">--</span>
+        <span class="pill-value mono" id="pill-gap-v">-1</span>
       </div>
     </div>
     <p class="gauge-date" id="gauge-date"></p>
@@ -110,17 +110,17 @@
     <div class="vs-row">
       <div class="vs-col">
         <span class="vs-label">개미공탐</span>
-        <span class="vs-score mono" id="vs-our">--</span>
+        <span class="vs-score mono" id="vs-our">41</span>
         <span class="vs-grade" id="vs-our-grade"></span>
       </div>
       <div class="vs-mid">
         <span class="vs-label">괴리</span>
-        <span class="vs-gap mono" id="vs-gap">--</span>
+        <span class="vs-gap mono" id="vs-gap">16.7p</span>
         <div class="vs-bar"><div class="vs-bar-fill" id="vs-bar-fill"></div></div>
       </div>
       <div class="vs-col">
         <span class="vs-label">CNN 월가</span>
-        <span class="vs-score mono" id="vs-cnn">--</span>
+        <span class="vs-score mono" id="vs-cnn">24</span>
         <span class="vs-grade" id="vs-cnn-grade"></span>
       </div>
     </div>
@@ -131,17 +131,17 @@
   <section class="stats-row">
     <div class="stat-card">
       <span class="stat-label">나스닥 (전일)</span>
-      <span class="stat-value" id="stat-nasdaq">--</span>
+      <span class="stat-value" id="stat-nasdaq">23,334</span>
       <span class="stat-sub" id="stat-nasdaq-pct"></span>
     </div>
     <div class="stat-card">
       <span class="stat-label">숏 군중</span>
-      <span class="stat-value" id="stat-short">--</span>
+      <span class="stat-value" id="stat-short">36</span>
       <span class="stat-sub" id="stat-short-sub"></span>
     </div>
     <div class="stat-card">
       <span class="stat-label">한강 수온</span>
-      <span class="stat-value" id="stat-hangang">--</span>
+      <span class="stat-value" id="stat-hangang">8.4°C</span>
       <span class="stat-sub" id="stat-hangang-time"></span>
     </div>
   </section>
@@ -247,7 +247,7 @@
     <div id="shortpos-strength" style="display:none;margin:10px 0 14px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
         <span style="font-size:12px;font-weight:700;color:var(--dim);" id="shortpos-str-label">숏 쏠림 강도</span>
-        <span class="mono" style="font-size:13px;font-weight:800;" id="shortpos-str-score">--</span>
+        <span class="mono" style="font-size:13px;font-weight:800;" id="shortpos-str-score">36 / 100</span>
       </div>
       <div style="height:10px;background:var(--track);border-radius:5px;overflow:hidden;">
         <div id="shortpos-str-bar" style="height:100%;width:0;border-radius:5px;transition:width .4s;"></div>

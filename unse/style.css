@@ -279,6 +279,7 @@ button:disabled { opacity: .4; cursor: default; }
 .lucky b {
   font-size: 13.5px; color: var(--gold); line-height: 1.4;
   display: block; word-break: keep-all; font-weight: 700;
+  white-space: pre-line; /* app.js 가 시 이름과 (시각 범위) 사이에 넣은 줄바꿈만 쓴다 */
 }
 
 /* ── 오늘 닿은 것 (괘·날·하늘) ─────────── */
@@ -330,6 +331,7 @@ button:disabled { opacity: .4; cursor: default; }
   font-size: 12px; color: var(--faint);
   display: inline-flex; align-items: center; gap: 7px;
   padding: 6px 0; transition: color .16s;
+  min-height: 44px; /* 휴대폰 터치 자리 하한 */
 }
 .method > summary::-webkit-details-marker { display: none; }
 .method > summary::before {
@@ -384,7 +386,8 @@ button:disabled { opacity: .4; cursor: default; }
 
 .market-tabs { display: flex; gap: 4px; flex: 0 0 auto; padding: 3px; background: var(--chip); border: 1px solid var(--line-soft); border-radius: 6px; }
 .mkt {
-  padding: 6px 12px; font-size: 12px; font-weight: 700;
+  min-height: 44px; /* 휴대폰 터치 자리 하한 — 글자는 작아도 누르는 칸은 44px */
+  padding: 6px 14px; font-size: 12px; font-weight: 700;
   background: transparent; border: 0; border-radius: 4px;
   color: var(--muted); font-family: inherit; letter-spacing: -.02em;
   transition: color .15s, background .15s;
@@ -479,7 +482,11 @@ button:disabled { opacity: .4; cursor: default; }
 .disclaimer strong { color: var(--muted); }
 .credit { font-size: 11px; color: var(--faint); margin: 0; }
 .site-footer .footer-links { margin-top: 8px; }
-.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a {
+  color: var(--muted); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; /* 휴대폰 터치 자리 하한 */
+}
 .site-footer a:hover { color: var(--gold-hi); }
 
 .err { color: var(--text-2); font-size: 13px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--err); border-radius: var(--radius); text-align: left; }

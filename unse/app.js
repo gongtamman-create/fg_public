@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, kstDate, marketAge } from './engine.js?v=8858f8e1';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=8858f8e1';
-import { SECTOR_KO } from './zodiac.js?v=8858f8e1';
-import { renderShareCard } from './share.js?v=8858f8e1';
+import { buildFortune, kstDate, marketAge } from './engine.js?v=1ca7fbbf';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=1ca7fbbf';
+import { SECTOR_KO } from './zodiac.js?v=1ca7fbbf';
+import { renderShareCard } from './share.js?v=1ca7fbbf';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -356,7 +356,8 @@ function renderFortune(f) {
 
   $('lk-num').textContent = f.lucky.number;
   $('lk-color').textContent = f.lucky.color;
-  $('lk-time').textContent = f.lucky.time;
+  // '오시 (11시~13시)' 가 좁은 칸에서 괄호 안이 잘려 접히지 않게, 시 이름 뒤에서만 줄을 바꾼다.
+  $('lk-time').textContent = String(f.lucky.time ?? '').replace(' (', '\n(');
 
   renderBasis(f.basis, f.score);
 

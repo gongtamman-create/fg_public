@@ -1,4 +1,4 @@
-import { lichunDate } from './astro.js?v=8858f8e1';
+import { lichunDate } from './astro.js?v=1ca7fbbf';
 
 /**
  * 별자리(12) · 띠(12) 판별과 오행/원소 → 섹터 성향 매핑.
@@ -156,15 +156,4 @@ export function sectorAffinity(western, chinese) {
     .filter(([, w]) => w > 0)
     .sort((a, b) => b[1] - a[1])
     .map(([sector, weight]) => ({ sector, weight }));
-}
-
-/** 144개 조합 전체를 만들어 반환한다. 빌드 시 순회용. */
-export function allCombos() {
-  const out = [];
-  for (const w of WESTERN) {
-    for (const c of CHINESE) {
-      out.push({ key: `${w.id}-${c.id}`, western: w, chinese: c });
-    }
-  }
-  return out;
 }

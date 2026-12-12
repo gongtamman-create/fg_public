@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://gongtam.com/sitemap.xml
 Sitemap: https://gongtam.com/m/sitemap.xml
+Sitemap: https://gongtam.com/read/sitemap.xml

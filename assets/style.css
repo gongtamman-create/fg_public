@@ -10,28 +10,28 @@
 /* 색은 여기 한 곳에서 정한다(2026-12-08 밝은 꼴). 화면 스크립트(app.js · activity-chart.js · chat.js)와
    HTML 의 style= 도 이 값을 읽는다 — 색을 바꿀 때 다른 파일은 고치지 않는다. */
 :root {
-  --bg: #f4f5f7;
-  --bg2: #eef0f4;
-  --card: #ffffff;
-  --card-border: #e1e4ea;
-  --text: #131722;
-  --dim: #5c6578;
+  --bg: #f3f1ec;
+  --bg2: #efece6;
+  --card: #faf9f6;
+  --card-border: #dcd8cf;
+  --text: #1a1916;
+  --dim: #66615a;
   --on-accent: #ffffff;        /* 색을 채운 단추 · 칸 위의 글자 */
-  --track: #e6e9ef;            /* 눈금 · 막대의 빈 자리 */
-  --quiet: #8793a6;            /* 활동량 '한산' 막대 */
-  --tooltip-bg: #131722;
-  --shadow-card: 0 1px 2px rgba(19, 23, 34, .04);
+  --track: #e6e2da;            /* 눈금 · 막대의 빈 자리 */
+  --quiet: #8b8578;            /* 활동량 '한산' 막대 */
+  --tooltip-bg: #1a1916;
+  --shadow-card: none;
   --shadow-float: 0 -2px 14px rgba(19, 23, 34, .10);
   --shadow-tooltip: 0 4px 12px rgba(19, 23, 34, .18);
   --overlay-bg: rgba(19, 23, 34, .55);   /* 관리자 창 뒤 덮개 */
-  --input-border: #8793a6;               /* 입력칸 테두리(바탕과 3:1) */
+  --input-border: #8b8578;               /* 입력칸 테두리(바탕과 3:1) */
   /* 구간 다섯 색(극공포 → 극탐욕)과 강조색 */
-  --red: #cf2a1e;
-  --orange: #b45309;
-  --yellow: #8a6700;
-  --green: #0f7d46;
-  --green-dark: #0b5f35;
-  --blue: #1f4fd8;
+  --red: #b8281f;
+  --orange: #9a5c06;
+  --yellow: #7d6719;
+  --green: #2b744c;
+  --green-dark: #235f3e;
+  --blue: #1a1916;        /* 자매 사이트 공용 체계: 파랑 강조색을 쓰지 않는다 — 고른 것·링크는 진한 글자색 */
   /* 보조색: 수온(차다 · 미지근 · 따뜻) · 활동량 '평소' · 운세 띠 */
   --cool: #0a6f9f;
   --mild: #2e8b57;
@@ -43,7 +43,8 @@
   --nick-1: #b42318; --nick-2: #0b6e69; --nick-3: #175e86; --nick-4: #2b6b43;
   --nick-5: #7a5b00; --nick-6: #8a3d8a; --nick-7: #1f6f5c; --nick-8: #8a5a00;
   --nick-9: #6b3fa0; --nick-10: #2459a6; --nick-11: #9a4f12; --nick-12: #256b45;
-  --radius: 6px;          /* 공용 체계: 칸 6 · 작은 칸 4 · 알약 999 */
+  --radius: 4px;          /* 공용 체계(REDFIELD·HUPE): 모서리 0/2/4 세 가지 */
+  --brand: #d23a2f;        /* 자매 사이트 공용 빨강 — 로고 표지에만 */
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }
 
@@ -135,7 +136,7 @@ body {
 .signal-badge {
   display: inline-block;
   padding: 8px 24px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: 15px;
   font-weight: 700;
   border: 2px solid var(--card-border);
@@ -176,7 +177,7 @@ body {
   color: var(--dim);
   background: var(--bg2);
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   margin-left: 6px;
   vertical-align: middle;
 }
@@ -234,7 +235,7 @@ body {
   font-size: 11px;
   font-weight: 600;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 2px;
   cursor: pointer;
   transition: all .2s;
 }
@@ -376,7 +377,7 @@ body {
 .cnn-vs-badge {
   background: var(--bg2);
   border: 1px solid var(--card-border);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 800;
@@ -416,7 +417,7 @@ a:hover { text-decoration: underline; }
   z-index: 1000;
   background: var(--card);
   border-top: 1px solid var(--card-border);
-  border-radius: 16px 16px 0 0;
+  border-radius: 4px 4px 0 0;
   box-shadow: var(--shadow-float);
   transition: height .3s ease;
   overflow: hidden;
@@ -576,7 +577,7 @@ a:hover { text-decoration: underline; }
 }
 .chip {
   font-size: 11px; font-weight: 700; padding: 5px 12px;
-  border-radius: 999px; background: var(--bg2);
+  border-radius: 2px; background: var(--bg2);
   border: 1px solid var(--card-border); color: var(--dim);
   cursor: pointer; white-space: nowrap; font-family: inherit;
 }
@@ -701,7 +702,7 @@ main.months td { padding: 8px 10px; border-bottom: 1px solid var(--card-border);
 main.months tbody tr:last-child td { border-bottom: 0; }
 main.months td:nth-child(2), main.months td a { font-weight: 700; }
 .month-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; font-size: 13px; }
-.month-nav a { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); text-decoration: none; white-space: nowrap; }
+.month-nav a { padding: 8px 13px; border-radius: 2px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); text-decoration: none; white-space: nowrap; }
 .month-nav a:hover { border-color: var(--dim); text-decoration: none; }
 
 /* 2026-12-07 일별 기록 아래 — 월별 기록으로 가는 길 */
@@ -753,3 +754,14 @@ main p a, main li a, .footer-copy a { text-decoration: underline; text-underline
   main.months td:first-child a { display: block; min-height: 44px; line-height: 44px; margin: -8px -10px; padding: 0 10px; }
 }
 @media (min-width: 1040px) { body.home .tagline { display: none; } }
+
+/* ── 자매 사이트 한 집안 표지(2026-12-12 시안) — REDFIELD 'R'·HUPE 'H' 와 같은 빨간 네모 + 글자 ── */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo::before {
+  content: "공"; display: inline-grid; place-items: center; flex: none;
+  width: 26px; height: 26px; border-radius: 2px;
+  background: var(--brand); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0;
+}
+a { text-decoration: underline; text-decoration-color: var(--card-border); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+.site-nav a, .footer-links a, .chip, .more-link a, .risk-bridge-links a { text-decoration: none; }

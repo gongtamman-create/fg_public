@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, kstDate, marketAge } from './engine.js?v=1ca7fbbf';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=1ca7fbbf';
-import { SECTOR_KO } from './zodiac.js?v=1ca7fbbf';
-import { renderShareCard } from './share.js?v=1ca7fbbf';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=6c71e6ac';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=6c71e6ac';
+import { SECTOR_KO } from './zodiac.js?v=6c71e6ac';
+import { renderShareCard } from './share.js?v=6c71e6ac';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -24,6 +24,9 @@ let TICKERS = null;   // 짧은 키를 엔진이 아는 이름으로 편 것
 let CURRENT = null;   // 마지막으로 그린 운세 (공유에 쓴다)
 let MARKET = 'KR';    // 인연 종목을 어느 시장에서 고를지
 let displayedDay = null; // 머리말과 시세 경고를 그린 한국 날짜
+let DATA_KEY = null;     // 지금 화면에 실린 data.json 을 받은 15분 구간
+let pendingKey = null;   // 복귀와 주기 확인이 겹쳐도 같은 구간은 한 번만 받는다.
+let LAST_LOOKUP = null;  // 마지막으로 검색한 말. 새 시세로 검색 결과를 다시 그릴 때 쓴다.
 
 /* ── 유틸 ──────────────────────────────────────────── */
 
@@ -333,7 +336,7 @@ function renderTickers(f) {
   $('tickers').innerHTML = f.tickers.map(tickerCard).join('');
 }
 
-function renderFortune(f) {
+function renderFortune(f, { quiet = false } = {}) {
   $('w-emoji').textContent = f.western.emoji;
   applySignImage($('w-emoji'), 'sign', f.western.id);
   $('w-name').textContent = f.western.ko;
@@ -371,8 +374,9 @@ function renderFortune(f) {
   $('result').hidden = false;
   // 광고 자리는 실제 광고가 들어 있을 때만 연다. 빈 자리를 열면 '광고 영역' 상자가 공간만 차지한다.
   for (const el of document.querySelectorAll('.ad-slot')) el.hidden = !el.firstElementChild;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  revealCards();
+  // 백그라운드 새 시세로 다시 그릴 때는 읽고 있던 자리를 건드리지 않는다.
+  if (!quiet) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!quiet) revealCards();
 }
 
 
@@ -407,9 +411,10 @@ function runLookup(query) {
   const msg = $('lookup-msg');
   const list = $('lookup-result');
 
+  LAST_LOOKUP = String(query ?? '');
   if (!CURRENT) return;
 
-  const q = String(query ?? '').trim();
+  const q = LAST_LOOKUP.trim();
   if (!q) {
     // 빈 칸으로 누르면 "'' 로는 찾지 못했습니다" 가 나가던 것을 입력 안내로 바꾼다.
     list.innerHTML = '';
@@ -458,7 +463,7 @@ const expandTicker = (r) => ({
   vol_ratio: r.v, rs_rank: r.rs,
 });
 
-function show(birthStr, today = todayKST()) {
+function show(birthStr, today = todayKST(), quiet = false) {
   if (!DATA || typeof birthStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthStr)) return false;
   const [y, m, d] = birthStr.split('-').map(Number);
   if (!y || !m || !d) return false;
@@ -471,26 +476,64 @@ function show(birthStr, today = todayKST()) {
   if (sameReading) {
     renderTickers(next);
   } else {
-    safeStore(() => localStorage.setItem(STORE_KEY, birthStr));
-    renderFortune(next);
+    if (!quiet) safeStore(() => localStorage.setItem(STORE_KEY, birthStr));
+    renderFortune(next, { quiet });
   }
   return true;
 }
 
-async function init() {
-  // 15분 단위 키를 붙여 캐시를 우회한다. 하루 두 번 빌드가 나가므로 날짜 단위로는 너무 성기다.
-  const res = await fetch(`./data.json?v=${cacheKey()}`);
+/** 응답을 확인한 뒤 한꺼번에 바꾼다. 실패하면 같은 구간에서도 다시 시도한다. */
+async function loadData(key) {
+  const res = await fetch(`./data.json?v=${key}`, { signal: globalThis.AbortSignal?.timeout?.(30000) });
   if (!res.ok) throw new Error(`시장 데이터 HTTP ${res.status}`);
-  DATA = await res.json();
-  if (!DATA || !Array.isArray(DATA.tickers) || !DATA.market?.fearGreed
-    || typeof DATA.market.fearGreed !== 'object') throw new Error('시장 데이터 형식이 올바르지 않습니다.');
-  TICKERS = DATA.tickers.filter(r => r && typeof r.t === 'string' && /^[A-Za-z0-9.^=-]+$/.test(r.t)).map(expandTicker);
+  const next = await res.json();
+  if (DATA && key !== pendingKey) return false; // 다음 구간 요청 뒤에 도착한 옛 응답
+  const fg = next?.market?.fearGreed;
+  const tickers = Array.isArray(next?.tickers)
+    ? next.tickers.filter(r => typeof r?.t === 'string' && /^[A-Za-z0-9.^=-]+$/.test(r.t)).map(expandTicker) : [];
+  if (!tickers.length || isoDay(next?.date) === null || !fg || typeof fg !== 'object' || Array.isArray(fg)
+    || (DATA && (!Number.isFinite(fg.score) || !Array.isArray(fg.parts) || !fg.parts.some(p => Number.isFinite(p?.value))))) {
+    throw new Error('시장 데이터 형식이 올바르지 않습니다.');
+  }
+  if (DATA && Date.parse(next.generatedAt) < Date.parse(DATA.generatedAt)) return false;
 
-  // 티커 자동완성 목록. 517개라 한 번에 넣어도 부담이 없다.
+  DATA = next;
+  DATA_KEY = key;
+  TICKERS = tickers;
+  displayedDay = null;
+
+  // 시세와 자동완성 목록을 함께 갱신한다.
   $('ticker-list').innerHTML = TICKERS
     .map((t) => `<option value="${escapeHTML(t.ticker)}">${escapeHTML(t.name)}</option>`)
     .join('');
+  return true;
+}
 
+function refreshScreen(dataChanged) {
+  const today = todayKST();
+  renderDay(today);
+  if (!CURRENT || $('result').hidden) return;
+  if (dataChanged || CURRENT.date !== today) show(CURRENT.birth, today, true);
+  if (dataChanged && LAST_LOOKUP !== null) runLookup(LAST_LOOKUP);
+}
+
+async function syncScreen() {
+  if (document.visibilityState !== 'visible' || !TICKERS) return;
+  refreshScreen(false); // 한국 자정은 네트워크가 끊겨도 적용한다.
+  const key = cacheKey();
+  if (key === DATA_KEY || key === pendingKey) return;
+  pendingKey = key;
+  try {
+    if (await loadData(key)) refreshScreen(true);
+  } catch (e) {
+    console.error(e);
+  } finally {
+    if (pendingKey === key) pendingKey = null;
+  }
+}
+
+async function init() {
+  await loadData(cacheKey());
   renderDay(todayKST());
 
   // 데이터가 다 실린 뒤에야 버튼을 연다.
@@ -514,12 +557,9 @@ $('birth-form').addEventListener('submit', (e) => {
   show($('birth').value);
 });
 
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible' || !TICKERS) return;
-  const today = todayKST();
-  if (!$('result').hidden && CURRENT && CURRENT.date !== today) show(CURRENT.birth, today);
-  else renderDay(today);
-});
+document.addEventListener('visibilitychange', syncScreen);
+window.addEventListener('pageshow', syncScreen);
+window.setInterval(syncScreen, 60 * 1000);
 
 function selectMarket(market) {
   if (!['KR', 'US'].includes(market)) market = 'KR';
@@ -543,6 +583,7 @@ $('lookup-form').addEventListener('submit', (e) => {
 
 $('again-btn').addEventListener('click', () => {
   $('lookup').value = '';
+  LAST_LOOKUP = null;
   $('lookup-result').innerHTML = '';
   $('lookup-msg').hidden = true;
   $('result').hidden = true;

@@ -626,6 +626,29 @@ a:hover { text-decoration: underline; }
 .home-summary p { font-size: 15px; line-height: 1.7; color: var(--text); margin: 0; word-break: keep-all; }
 .home-summary .home-summary-note { font-size: 11px; color: var(--dim); margin-top: 6px; }
 
+/* ── 오늘 세계 위험 (2026-12-12) — 글로벌 리스크 모니터의 '오늘의 한 줄' + 이어 볼 곳 셋. 색은 :root 것만 쓴다. ── */
+.risk-bridge {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-left: 3px solid var(--orange);
+  border-radius: var(--radius);
+  text-align: left;
+}
+.risk-bridge-title { font-size: 12px; font-weight: 700; color: var(--dim); margin: 0 0 6px; }
+.risk-bridge .risk-bridge-lead { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--text); margin: 0; word-break: keep-all; }
+.risk-bridge .risk-bridge-meta { font-size: 11px; color: var(--dim); margin: 4px 0 0; }
+.risk-bridge-links { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.risk-bridge-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--card-border); border-radius: 4px;
+  font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none;
+}
+.risk-bridge-links a::after { content: "→"; margin-left: 6px; color: var(--dim); }
+.risk-bridge-links a:hover { border-color: var(--blue); }
+.risk-bridge .risk-bridge-note { font-size: 11px; line-height: 1.6; color: var(--dim); margin: 10px 0 0; word-break: keep-all; }
+
 /* ══════════════════════════════════════════
    2026-12-06 화면 개편 — 위 메뉴 · 넓은 화면 두 단 · 빈 광고 자리 접기
    좁은 화면은 종전처럼 위에서 아래로 한 줄(.rail → .main 차례)
@@ -689,7 +712,7 @@ main.months td:nth-child(2), main.months td a { font-weight: 700; }
 /* ══════════════════════════════════════════
    2026-12-08 밝은 금융 정보지 꼴 — 카드 그림자 · 눈금 · 달력 빈 칸 · 투표 단추 점
    ══════════════════════════════════════════ */
-.card, .stat-card, .spark-section, .home-summary, .vs-strip { box-shadow: var(--shadow-card); }
+.card, .stat-card, .spark-section, .home-summary, .vs-strip, .risk-bridge { box-shadow: var(--shadow-card); }
 #gauge-bg { stroke: var(--track); }
 #gauge-arc { opacity: .25; }
 #gauge-needle { fill: var(--text); stroke: var(--card); stroke-width: 3px; }

@@ -928,7 +928,7 @@
 
   function renderVsStrip(cnn) {
     // 개미 vs 월가 — 구 CNN 비교 카드(9번째 섹션)의 히어로 직하 승격판 (개선안 A).
-    // 선행 문구(r=0.59)는 구 카드에서 계승 — 기존 검증 주장만 사용, 새 주장 발명 금지.
+    // 2026-12-12: 'CNN 대비 2~3일 선행 (r=0.59)' 문구는 근거 문서가 없는 성과 주장이라 뺐다(애드센스 점검 P0-4). 차이만 적는다.
     if (!cnn || cnn.our_score == null) return;
     const el = $("#vs-strip");
     if (!el) return;
@@ -952,7 +952,7 @@
       fill.style.width = Math.max(2, gap) + "%";
       const diff = Math.round(cnn.our_score - cnn.cnn_score);
       const sign = diff >= 0 ? "+" : "";
-      $("#vs-note").textContent = `차이 ${sign}${diff}점 · 개미공탐이 CNN 대비 2~3일 선행 (r=0.59)`;
+      $("#vs-note").textContent = `차이 ${sign}${diff}점`;
     } else {
       $("#vs-cnn").textContent = "--";
       $("#vs-note").textContent = "CNN 데이터 없음";

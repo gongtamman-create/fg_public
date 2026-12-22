@@ -196,6 +196,9 @@
       $("#gauge-date").textContent = `실시간 ${c.realtime_time.slice(11, 16)} · ${c.realtime_time.slice(0, 10)}`;
     }
 
+    // 1시간·24시간 변화량 + 중립 구간 24시간 추이 연결 (2026-12-22 UX 업그레이드)
+    renderDeltaStrip(d);
+
     // 24시간 스파크라인
     renderSparkline(d.realtime_24h);
 
@@ -224,6 +227,75 @@
 
     // 일별 기록
     renderDayTable(d.history);
+  }
+
+  /* ── 1시간·24시간 변화량 + 중립 구간 추이 연결 ── */
+  function renderDeltaStrip(d) {
+    const strip = $("#delta-strip");
+    if (!strip || !d || !d.current) return;
+    const r24 = Array.isArray(d.realtime_24h) ? d.realtime_24h.filter((x) => x && Number.isFinite(x.score)) : [];
+    const curScore = Number.isFinite(d.current.score) ? d.current.score : (r24.length ? r24[r24.length - 1].score : null);
+    if (curScore == null) return;
+
+    // realtime_24h 는 30분 간격 → 1시간 전은 끝에서 3번째(없으면 2번째), 24시간 전은 첫 항목
+    let d1h = null;
+    if (r24.length >= 3) d1h = curScore - r24[r24.length - 3].score;
+    else if (r24.length >= 2) d1h = curScore - r24[r24.length - 2].score;
+
+    let d24h = null;
+    if (r24.length >= 2) {
+      d24h = curScore - r24[0].score;
+    } else if (Array.isArray(d.history) && d.history.length >= 2) {
+      const prev = d.history[d.history.length - 2];
+      if (prev && Number.isFinite(prev.score)) d24h = curScore - prev.score;
+    }
+
+    if (d1h == null && d24h == null) return;
+    strip.style.display = "block";
+
+    const fmt = (val) => {
+      if (val == null || !Number.isFinite(val)) return { text: "--", color: C.dim };
+      const r = Math.round(val * 10) / 10;
+      const sign = r > 0 ? "+" : "";
+      const color = Math.abs(r) < 1 ? C.dim : r > 0 ? C.green : C.red;
+      return { text: `${sign}${r.toFixed(1)}p`, color };
+    };
+    const f1 = fmt(d1h);
+    const f24 = fmt(d24h);
+    const el1 = $("#delta-1h");
+    const el24 = $("#delta-24h");
+    el1.textContent = f1.text; el1.style.color = f1.color;
+    el24.textContent = f24.text; el24.style.color = f24.color;
+
+    // 24시간 변동 폭 + 중립 구간(41~60) 체류 안내
+    const scores = r24.map((x) => x.score);
+    const min24 = scores.length ? Math.min(...scores) : null;
+    const max24 = scores.length ? Math.max(...scores) : null;
+    const swing = min24 != null && max24 != null ? Math.round((max24 - min24) * 10) / 10 : null;
+    const isNeutral = curScore > 40 && curScore <= 60;
+    const ctxEl = $("#delta-context");
+    if (ctxEl) {
+      if (isNeutral && swing != null) {
+        ctxEl.textContent = `중립 구간 체류 중 · 최근 24시간 변동폭 ${swing.toFixed(1)}p (${Math.round(min24)}~${Math.round(max24)})`;
+      } else if (swing != null) {
+        ctxEl.textContent = `최근 24시간 범위 ${Math.round(min24)}~${Math.round(max24)} (변동폭 ${swing.toFixed(1)}p)`;
+      } else {
+        ctxEl.textContent = "";
+      }
+    }
+
+    const link = $("#delta-trend-link");
+    if (link && !link.dataset.bound) {
+      link.dataset.bound = "1";
+      link.addEventListener("click", (e) => {
+        const target = document.getElementById("spark-section");
+        if (!target || target.style.display === "none") return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("spark-pulse");
+        setTimeout(() => target.classList.remove("spark-pulse"), 1400);
+      });
+    }
   }
 
   /* ── 24시간 스파크라인 ── */
@@ -303,9 +375,15 @@
     html += `</svg>`;
     svg.innerHTML = html;
 
-    // 범위 텍스트
+    // 범위 텍스트 + 요약
     $("#spark-min").textContent = data[0].time;
     $("#spark-max").textContent = data[data.length - 1].time;
+    const sumEl = $("#spark-summary");
+    if (sumEl) {
+      const diff24 = Math.round((scores[scores.length - 1] - scores[0]) * 10) / 10;
+      const sign = diff24 > 0 ? "+" : "";
+      sumEl.textContent = `최저 ${Math.round(minS)} · 최고 ${Math.round(maxS)} · 24h ${sign}${diff24.toFixed(1)}p`;
+    }
 
     // 호버 툴팁
     const tooltip = $("#spark-tooltip");

@@ -792,4 +792,15 @@ main p a, main li a, .footer-copy a { text-decoration: underline; text-underline
 }
 a { text-decoration: underline; text-decoration-color: var(--card-border); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
-.site-nav a, .footer-links a, .chip, .more-link a, .risk-bridge-links a { text-decoration: none; }
+.site-nav a, .footer-links a, .chip, .more-link a, .risk-bridge-links a, .hero-action-link { text-decoration: none; }
+.hero-quick-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px;
+}
+.hero-action-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0 14px; border-radius: 6px; border: 1px solid var(--card-border);
+  background: var(--card-bg); color: var(--text); font-family: inherit;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.hero-action-btn:hover { border-color: var(--text-dim); }
+.hero-action-link { border-color: rgba(210,58,47,.45); }

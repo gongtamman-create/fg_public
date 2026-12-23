@@ -1065,8 +1065,37 @@
   /* ════════════════════════════════════════
      초기화
      ════════════════════════════════════════ */
+  function initQuickShare() {
+    const btn = $("#btn-share-score");
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const scoreText = ($("#gauge-score")?.textContent || "--").trim();
+      const gradeText = ($("#gauge-grade")?.textContent || "").trim();
+      const summary = `오늘 개미공탐지수 ${scoreText}점${gradeText ? ` (${gradeText})` : ""} — https://gongtam.com`;
+      const orig = btn.textContent;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "개미공탐지수", text: summary, url: "https://gongtam.com" });
+          btn.textContent = "공유 완료 ✓";
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(summary);
+          btn.textContent = "점수·링크 복사됨 ✓";
+        }
+      } catch {
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(summary);
+            btn.textContent = "점수·링크 복사됨 ✓";
+          }
+        } catch { /* ignore */ }
+      }
+      setTimeout(() => { btn.textContent = orig; }, 2400);
+    });
+  }
+
   initGauge();
   initVote();
+  initQuickShare();
   loadData();
 
   // 1분마다 자동 갱신 (채팅/투표/스크롤 건드리지 않음)

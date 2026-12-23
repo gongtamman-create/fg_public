@@ -45,10 +45,15 @@
   --nick-9: #6b3fa0; --nick-10: #2459a6; --nick-11: #9a4f12; --nick-12: #256b45;
   --radius: 4px;          /* 공용 체계(REDFIELD·HUPE): 모서리 0/2/4 세 가지 */
   --brand: #d23a2f;        /* 자매 사이트 공용 빨강 — 로고 표지에만 */
+  --brand-border: rgba(210, 58, 47, .45);
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+}
 
 body {
   font-family: var(--font-sans);
@@ -56,7 +61,8 @@ body {
   color: var(--text);
   max-width: 560px;
   margin: 0 auto;
-  padding: 0 14px env(safe-area-inset-bottom);
+  padding: 0 max(14px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px, env(safe-area-inset-left));
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
 }
@@ -81,7 +87,7 @@ body {
 
 /* ── 게이지 ── */
 .gauge-section { text-align: center; padding: 4px 0 0; }
-.gauge-container { position: relative; width: 280px; margin: 0 auto; }
+.gauge-container { position: relative; width: 280px; max-width: 100%; margin: 0 auto; }
 .gauge-svg { width: 100%; height: auto; display: block; }
 .gauge-center {
   position: absolute;
@@ -107,10 +113,12 @@ body {
 }
 .score-pills {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0;
   margin-top: 10px;
+  max-width: 100%;
 }
 .pill { text-align: center; padding: 0 16px; }
 .pill-label { font-size: 11px; color: var(--dim); display: block; }
@@ -122,7 +130,8 @@ body {
   background: var(--bg2, var(--card));
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  max-width: 340px;
+  max-width: min(340px, 100%);
+  width: 100%;
 }
 .delta-row {
   display: flex;
@@ -130,7 +139,7 @@ body {
   justify-content: space-between;
   gap: 8px;
 }
-.delta-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.delta-item { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
 .delta-label { font-size: 10px; color: var(--dim); }
 .delta-val { font-size: 14px; font-weight: 800; line-height: 1.3; }
 .delta-sep { width: 1px; height: 22px; background: var(--card-border); }
@@ -140,7 +149,34 @@ body {
 }
 .delta-link:hover { text-decoration: underline; }
 .delta-context { font-size: 11px; color: var(--dim); margin: 6px 0 0; text-align: center; }
-.gauge-date { font-size: 11px; color: var(--dim); margin-top: 6px; }
+.gauge-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 6px;
+}
+.hero-freshness {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+.hero-freshness::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+.hero-freshness[data-stale="1"]::before {
+  background: var(--dim);
+}
 
 /* ── 24시간 스파크라인 ── */
 .spark-section {
@@ -307,6 +343,7 @@ body {
 .predict-input-row { display: flex; gap: 8px; }
 .predict-input {
   flex: 1;
+  min-width: 0;
   background: var(--bg2);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
@@ -368,7 +405,10 @@ body {
   color: var(--on-accent);
   font-weight: 600;
 }
-.cal-cell:hover { transform: scale(1.3); z-index: 5; }
+.cal-card { overflow-x: clip; }
+@media (hover: hover) {
+  .cal-cell:hover { transform: scale(1.25); z-index: 5; }
+}
 .cal-cell.empty { background: transparent; cursor: default; }
 .cal-cell.empty:hover { transform: none; }
 .cal-tooltip {
@@ -442,6 +482,7 @@ a:hover { text-decoration: underline; }
   transform: translateX(-50%);
   width: 100%;
   max-width: 560px;
+  padding-bottom: env(safe-area-inset-bottom);
   z-index: 1000;
   background: var(--card);
   border-top: 1px solid var(--card-border);
@@ -450,8 +491,8 @@ a:hover { text-decoration: underline; }
   transition: height .3s ease;
   overflow: hidden;
 }
-.chat-wrap.collapsed { height: 40px; }
-.chat-wrap.expanded { height: 320px; }
+.chat-wrap.collapsed { height: calc(40px + env(safe-area-inset-bottom)); }
+.chat-wrap.expanded { height: calc(320px + env(safe-area-inset-bottom)); max-height: 85dvh; }
 .chat-header {
   display: flex;
   align-items: center;
@@ -525,6 +566,7 @@ a:hover { text-decoration: underline; }
 }
 .chat-input {
   flex: 1;
+  min-width: 0;
   background: var(--bg2);
   border: 1px solid var(--input-border);
   border-radius: var(--radius);
@@ -561,13 +603,15 @@ a:hover { text-decoration: underline; }
   border: none;
 }
 /* 본문에 채팅 높이만큼 패딩 */
-#app { padding-bottom: 48px; }
+#app { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
 
 /* ── 반응형 ── */
 @media (max-width: 380px) {
   .stats-row { flex-direction: column; }
   .bt-cards { flex-direction: column; }
   .method-stats { grid-template-columns: repeat(2, 1fr); }
+  .pill { padding: 0 10px; }
+  .delta-row { gap: 6px; }
 }
 
 /* ── 개미 vs 월가 히어로 스트립 (개선안 A, 2026-08-28) ── */
@@ -598,7 +642,7 @@ a:hover { text-decoration: underline; }
 
 /* ── 섹션 칩 내비 (개선안 A) ── */
 .chip-nav {
-  display: flex; gap: 6px; padding: 8px 0;
+  display: flex; gap: 6px; padding: 8px 2px;
   position: sticky; top: 0; z-index: 20;
   background: var(--bg);
   overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -770,10 +814,11 @@ main p a, main li a, .footer-copy a { text-decoration: underline; text-underline
   .chip, .chart-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-top: 0; padding-bottom: 0; font-size: 12.5px; }
   .chip-nav, .chart-tabs { gap: 8px; }
   .cal-btn { width: 44px; height: 44px; }
-  .chat-wrap.collapsed { height: 44px; }
+  .delta-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+  .chat-wrap.collapsed { height: calc(44px + env(safe-area-inset-bottom)); }
   .chat-header { min-height: 44px; padding-top: 0; padding-bottom: 0; }
   .chat-body { height: calc(100% - 44px); }
-  #app { padding-bottom: 52px; }
+  #app { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   /* 16px 아래 글자의 입력칸은 iOS 가 누르는 순간 화면을 확대한다 */
   .chat-input { min-height: 44px; font-size: 16px; }
   .chat-send { min-height: 44px; min-width: 52px; }
@@ -794,13 +839,39 @@ a { text-decoration: underline; text-decoration-color: var(--card-border); text-
 a:hover { text-decoration-color: currentColor; }
 .site-nav a, .footer-links a, .chip, .more-link a, .risk-bridge-links a, .hero-action-link { text-decoration: none; }
 .hero-quick-actions {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin-top: 12px; max-width: 100%;
 }
 .hero-action-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-  padding: 0 14px; border-radius: 6px; border: 1px solid var(--card-border);
-  background: var(--card-bg); color: var(--text); font-family: inherit;
-  font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; max-width: 100%;
+  padding: 10px 14px; border-radius: var(--radius); border: 1px solid var(--card-border);
+  background: var(--card); color: var(--text); font-family: inherit;
+  font-size: 13px; font-weight: 600; line-height: 1.25; cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color .15s, background .15s, transform .1s;
 }
-.hero-action-btn:hover { border-color: var(--text-dim); }
-.hero-action-link { border-color: rgba(210,58,47,.45); }
+.hero-action-btn:hover { border-color: var(--dim); background: var(--bg2); }
+.hero-action-btn:active { transform: scale(.98); }
+.hero-action-link { border-color: var(--brand-border); }
+.hero-action-link:hover { border-color: var(--brand); }
+@media (max-width: 420px) {
+  .hero-action-btn { flex: 1 1 148px; padding: 10px 12px; }
+}
+
+/* ── 키보드 포커스 링 (:focus-visible) ── */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.site-nav a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+.chat-input:focus-visible,
+.predict-input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+  border-color: var(--blue);
+}

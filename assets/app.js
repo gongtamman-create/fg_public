@@ -149,6 +149,60 @@
     const g = $("#gauge-grade"); if (g) g.textContent = "자료 없음";
   }
 
+  /* ── 타임스탬프 파싱 & 상대 갱신 시각(방어적) ── */
+  function parseTimestamp(raw) {
+    if (typeof raw !== "string") return null;
+    const s = raw.trim();
+    if (!s) return null;
+    const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(s)
+      ? s.replace(" ", "T") + "+09:00"
+      : s;
+    const ms = Date.parse(normalized);
+    return Number.isFinite(ms) ? ms : null;
+  }
+
+  function formatRelativeFreshness(rawTs, nowMs) {
+    const ms = parseTimestamp(rawTs);
+    if (ms == null) return null;
+    const refNow = Number.isFinite(nowMs) ? nowMs : Date.now();
+    const diffMs = refNow - ms;
+    // 약간의 시계 오차(2분 이내)는 방금 전으로 흡수, 비정상 미래 시각은 숨김
+    if (diffMs < -120000) return null;
+    const mins = Math.max(0, Math.floor(diffMs / 60000));
+    if (mins < 1) return { text: "마지막 갱신: 방금 전", stale: false };
+    if (mins < 60) return { text: `마지막 갱신: ${mins}분 전`, stale: false };
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return { text: `마지막 갱신: ${hours}시간 전`, stale: true };
+    const days = Math.floor(hours / 24);
+    if (days <= 365) return { text: `마지막 갱신: ${days}일 전`, stale: true };
+    return null;
+  }
+
+  function renderHeroTimestamp(d) {
+    const el = _raw$("#gauge-date");
+    if (!el || !d || !d.current) return;
+    const c = d.current;
+    const baseText = (c.realtime && typeof c.realtime_time === "string" && c.realtime_time.length >= 16)
+      ? `실시간 ${c.realtime_time.slice(11, 16)} · ${c.realtime_time.slice(0, 10)}`
+      : (typeof c.date === "string" ? c.date : "");
+    const freshness = formatRelativeFreshness(d.updated_at) || formatRelativeFreshness(c.realtime_time);
+    el.textContent = "";
+    if (baseText) {
+      const mainSpan = document.createElement("span");
+      mainSpan.textContent = baseText;
+      el.appendChild(mainSpan);
+    }
+    if (freshness) {
+      if (baseText) el.appendChild(document.createTextNode(" "));
+      const hint = document.createElement("span");
+      hint.className = "hero-freshness";
+      hint.id = "hero-freshness";
+      if (freshness.stale) hint.dataset.stale = "1";
+      hint.textContent = freshness.text;
+      el.appendChild(hint);
+    }
+  }
+
   function render() {
     const d = DATA;
     // 방어: data.json 이 비었거나 핵심 필드(current/history_full)가 없으면 크래시 대신 안내만.
@@ -159,13 +213,17 @@
     const c = d.current;
 
     // 헤더
-    const ts = new Date(d.updated_at);
-    const hm = ts.toTimeString().slice(0, 5);
-    $("#updated").textContent = `${d.history_full.length}일 분석 · ${hm} 갱신`;
+    const updatedMs = parseTimestamp(d.updated_at);
+    if (updatedMs != null) {
+      const ts = new Date(updatedMs);
+      const hm = ts.toTimeString().slice(0, 5);
+      $("#updated").textContent = `${d.history_full.length}일 분석 · ${hm} 갱신`;
+    } else {
+      $("#updated").textContent = `${d.history_full.length}일 분석`;
+    }
 
     // 게이지
     animateGauge(c.score ?? 0);
-    $("#gauge-date").textContent = c.date;
     // 3눈금 병기 (개선안 A) — 게이지=실시간, 필=일일/AI/괴리. 갈라지는 날이 정보다.
     const hasDaily = c.daily_score != null;
     const hasHybrid = c.hybrid_score != null;
@@ -191,10 +249,8 @@
       hv.textContent = Math.round(c.hybrid_score);
       hv.style.color = scoreColor(c.hybrid_score);
     }
-    // 게이지 하단 날짜줄에 실시간 시각 병기
-    if (c.realtime && c.realtime_time) {
-      $("#gauge-date").textContent = `실시간 ${c.realtime_time.slice(11, 16)} · ${c.realtime_time.slice(0, 10)}`;
-    }
+    // 게이지 하단 날짜줄(실시간 시각 + 상대 갱신 힌트)
+    renderHeroTimestamp(d);
 
     // 1시간·24시간 변화량 + 중립 구간 24시간 추이 연결 (2026-12-22 UX 업그레이드)
     renderDeltaStrip(d);
@@ -790,8 +846,11 @@
         const d = data[idx];
         tooltip.style.display = "block";
         tooltip.innerHTML = `<strong>${d.date}</strong><br>키워드: ${d.score ?? "—"} · AI: ${d.hybrid ?? "—"}`;
-        tooltip.style.left = (touch.clientX - rect2.left + 10) + "px";
-        tooltip.style.top = (touch.clientY - rect2.top - 40) + "px";
+        let left = touch.clientX - rect2.left + 10;
+        const maxLeft = Math.max(4, rect2.width - tooltip.offsetWidth - 4);
+        if (left > maxLeft) left = maxLeft;
+        tooltip.style.left = Math.max(4, left) + "px";
+        tooltip.style.top = Math.max(4, touch.clientY - rect2.top - 40) + "px";
       }
     });
     svg.addEventListener("touchend", () => { tooltip.style.display = "none"; });
@@ -962,8 +1021,9 @@
         const g = getGrade(+score);
         tooltip.innerHTML = `<strong>${date}</strong><br>${Math.round(+score)}점 — ${g.label}`;
         tooltip.style.display = "block";
-        tooltip.style.left = e.clientX + 10 + "px";
-        tooltip.style.top = e.clientY - 40 + "px";
+        const maxLeft = Math.max(8, window.innerWidth - tooltip.offsetWidth - 8);
+        tooltip.style.left = Math.max(8, Math.min(e.clientX + 10, maxLeft)) + "px";
+        tooltip.style.top = Math.max(8, e.clientY - 40) + "px";
         setTimeout(() => { tooltip.style.display = "none"; }, 2000);
       });
     });

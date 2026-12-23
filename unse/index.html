@@ -18,19 +18,19 @@
 <meta property="og:title" content="오늘의 투자 운세">
 <meta property="og:description" content="생년월일로 보는 오늘의 기운과 인연 종목. 사주 일주 · 주역 64괘 · 별자리로 셈합니다.">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://gongtam.com/unse/og.png?v=c0a2002a">
+<meta property="og:image" content="https://gongtam.com/unse/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 투자 운세 — 생년월일로 보는 오늘의 기운과 인연 종목">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gongtam.com/unse/og.png?v=c0a2002a">
+<meta name="twitter:image" content="https://gongtam.com/unse/og.png">
 
 <!-- Pretendard. 유니코드 구간별로 쪼개져 있어 실제로 쓰는 글자만 받아온다.
      못 받아오면 아래 시스템 폰트 스택으로 자연히 내려간다. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="./style.css?v=8994cd7b">
+<link rel="stylesheet" href="./style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 투자 운세","url":"https://gongtam.com/unse/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
 </head>
 <body>
@@ -48,7 +48,10 @@
 <header class="topbar">
   <div class="wrap">
     <span class="logo">✦ 오늘의 투자 운세</span>
-    <span class="asof" id="asof"></span>
+    <div class="topbar-right">
+      <span class="asof" id="asof"></span>
+      <button type="button" class="top-btn" id="change-birth-btn" hidden>생일 변경</button>
+    </div>
   </div>
 </header>
 
@@ -105,6 +108,8 @@
         <div><small>행운의 색</small><b id="lk-color"></b></div>
         <div><small>좋은 시간대</small><b id="lk-time"></b></div>
       </div>
+
+      <button type="button" class="primary share-cta" id="share-top-btn">내 운세 카드로 공유하기</button>
     </div>
 
     <!-- 오늘 당신에게 닿은 것 -->
@@ -179,10 +184,12 @@
         </div>
         <p class="fg-mood" id="fg-mood"></p>
       </div>
+      <p class="fg-bridge" id="fg-bridge" hidden></p>
       <p class="fg-partial" id="fg-partial" hidden></p>
       <div class="fg-parts" id="fg-parts"></div>
       <p class="note" id="market-asof" hidden></p>
       <p class="note">보유 중인 시장 데이터로 직접 산출한 지수입니다. 0에 가까울수록 공포, 100에 가까울수록 탐욕입니다.</p>
+      <a class="bridge-cta" href="/">실시간 개미공탐지수 자세히 보기 →</a>
     </div>
 
     <!-- 인연 종목 -->
@@ -211,11 +218,15 @@
 
       <form id="lookup-form" autocomplete="off">
         <label class="visually-hidden" for="lookup">종목 티커 또는 이름</label>
-        <input type="text" id="lookup" list="ticker-list" placeholder="예: AAPL, Nvidia"
-               spellcheck="false" enterkeyhint="search">
+        <input type="text" id="lookup" placeholder="예: 삼성전자, SK하이닉스, 005930"
+               spellcheck="false" enterkeyhint="search"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lookup-suggest">
+        <ul id="lookup-suggest" class="lookup-suggest" role="listbox" aria-label="종목 추천" hidden></ul>
         <datalist id="ticker-list"></datalist>
         <button type="submit" class="primary">궁합 보기</button>
       </form>
+
+      <div class="lookup-chips" id="lookup-chips" aria-label="인기 종목 바로 보기"></div>
 
       <p class="lookup-msg" id="lookup-msg" hidden></p>
       <ul class="tickers" id="lookup-result"></ul>
@@ -242,6 +253,6 @@
   <p class="credit footer-links"><a href="/">개미공탐지수 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/disclaimer">면책조항</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터 RED ALERT</a></p>
 </footer>
 
-<script type="module" src="./app.js?v=8994cd7b"></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

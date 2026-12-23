@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=8994cd7b';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=8994cd7b';
-import { SECTOR_KO } from './zodiac.js?v=8994cd7b';
-import { renderShareCard } from './share.js?v=8994cd7b';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js';
+import { stockCompatibility, compatLine, josa } from './compat.js';
+import { SECTOR_KO } from './zodiac.js';
+import { renderShareCard } from './share.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -27,6 +27,57 @@ let displayedDay = null; // 머리말과 시세 경고를 그린 한국 날짜
 let DATA_KEY = null;     // 지금 화면에 실린 data.json 을 받은 15분 구간
 let pendingKey = null;   // 복귀와 주기 확인이 겹쳐도 같은 구간은 한 번만 받는다.
 let LAST_LOOKUP = null;  // 마지막으로 검색한 말. 새 시세로 검색 결과를 다시 그릴 때 쓴다.
+let suggestIndex = -1;   // 커스텀 자동완성 키보드 선택 위치
+let shareBusy = false;   // 공유 이미지 생성 중복 실행 방지
+
+/** 시장별 검색창 안내 문구와 원탭 인기 종목 칩(단일 원본). */
+const MARKET_UI = {
+  KR: {
+    placeholder: '예: 삼성전자, SK하이닉스, 005930',
+    chips: [
+      { label: '삼성전자', query: '005930' },
+      { label: 'SK하이닉스', query: '000660' },
+      { label: '현대차', query: '005380' },
+      { label: 'NAVER', query: '035420' },
+      { label: '카카오', query: '035720' },
+    ],
+  },
+  US: {
+    placeholder: '예: NVDA, AAPL, Tesla',
+    chips: [
+      { label: 'NVDA', query: 'NVDA' },
+      { label: 'TSLA', query: 'TSLA' },
+      { label: 'AAPL', query: 'AAPL' },
+      { label: 'MSFT', query: 'MSFT' },
+      { label: 'AMZN', query: 'AMZN' },
+    ],
+  },
+};
+
+/** 내 운세 등급(band) × 시장 공포탐욕 결(tone) 한 줄 연결 문구. 투자 판단·권유 표현은 쓰지 않는다. */
+const FG_BRIDGE = {
+  high: {
+    'extreme-fear': '시장 공기가 잔뜩 식은 날이지만 당신의 기운은 맑습니다 — 휩쓸리기보다 차분히 흐름을 살펴보십시오.',
+    'fear': '조심스러운 시장 분위기 속에서 당신의 판단이 또렷한 날입니다 — 차분한 시선이 돋보입니다.',
+    'neutral': '고른 시장 위에 당신의 좋은 흐름이 얹힌 날입니다 — 세워 둔 기준을 점검하기 알맞습니다.',
+    'greed': '시장의 온기와 당신의 기운이 나란히 오르는 날입니다 — 들뜸보다 처음의 기준을 챙기십시오.',
+    'extreme-greed': '시장 열기와 내 기운이 함께 높은 날입니다 — 밝은 날일수록 한 걸음 여유를 두는 편이 낫습니다.',
+  },
+  mid: {
+    'extreme-fear': '시장이 크게 움츠러든 날, 당신의 잔잔한 기운이 버팀목이 됩니다 — 서두르지 않고 지켜보십시오.',
+    'fear': '무거운 시장 분위기 속에서도 당신의 결은 고릅니다 — 급한 결론보다 차분한 관찰이 어울립니다.',
+    'neutral': '시장도 당신도 어느 한쪽으로 치우치지 않은 날입니다 — 숨을 고르며 전체 흐름을 보기 좋습니다.',
+    'greed': '시장에 온기가 돌지만 당신은 차분함을 지키기 좋은 날입니다 — 남의 속도에 맞추지 않아도 됩니다.',
+    'extreme-greed': '시장의 열기가 뜨거운 날일수록 당신의 침착함이 빛납니다 — 한 박자 늦춰 살펴보십시오.',
+  },
+  low: {
+    'extreme-fear': '시장도 당신도 잠시 숨을 고르는 날입니다 — 무리하게 움직이기보다 마음을 가다듬으십시오.',
+    'fear': '시장의 조심스러움과 당신의 신중함이 겹치는 날입니다 — 오늘은 지키며 돌아보는 편이 편안합니다.',
+    'neutral': '시장은 잔잔하지만 당신은 쉬어 갈 때입니다 — 중요한 결정은 컨디션이 맑은 날로 미뤄 보십시오.',
+    'greed': '시장 분위기가 밝아 보여도 당신은 무리하지 않을 날입니다 — 바깥 열기에 흔들리지 마십시오.',
+    'extreme-greed': '시장이 유난히 뜨거울수록 당신의 기운은 신중함을 이릅니다 — 한 걸음 물러서서 바라보십시오.',
+  },
+};
 
 /* ── 유틸 ──────────────────────────────────────────── */
 
@@ -70,6 +121,20 @@ function safeStore(fn, fallback = null) {
 
 /* ── 렌더 ──────────────────────────────────────────── */
 
+function renderBridge(fortune, market) {
+  const el = $('fg-bridge');
+  const fg = market?.fearGreed;
+  const hasScore = Number.isFinite(fg?.score) && Array.isArray(fg?.parts) && fg.parts.some(p => Number.isFinite(p?.value));
+  const line = fortune && hasScore ? FG_BRIDGE[fortune.band]?.[fg.tone] : null;
+  if (line) {
+    el.textContent = line;
+    el.hidden = false;
+  } else {
+    el.textContent = '';
+    el.hidden = true;
+  }
+}
+
 function renderMarket(market, usDate, krDate, today) {
   const fg = market.fearGreed;
   const parts = Array.isArray(fg.parts) ? fg.parts.filter(p => p && Number.isFinite(p.value)) : [];
@@ -79,6 +144,7 @@ function renderMarket(market, usDate, krDate, today) {
   $('fg-label').textContent = hasScore ? (fg.label ?? '--') : '산출 불가';
   $('fg-score').parentElement.dataset.tone = hasScore ? (fg.tone ?? 'neutral') : 'unavailable';
   $('fg-mood').textContent = hasScore ? (market.mood ?? '') : '오늘은 시장의 기운을 셈할 재료가 모이지 않았습니다.';
+  renderBridge(CURRENT, market);
 
   const partialEl = $('fg-partial');
   const missingText = Array.isArray(fg.missing) && fg.missing.length
@@ -108,22 +174,19 @@ function renderMarket(market, usDate, krDate, today) {
   const marketAsof = $('market-asof');
   const usAge = marketAge(usDate, today);
   const krAge = marketAge(krDate, today);
-  const staleLabels = [];
-  if (krAge?.stale) staleLabels.push(`한국 ${krDate} (${krAge.days}일 전)`);
-  if (usAge?.stale) staleLabels.push(`미국 ${usDate} (${usAge.days}일 전)`);
-  if (staleLabels.length) {
-    marketAsof.textContent = `기준일 알림: ${staleLabels.join(' · ')} — 최신 시세가 아직 반영되지 않았습니다.`;
+  function dateLabel(date, age) {
+    if (!age) return '확인 불가';
+    return age.stale ? `${date} (${age.days}일 전)` : date;
+  }
+  const dates = `한국 ${dateLabel(krDate, krAge)} · 미국 ${dateLabel(usDate, usAge)}`;
+  marketAsof.hidden = !krAge && !usAge;
+  if (krAge?.stale || usAge?.stale) {
+    const scope = krAge?.stale && usAge?.stale ? '' : '지연 표시 시장의 ';
+    marketAsof.textContent = `기준일 알림: ${dates} — ${scope}최신 시세가 아직 반영되지 않았습니다`;
     marketAsof.classList.add('stale-note');
-    marketAsof.hidden = false;
-  } else if (usAge || krAge) {
-    const partsDate = [];
-    if (krAge) partsDate.push(`한국 ${krDate}`);
-    if (usAge) partsDate.push(`미국 ${usDate}`);
-    marketAsof.textContent = `시세 기준일: ${partsDate.join(' · ')}`;
-    marketAsof.classList.remove('stale-note');
-    marketAsof.hidden = false;
   } else {
-    marketAsof.hidden = true;
+    marketAsof.textContent = marketAsof.hidden ? '' : `시세 기준일: ${dates}`;
+    marketAsof.classList.remove('stale-note');
   }
 }
 
@@ -363,6 +426,7 @@ function renderFortune(f, { quiet = false } = {}) {
   $('lk-time').textContent = String(f.lucky.time ?? '').replace(' (', '\n(');
 
   renderBasis(f.basis, f.score);
+  renderBridge(f, DATA?.market);
 
   $('sector-line').textContent =
     `오늘 당신의 기운과 맞닿은 분야: ${f.sectors.map((s) => s.ko).join(' · ')}`;
@@ -372,6 +436,7 @@ function renderFortune(f, { quiet = false } = {}) {
   $('input-card').hidden = true;
   for (const el of $('result').children) el.classList.remove('reveal', 'in');
   $('result').hidden = false;
+  $('change-birth-btn').hidden = false;
   // 광고 자리는 실제 광고가 들어 있을 때만 연다. 빈 자리를 열면 '광고 영역' 상자가 공간만 차지한다.
   for (const el of document.querySelectorAll('.ad-slot')) el.hidden = !el.firstElementChild;
   // 백그라운드 새 시세로 다시 그릴 때는 읽고 있던 자리를 건드리지 않는다.
@@ -390,8 +455,8 @@ function renderFortune(f, { quiet = false } = {}) {
  * 계열사에 밀려 세 자리 밖으로 빠진다.
  */
 function findTickers(query, limit = 3) {
-  const q = query.trim().toUpperCase();
-  if (!q) return [];
+  const q = String(query ?? '').trim().toUpperCase();
+  if (!q || !Array.isArray(TICKERS)) return [];
 
   const exact = [];
   const starts = [];
@@ -405,6 +470,82 @@ function findTickers(query, limit = 3) {
     else if (nm.includes(q)) contains.push(t);
   }
   return [...exact, ...starts, ...contains].slice(0, limit);
+}
+
+function closeSuggest() {
+  const list = $('lookup-suggest');
+  list.innerHTML = '';
+  list.hidden = true;
+  suggestIndex = -1;
+  $('lookup').setAttribute?.('aria-expanded', 'false');
+}
+
+function renderSuggest(query) {
+  const q = String(query ?? '').trim();
+  if (!q || !Array.isArray(TICKERS)) {
+    closeSuggest();
+    return;
+  }
+  const matches = findTickers(q, 5);
+  if (!matches.length) {
+    closeSuggest();
+    return;
+  }
+  const list = $('lookup-suggest');
+  list.innerHTML = matches
+    .map((t) => {
+      const mkt = t.market === 'KR' ? '한국' : '미국';
+      const label = t.market === 'KR' ? t.name : t.ticker;
+      return `
+      <li role="presentation">
+        <button type="button" class="ls-item" role="option" aria-selected="false"
+                data-ticker="${escapeHTML(t.ticker)}" data-label="${escapeHTML(label)}">
+          <span class="ls-main">
+            <b class="ls-name">${escapeHTML(t.name)}</b>
+            <span class="ls-ticker">${escapeHTML(t.ticker)}</span>
+          </span>
+          <span class="ls-mkt">${mkt}</span>
+        </button>
+      </li>`;
+    })
+    .join('');
+  list.hidden = false;
+  suggestIndex = -1;
+  $('lookup').setAttribute?.('aria-expanded', 'true');
+}
+
+function highlightSuggest(nextIndex) {
+  const items = [...($('lookup-suggest').querySelectorAll?.('.ls-item') ?? [])];
+  if (!items.length) return;
+  suggestIndex = ((nextIndex % items.length) + items.length) % items.length;
+  items.forEach((btn, i) => {
+    const active = i === suggestIndex;
+    btn.classList.toggle('active', active);
+    btn.setAttribute?.('aria-selected', active ? 'true' : 'false');
+  });
+}
+
+function pickSuggestion(ticker, label) {
+  $('lookup').value = label || ticker || '';
+  closeSuggest();
+  runLookup(ticker || label || '');
+}
+
+function renderLookupMarket(market) {
+  const cfg = MARKET_UI[market] ?? MARKET_UI.KR;
+  $('lookup').placeholder = cfg.placeholder;
+  $('lookup-chips').innerHTML = cfg.chips
+    .map(
+      (c) => `<button type="button" class="lookup-chip" data-query="${escapeHTML(c.query)}" data-label="${escapeHTML(c.label)}">${escapeHTML(c.label)}</button>`
+    )
+    .join('');
+}
+
+function scrollActiveNavIntoView() {
+  const active = document.querySelector?.('.site-nav a[aria-current="page"]');
+  if (typeof active?.scrollIntoView === 'function') {
+    active.scrollIntoView({ inline: 'end', block: 'nearest' });
+  }
 }
 
 function runLookup(query) {
@@ -506,6 +647,7 @@ async function loadData(key) {
   $('ticker-list').innerHTML = TICKERS
     .map((t) => `<option value="${escapeHTML(t.ticker)}">${escapeHTML(t.name)}</option>`)
     .join('');
+  if ($('lookup-suggest').hidden === false) renderSuggest($('lookup').value);
   return true;
 }
 
@@ -533,6 +675,10 @@ async function syncScreen() {
 }
 
 async function init() {
+  scrollActiveNavIntoView();
+  $('lookup-suggest').hidden = true;
+  $('change-birth-btn').hidden = Boolean($('result').hidden);
+
   await loadData(cacheKey());
   renderDay(todayKST());
 
@@ -565,6 +711,7 @@ function selectMarket(market) {
   if (!['KR', 'US'].includes(market)) market = 'KR';
   MARKET = market;
   for (const button of $('market-tabs').children) button.classList.toggle('active', button.dataset.market === MARKET);
+  renderLookupMarket(MARKET);
   safeStore(() => localStorage.setItem(MARKET_KEY, MARKET));
   history.replaceState(null, '', `#market=${MARKET}`);
   if (CURRENT && !$('result').hidden) show(CURRENT.birth);
@@ -576,34 +723,95 @@ $('market-tabs').addEventListener('click', event => {
 });
 window.addEventListener('hashchange', () => selectMarket(new URLSearchParams(location.hash.slice(1)).get('market')));
 
+$('lookup').addEventListener('input', () => renderSuggest($('lookup').value));
+$('lookup').addEventListener('focus', () => {
+  if (String($('lookup').value ?? '').trim()) renderSuggest($('lookup').value);
+});
+$('lookup').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeSuggest();
+    return;
+  }
+  if ($('lookup-suggest').hidden) return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    highlightSuggest(suggestIndex + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    highlightSuggest(suggestIndex <= 0 ? -1 : suggestIndex - 1);
+  } else if (e.key === 'Enter' && suggestIndex >= 0) {
+    const items = [...($('lookup-suggest').querySelectorAll?.('.ls-item') ?? [])];
+    const chosen = items[suggestIndex];
+    if (chosen) {
+      e.preventDefault();
+      pickSuggestion(chosen.dataset.ticker, chosen.dataset.label);
+    }
+  }
+});
+
+$('lookup-suggest').addEventListener('click', (e) => {
+  const item = e.target?.closest?.('.ls-item');
+  if (!item) return;
+  pickSuggestion(item.dataset.ticker, item.dataset.label);
+});
+
+$('lookup-chips').addEventListener('click', (e) => {
+  const chip = e.target?.closest?.('.lookup-chip');
+  if (!chip) return;
+  const query = chip.dataset.query ?? '';
+  const label = chip.dataset.label ?? query;
+  const match = findTickers(query, 1)[0];
+  const effectiveQuery = match ? match.ticker : label;
+  const inputText = match ? (match.market === 'KR' ? match.name : match.ticker) : label;
+  pickSuggestion(effectiveQuery, inputText);
+});
+
+document.addEventListener('click', (e) => {
+  if ($('lookup-suggest').hidden === false && !$('lookup-form').contains?.(e.target)) {
+    closeSuggest();
+  }
+});
+
 $('lookup-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  closeSuggest();
   runLookup($('lookup').value);
 });
 
-$('again-btn').addEventListener('click', () => {
+function resetToInput() {
   $('lookup').value = '';
   LAST_LOOKUP = null;
+  closeSuggest();
   $('lookup-result').innerHTML = '';
   $('lookup-msg').hidden = true;
   $('result').hidden = true;
   $('input-card').hidden = false;
+  $('change-birth-btn').hidden = true;
+  renderBridge(null, null);
   window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+}
 
-$('share-btn').addEventListener('click', async () => {
+$('again-btn').addEventListener('click', resetToInput);
+$('change-birth-btn').addEventListener('click', resetToInput);
+
+const shareButtons = () => [$('share-top-btn'), $('share-btn')].filter(Boolean);
+
+async function shareFortune(triggerBtn) {
   const f = CURRENT;
-  if (!f) return;
+  if (!f || shareBusy) return;
+  shareBusy = true;
 
-  const btn = $('share-btn');
+  const btn = triggerBtn || $('share-btn');
   const label = btn.textContent;
-  btn.disabled = true;
+  for (const b of shareButtons()) b.disabled = true;
   btn.textContent = '이미지 만드는 중…';
 
   const text = `[오늘의 투자 운세] ${f.western.ko} × ${f.chinese.ko}띠 — ${f.score}점
 ${f.headline}`;
+  // 생년월일은 로컬 전용 원칙을 지켜 공유 URL에 절대 싣지 않는다.
   const url = location.origin + location.pathname;
 
+  let feedback = null;
   try {
     const blob = await renderShareCard(f);
     const file = new File([blob], 'today-fortune.jpg', { type: 'image/jpeg' });
@@ -621,15 +829,20 @@ ${f.headline}`;
     a.download = '오늘의운세.jpg';
     a.click();
     URL.revokeObjectURL(href);
-    btn.textContent = '이미지를 저장했습니다';
-    setTimeout(() => { btn.textContent = label; }, 2000);
+    feedback = '이미지를 저장했습니다';
     return;
   } catch (e) {
     if (e?.name === 'AbortError') return; // 사용자가 공유를 취소한 것
     console.error(e);
   } finally {
-    btn.disabled = false;
-    if (btn.textContent === '이미지 만드는 중…') btn.textContent = label;
+    shareBusy = false;
+    for (const b of shareButtons()) b.disabled = false;
+    if (feedback) {
+      btn.textContent = feedback;
+      setTimeout(() => { if (btn.textContent === feedback) btn.textContent = label; }, 2000);
+    } else if (btn.textContent === '이미지 만드는 중…') {
+      btn.textContent = label;
+    }
   }
 
   // 3순위: 이미지가 안 되면 글이라도 남긴다.
@@ -637,9 +850,13 @@ ${f.headline}`;
     await navigator.clipboard.writeText(`${text}
 ${url}`);
     btn.textContent = '내용을 복사했습니다';
-    setTimeout(() => { btn.textContent = label; }, 2000);
+    setTimeout(() => { if (btn.textContent === '내용을 복사했습니다') btn.textContent = label; }, 2000);
   } catch { /* 무시 */ }
-});
+}
+
+for (const btn of shareButtons()) {
+  btn.addEventListener('click', () => shareFortune(btn));
+}
 
 init().catch((e) => {
   console.error(e);

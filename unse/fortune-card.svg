@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="오늘의 투자 운세 카드">
+  <defs>
+    <radialGradient id="skyGold" cx="50%" cy="-6%" r="72%">
+      <stop offset="0%" stop-color="#f0e9d3" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#f4f5f7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#f4f5f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="skyBlue" cx="88%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#d5ddf2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f4f5f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moodScale" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f4fd8"/>
+      <stop offset="50%" stop-color="#94a0b4"/>
+      <stop offset="100%" stop-color="#c0412f"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f7dc9c"/>
+      <stop offset="50%" stop-color="#b08d4c"/>
+      <stop offset="100%" stop-color="#f7dc9c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas background matching gongtam.com/unse light palette -->
+  <rect x="0" y="0" width="1080" height="1350" fill="#f4f5f7"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#skyGold)"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#skyBlue)"/>
+
+  <!-- Header: brand title + explicit KST fortune date pill -->
+  <polygon points="82,68 87,82 101,87 87,92 82,106 77,92 63,87 77,82" fill="#8a5a00"/>
+  <text x="114" y="97" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="30" font-weight="800" fill="#8a5a00">오늘의 투자 운세</text>
+
+  <rect x="656" y="62" width="360" height="48" rx="24" fill="#ffffff" stroke="#ecdcae" stroke-width="2"/>
+  <text x="836" y="93" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#2f3545">운세 기준 (KST) · 2026-12-25</text>
+
+  <!-- Section 1: Hero Zodiac & Fortune Score Card -->
+  <rect x="64" y="136" width="952" height="422" rx="24" fill="#ffffff" stroke="#e1e4ea" stroke-width="2"/>
+  <rect x="64" y="136" width="952" height="8" rx="4" fill="url(#goldAccent)"/>
+
+  <!-- Zodiac Emblem & Title -->
+  <circle cx="144" cy="214" r="42" fill="#fbf6eb" stroke="#e7d5b2" stroke-width="2.5"/>
+  <circle cx="144" cy="214" r="32" fill="#9c7330" fill-opacity="0.14"/>
+  <text x="144" y="227" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="38" font-weight="700" fill="#9c7330">♑</text>
+
+  <text x="206" y="208" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#131722">염소자리</text>
+  <text x="206" y="244" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="500" fill="#4f586b">흙의 기운 · 계유(癸酉)일 · 태양 무각(고요하다) · 편재</text>
+
+  <rect x="812" y="184" width="168" height="44" rx="22" fill="#fffaf0" stroke="#ecdcae" stroke-width="1.5"/>
+  <text x="896" y="213" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="21" font-weight="700" fill="#6f4700">상승 흐름</text>
+
+  <!-- Score & Sub-metrics -->
+  <text x="104" y="310" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="700" fill="#8a5a00">오늘의 총운</text>
+  <text x="104" y="406" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="112" font-weight="800" fill="#6f4700">67</text>
+  <text x="268" y="402" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="30" font-weight="700" fill="#4f586b">점</text>
+
+  <line x1="422" y1="286" x2="422" y2="414" stroke="#e9ecf1" stroke-width="2"/>
+
+  <!-- Detail bars -->
+  <text x="454" y="312" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="600" fill="#2f3545">재물의 기운</text>
+  <rect x="598" y="298" width="300" height="14" rx="7" fill="#e6e9ef"/>
+  <rect x="598" y="298" width="210" height="14" rx="7" fill="#b08d4c"/>
+  <text x="976" y="312" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#131722">70</text>
+
+  <text x="454" y="356" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="600" fill="#2f3545">때를 보는 눈</text>
+  <rect x="598" y="342" width="300" height="14" rx="7" fill="#e6e9ef"/>
+  <rect x="598" y="342" width="156" height="14" rx="7" fill="#9c7330"/>
+  <text x="976" y="356" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#131722">52</text>
+
+  <text x="454" y="400" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="600" fill="#2f3545">판단의 맑기</text>
+  <rect x="598" y="386" width="300" height="14" rx="7" fill="#e6e9ef"/>
+  <rect x="598" y="386" width="189" height="14" rx="7" fill="#4f586b"/>
+  <text x="976" y="400" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#131722">63</text>
+
+  <!-- Headline & Advice -->
+  <line x1="104" y1="432" x2="976" y2="432" stroke="#e9ecf1" stroke-width="2"/>
+  <text x="104" y="472" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="700" fill="#131722">흐름이 당신 쪽으로 기울어 있습니다</text>
+  <text x="104" y="516" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="500" fill="#5f6878">자신감이 오르는 날입니다. 다만 확신과 과신은 종이 한 장 차이입니다.</text>
+
+  <!-- Section 2: Market Mood Badge + Explicitly Separated Last Market Close Date -->
+  <rect x="64" y="582" width="952" height="256" rx="22" fill="#ffffff" stroke="#e1e4ea" stroke-width="2"/>
+  <text x="100" y="628" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="24" font-weight="800" fill="#8a5a00">오늘 시장의 기운</text>
+  <text x="292" y="627" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="500" fill="#5f6878">50일선 상회 44.8% · 평균 RSI 50.8 · VI…</text>
+
+  <rect x="744" y="598" width="236" height="44" rx="22" fill="#fdf0ee" stroke="#f1cac3" stroke-width="1.5"/>
+  <text x="862" y="627" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#c0412f">탐욕 · 61.8점</text>
+
+  <text x="100" y="664" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="21" font-weight="500" fill="#2f3545">온기가 도는 날입니다. 사람들의 표정이 밝고 이야기 소리가 커집니다.</text>
+
+  <!-- Market thermometer bar -->
+  <text x="100" y="722" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">공포 0</text>
+  <text x="540" y="722" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">중립 50</text>
+  <text x="980" y="722" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">탐욕 100</text>
+  <rect x="100" y="734" width="880" height="12" rx="6" fill="url(#moodScale)" fill-opacity="0.88"/>
+  <circle cx="643.8" cy="740" r="10" fill="#c0412f" stroke="#ffffff" stroke-width="4"/>
+
+  <!-- Separated Last Market Close Date Strip -->
+  <rect x="96" y="770" width="888" height="48" rx="12" fill="#f6f7f9" stroke="#e9ecf1" stroke-width="1.5"/>
+  <text x="116" y="801" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="700" fill="#2f3545">마지막 장 마감 · KR 2026-12-24 · US 2026-12-24</text>
+  <text x="964" y="801" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="17" font-weight="700" fill="#5f6878">운세 날짜와 별도 기준</text>
+
+  <!-- Section 3: Lucky Sector & Lucky Color Motif Grid -->
+  <rect x="64" y="862" width="464" height="276" rx="22" fill="#ffffff" stroke="#e1e4ea" stroke-width="2"/>
+  <text x="96" y="902" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="18" font-weight="800" fill="#8a5a00">행운의 업종 · LUCKY SECTOR</text>
+  <rect x="96" y="924" width="64" height="64" rx="16" fill="#fffaf0" stroke="#ecdcae" stroke-width="2"/>
+  <rect x="112" y="958" width="8" height="16" rx="2" fill="#b08d4c"/>
+  <rect x="124" y="948" width="8" height="26" rx="2" fill="#8a5a00"/>
+  <rect x="136" y="938" width="8" height="36" rx="2" fill="#6f4700"/>
+  <text x="178" y="968" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="36" font-weight="800" fill="#131722">부동산</text>
+  <rect x="96" y="1010" width="212" height="36" rx="18" fill="#eef0f4"/>
+  <text x="202" y="1034" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="600" fill="#2f3545">보조 · 소재</text>
+  <text x="96" y="1086" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="500" fill="#5f6878">흙의 원소와 결이 맞는 업종 흐름</text>
+  <text x="96" y="1114" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="500" fill="#5f6878">전통 오행·원소 배속 기준 (오락·참고용)</text>
+
+  <rect x="552" y="862" width="464" height="276" rx="22" fill="#ffffff" stroke="#e1e4ea" stroke-width="2"/>
+  <text x="584" y="902" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="18" font-weight="800" fill="#8a5a00">행운의 색 · COLOR MOTIF</text>
+  <circle cx="620" cy="956" r="34" fill="#fbf6eb" stroke="#e7d5b2" stroke-width="2"/>
+  <circle cx="620" cy="956" r="22" fill="#9c7330"/>
+  <polygon points="620,944 629,956 620,968 611,956" fill="#ffffff" fill-opacity="0.45"/>
+  <text x="674" y="962" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="36" font-weight="800" fill="#131722">황토색</text>
+  <text x="674" y="990" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="17" font-weight="600" fill="#5f6878">컬러 코드 #9C7330</text>
+
+  <rect x="584" y="1014" width="166" height="44" rx="12" fill="#f6f7f9" stroke="#e9ecf1" stroke-width="1.5"/>
+  <text x="667" y="1042" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="700" fill="#2f3545">행운 숫자 8</text>
+  <rect x="762" y="1014" width="222" height="44" rx="12" fill="#f6f7f9" stroke="#e9ecf1" stroke-width="1.5"/>
+  <text x="873" y="1042" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="18" font-weight="700" fill="#2f3545">미시 (13~15시)</text>
+
+  <rect x="584" y="1076" width="400" height="34" rx="10" fill="#fbf6eb" stroke="#e7d5b2" stroke-width="1.5"/>
+  <rect x="598" y="1087" width="84" height="12" rx="6" fill="#9c7330"/>
+  <rect x="692" y="1087" width="54" height="12" rx="6" fill="#9c7330" fill-opacity="0.55"/>
+  <rect x="756" y="1087" width="32" height="12" rx="6" fill="#9c7330" fill-opacity="0.28"/>
+  <text x="970" y="1099" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#9c7330">오늘의 색감 모티프</text>
+
+  <!-- Section 4: Footer Watermark & Entertainment Disclaimer -->
+  <line x1="64" y1="1166" x2="1016" y2="1166" stroke="#e1e4ea" stroke-width="2"/>
+  <polygon points="416,1196 420,1206 430,1210 420,1214 416,1224 412,1214 402,1210 412,1206" fill="#8a5a00"/>
+  <text x="442" y="1220" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="28" font-weight="800" fill="#8a5a00">gongtam.com/unse</text>
+  <text x="540" y="1264" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="600" fill="#4f586b">본 카드는 오락·참고 목적이며 투자 자문이나 권유가 아닙니다.</text>
+  <text x="540" y="1296" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="18" font-weight="500" fill="#5f6878">모든 투자 판단과 책임은 본인에게 있습니다 · 운세 기준일과 장 마감일은 별도입니다.</text>
+</svg>

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="./style.css?v=0555f143">
+<link rel="stylesheet" href="./style.css?v=7a0ac0a5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 투자 운세","url":"https://gongtam.com/unse/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
 </head>
 <body>
@@ -241,6 +241,25 @@
     <div class="ad-slot" data-ad="bottom" hidden></div>
   </section>
 
+  <!-- ── 오늘의 투자운세 카드 (정적 공유 카드 미리보기) ── -->
+  <section class="card fortune-card-preview" id="fortune-card-section"
+           data-card-json="./fortune-card.json?v=9eb55744" data-card-svg="./fortune-card.svg?v=9eb55744" hidden>
+    <div class="fcp-head">
+      <h2>오늘의 투자운세 카드</h2>
+      <span class="fcp-meta" id="fcp-meta"></span>
+    </div>
+    <p class="sub fcp-headline" id="fcp-headline"></p>
+    <div class="fcp-frame">
+      <img id="fcp-img" class="fcp-img" alt="오늘의 투자운세 카드" width="1080" height="1350" loading="eager" decoding="async">
+    </div>
+    <div class="fcp-actions">
+      <button type="button" class="primary fcp-btn" id="fcp-save-png">이미지 저장 (PNG)</button>
+      <a class="ghost fcp-btn fcp-link" id="fcp-save-svg" href="./fortune-card.svg?v=9eb55744" download="오늘의투자운세카드.svg">SVG 저장</a>
+      <button type="button" class="ghost fcp-btn" id="fcp-copy">요약 복사</button>
+    </div>
+    <p class="note fcp-status" id="fcp-status" role="status" aria-live="polite" hidden></p>
+  </section>
+
 </main>
 
 <footer class="wrap site-footer">
@@ -253,6 +272,6 @@
   <p class="credit footer-links"><a href="/">개미공탐지수 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/disclaimer">면책조항</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터 RED ALERT</a></p>
 </footer>
 
-<script type="module" src="./app.js?v=0555f143"></script>
+<script type="module" src="./app.js?v=7a0ac0a5"></script>
 </body>
 </html>

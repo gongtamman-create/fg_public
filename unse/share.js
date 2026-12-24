@@ -321,3 +321,41 @@ export async function renderShareCard(fortune) {
     'image/jpeg', 0.92
   ));
 }
+
+/**
+ * 동일 출처 SVG URL 을 캔버스에 그려 PNG Blob 으로 변환한다.
+ * CSP(img-src 'self' data:)를 지키기 위해 blob: 대신 동일 출처 SVG 주소를 바로 로드한다.
+ */
+export async function exportSvgToPng(svgUrl, width = W, height = H) {
+  if (typeof svgUrl !== 'string' || !svgUrl.trim()) {
+    throw new Error('SVG 주소가 비어 있습니다.');
+  }
+  const w = Number.isFinite(width) && width > 0 ? Math.round(width) : W;
+  const h = Number.isFinite(height) && height > 0 ? Math.round(height) : H;
+
+  try { await document.fonts?.ready; } catch { /* 무시 */ }
+
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    el.decoding = 'async';
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error('카드 이미지를 불러오지 못했습니다.'));
+    el.src = svgUrl;
+  });
+
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d');
+  if (!g) throw new Error('캔버스 컨텍스트를 열지 못했습니다.');
+
+  const C = palette();
+  g.fillStyle = C.bg;
+  g.fillRect(0, 0, w, h);
+  g.drawImage(img, 0, 0, w, h);
+
+  return new Promise((resolve, reject) => c.toBlob(
+    (blob) => (blob ? resolve(blob) : reject(new Error('PNG 이미지를 만들지 못했습니다.'))),
+    'image/png'
+  ));
+}

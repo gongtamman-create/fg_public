@@ -283,6 +283,9 @@
 
     // 일별 기록
     renderDayTable(d.history);
+
+    // 밈카드 갱신(새 updated_at 일 때만 재조회)
+    loadMemeCard(d.updated_at).catch(() => {});
   }
 
   /* ── 1시간·24시간 변화량 + 중립 구간 추이 연결 ── */
@@ -503,7 +506,7 @@
   }
 
   function renderHangang(h) {
-    // 한강 수온 — 서버(static_build.py)가 서울 열린데이터광장에서 받아 data.json에 포함.
+    // 한강 수온 — 서버가 서울 열린데이터광장에서 받아 data.json에 포함.
     // 구 api.hangang.life 클라이언트 fetch는 서비스 사망+CORS로 2026-08-16 제거.
     try {
       if (!h || h.temp == null) {
@@ -549,7 +552,7 @@
   const VOTE_QUESTIONS = [
     "이번 주 나스닥 오를까?",       // 월 0→일요일 getDay, but we use 1=월
     "이번 주 나스닥 오를까?",       // 월
-    "오늘 나스닥 오를까?",          // 화 (공개 화면에 매수·매도 낱말을 쓰지 않는다)
+    "오늘 나스닥 오를까?",          // 화
     "이번 주 반등할까?",           // 수
     "오늘 시장 분위기는?",          // 목
     "주말 전에 정리해야 할까?",      // 금
@@ -1066,7 +1069,7 @@
 
   function renderVsStrip(cnn) {
     // 개미 vs 월가 — 구 CNN 비교 카드(9번째 섹션)의 히어로 직하 승격판 (개선안 A).
-    // 2026-12-12: 'CNN 대비 2~3일 선행 (r=0.59)' 문구는 근거 문서가 없는 성과 주장이라 뺐다(애드센스 점검 P0-4). 차이만 적는다.
+    // CNN 비교: 현재 점수 차이만 표시한다.
     if (!cnn || cnn.our_score == null) return;
     const el = $("#vs-strip");
     if (!el) return;
@@ -1153,10 +1156,450 @@
     });
   }
 
+  /* ════════════════════════════════════════
+     오늘의 공탐 밈카드 + 일일 미니 투표
+     ════════════════════════════════════════ */
+  const MEME_POLL_STORE_KEY = "gongtam.meme_poll.v1";
+  const MEME_POLL_MAX_DAYS = 60;
+  const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const MEME_CARD_STALE_MS = 6 * 60 * 60 * 1000;
+  const MEME_CARD_DATA_SKEW_MS = 2 * 60 * 60 * 1000;
+
+  let _memeMeta = null;
+  let _memeSvgUrl = null;
+  let _memeLoadedStamp = null;
+  let _memeRequestSeq = 0;
+  let _memePendingUrl = null;
+  let _memeSaveBusy = false;
+  let _memePollMemory = {};
+
+  function isStrictIsoDate(str) {
+    if (typeof str !== "string" || !ISO_DATE_RE.test(str)) return false;
+    const ms = Date.parse(str + "T00:00:00Z");
+    if (!Number.isFinite(ms)) return false;
+    return new Date(ms).toISOString().slice(0, 10) === str;
+  }
+
+  function isValidMemeCardMeta(meta) {
+    if (!meta || typeof meta !== "object" || Array.isArray(meta)) return false;
+    if (meta.schema_version !== 1) return false;
+    if (meta.sanitizer_passed !== true) return false;
+    if (meta.stale === true) return false;
+    if (Boolean(meta.deltas && meta.deltas.stale === true)) return false;
+    if (!isStrictIsoDate(meta.date)) return false;
+    if (!meta.dimensions || meta.dimensions.width !== 1080 || meta.dimensions.height !== 1350) return false;
+    if (typeof meta.score !== "number" || !Number.isFinite(meta.score) || meta.score < 0 || meta.score > 100) return false;
+    if (typeof meta.grade !== "string" || !meta.grade.trim()) return false;
+    if (typeof meta.meme_caption !== "string" || !meta.meme_caption.trim()) return false;
+    if (meta.updated_at != null) {
+      const ts = parseTimestamp(meta.updated_at);
+      if (ts == null) return false;
+      const ageMs = Date.now() - ts;
+      if (ageMs > MEME_CARD_STALE_MS || ageMs < -3600000) return false;
+      const dataTs = DATA && DATA.updated_at != null ? parseTimestamp(DATA.updated_at) : null;
+      if (dataTs != null && (dataTs - ts) > MEME_CARD_DATA_SKEW_MS) return false;
+    }
+    return true;
+  }
+
+  function hideMemeCard() {
+    const sec = _raw$("#meme-card-section");
+    if (sec) {
+      sec.hidden = true;
+      sec.style.display = "none";
+    }
+    const chip = _raw$("#chip-meme-card");
+    if (chip) chip.style.display = "none";
+  }
+
+  function clearMemeCardState() {
+    _memeMeta = null;
+    _memeSvgUrl = null;
+    _memeLoadedStamp = null;
+    _memePendingUrl = null;
+    hideMemeCard();
+  }
+
+  function revealMemeCard() {
+    const sec = _raw$("#meme-card-section");
+    if (sec) {
+      sec.hidden = false;
+      sec.style.display = "";
+    }
+    const chip = _raw$("#chip-meme-card");
+    if (chip) {
+      chip.style.display = "";
+      if (!chip.dataset.bound) {
+        chip.dataset.bound = "1";
+        chip.addEventListener("click", () => {
+          const target = document.getElementById("meme-card-section");
+          if (!target || target.hidden) return;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          const nav = _raw$("#chip-nav");
+          if (nav) {
+            nav.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+            chip.classList.add("active");
+          }
+        });
+      }
+    }
+  }
+
+  function setMemeStatus(msg) {
+    const el = _raw$("#meme-card-status");
+    if (!el) return;
+    if (!msg) {
+      el.textContent = "";
+      el.hidden = true;
+      return;
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    setTimeout(() => {
+      if (el.textContent === msg) {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    }, 2400);
+  }
+
+  function readMemePollVotes() {
+    const clean = {};
+    const raw = readStore(MEME_POLL_STORE_KEY);
+    if (typeof raw === "string" && raw.trim()) {
+      try {
+        const parsed = JSON.parse(raw);
+        const src = parsed && typeof parsed === "object" && !Array.isArray(parsed) && parsed.votes && typeof parsed.votes === "object" && !Array.isArray(parsed.votes)
+          ? parsed.votes
+          : null;
+        if (src) {
+          Object.keys(src).forEach((day) => {
+            const v = src[day];
+            if (isStrictIsoDate(day) && (v === "up" || v === "down")) {
+              clean[day] = v;
+            }
+          });
+        }
+      } catch { /* 손상된 localStorage 값은 무시하고 빈 상태 사용 */ }
+    }
+    Object.keys(_memePollMemory).forEach((day) => {
+      const v = _memePollMemory[day];
+      if (isStrictIsoDate(day) && (v === "up" || v === "down") && !clean[day]) {
+        clean[day] = v;
+      }
+    });
+    return clean;
+  }
+
+  function writeMemePollVote(dayStr, choice) {
+    if (!isStrictIsoDate(dayStr) || (choice !== "up" && choice !== "down")) return readMemePollVotes();
+    const votes = readMemePollVotes();
+    if (votes[dayStr]) return votes; // 1일 1회 유지
+    votes[dayStr] = choice;
+    const pruned = {};
+    const sortedDays = Object.keys(votes).sort().slice(-MEME_POLL_MAX_DAYS);
+    sortedDays.forEach((d) => { pruned[d] = votes[d]; });
+    _memePollMemory = pruned;
+    writeStore(MEME_POLL_STORE_KEY, JSON.stringify({ v: 1, votes: pruned }));
+    return pruned;
+  }
+
+  function prevIsoDay(dayStr) {
+    const ms = Date.parse(dayStr + "T00:00:00Z");
+    if (!Number.isFinite(ms)) return null;
+    return new Date(ms - 86400000).toISOString().slice(0, 10);
+  }
+
+  function computeMemePollStreak(votes, dayStr) {
+    if (!votes || !isStrictIsoDate(dayStr) || !votes[dayStr]) return 0;
+    let streak = 0;
+    let cur = dayStr;
+    while (cur && (votes[cur] === "up" || votes[cur] === "down") && streak < MEME_POLL_MAX_DAYS) {
+      streak += 1;
+      cur = prevIsoDay(cur);
+    }
+    return streak;
+  }
+
+  function getMemePollQuestion(meta) {
+    if (meta && typeof meta.poll_question === "string" && meta.poll_question.trim()) {
+      return meta.poll_question.trim();
+    }
+    const level = meta && typeof meta.grade_level === "number" ? meta.grade_level : 2;
+    if (level <= 1) return "오늘 공포 구간, 다음 장 방향은 어떻게 보시나요?";
+    if (level >= 3) return "오늘 탐욕 구간, 다음 장 방향은 어떻게 보시나요?";
+    return "오늘 개미 심리 기준, 다음 장 방향은 어떻게 보시나요?";
+  }
+
+  function renderMemePoll(meta) {
+    if (!meta || !isStrictIsoDate(meta.date)) return;
+    const qEl = _raw$("#meme-poll-question");
+    const statusEl = _raw$("#meme-poll-status");
+    const buttons = $$(".meme-poll-btn");
+    if (qEl) qEl.textContent = getMemePollQuestion(meta);
+
+    const votes = readMemePollVotes();
+    const chosen = votes[meta.date] || null;
+    buttons.forEach((btn) => {
+      const val = btn.dataset.choice;
+      const isSelected = chosen === val;
+      btn.classList.toggle("is-selected", isSelected);
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      btn.disabled = Boolean(chosen);
+    });
+    if (statusEl) {
+      if (chosen) {
+        const label = chosen === "up" ? "상승 우세" : "하락 우세";
+        const streak = computeMemePollStreak(votes, meta.date);
+        const streakText = streak >= 2 ? ` · ${streak}일 연속 참여` : "";
+        statusEl.textContent = `${meta.date} 참여 완료 · 내 선택: ${label}${streakText} (이 기기에 저장됨)`;
+      } else {
+        statusEl.textContent = "하루 한 번 선택할 수 있습니다. 선택한 기록은 이 브라우저에만 남습니다.";
+      }
+    }
+  }
+
+  function exportMemeSvgToPng(svgUrl, width, height) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) { reject(new Error("no-canvas")); return; }
+          ctx.fillStyle = tok("--card");
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error("null-blob"));
+          }, "image/png");
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.onerror = () => reject(new Error("svg-load-error"));
+      img.src = svgUrl;
+    });
+  }
+
+  function triggerMemeDownload(href, filename) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = filename;
+    a.click();
+  }
+
+  function buildMemeOneLiner(meta) {
+    const score = Number.isFinite(meta.score) ? meta.score.toFixed(1) : "--";
+    const hangang = meta.hangang && meta.hangang.available === true && typeof meta.hangang.display_text === "string"
+      ? ` · 한강수온 ${meta.hangang.display_text}`
+      : "";
+    return `[개미공탐지수] ${score}점 (${meta.grade}) · ${meta.meme_caption.trim()}${hangang} — https://gongtam.com`;
+  }
+
+  async function loadMemeCard(stamp, opts) {
+    const sec = _raw$("#meme-card-section");
+    if (!sec) return false;
+    const force = Boolean(opts && opts.force);
+    const key = typeof stamp === "string" && stamp.trim() ? stamp.trim() : null;
+    if (!force && key && _memeLoadedStamp === key && _memeMeta && isValidMemeCardMeta(_memeMeta)) {
+      renderMemePoll(_memeMeta);
+      return true;
+    }
+
+    const reqSeq = ++_memeRequestSeq;
+    const bust = force
+      ? (key ? `${key}-${reqSeq}` : `${Date.now()}-${reqSeq}`)
+      : (key || `${Date.now()}-${reqSeq}`);
+    const jsonUrl = "./assets/meme-card.json?v=" + encodeURIComponent(bust);
+    const svgUrl = "./assets/meme-card.svg?v=" + encodeURIComponent(bust);
+
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    try {
+      const res = await fetch(jsonUrl, ctrl ? { signal: ctrl.signal } : undefined);
+      if (reqSeq !== _memeRequestSeq) return false;
+      if (!res || !res.ok) {
+        clearMemeCardState();
+        return false;
+      }
+      const meta = await res.json();
+      if (reqSeq !== _memeRequestSeq) return false;
+      if (!isValidMemeCardMeta(meta)) {
+        clearMemeCardState();
+        return false;
+      }
+
+      const imgEl = _raw$("#meme-card-img");
+      if (!imgEl) {
+        clearMemeCardState();
+        return false;
+      }
+
+      const commitMemeCard = () => {
+        if (reqSeq !== _memeRequestSeq || _memePendingUrl !== svgUrl) return;
+        _memePendingUrl = null;
+        if (!isValidMemeCardMeta(meta)) {
+          clearMemeCardState();
+          return;
+        }
+        _memeMeta = meta;
+        _memeSvgUrl = svgUrl;
+        _memeLoadedStamp = key || meta.updated_at || meta.date;
+
+        const dateEl = _raw$("#meme-card-date");
+        const capEl = _raw$("#meme-card-caption");
+        const badgesEl = _raw$("#meme-card-badges");
+        const discEl = _raw$("#meme-card-disc");
+
+        if (dateEl) {
+          const mode = meta.realtime ? "실시간" : "일일 집계";
+          dateEl.textContent = `${meta.date} · ${mode}`;
+        }
+        if (capEl) capEl.textContent = meta.meme_caption.trim();
+        if (badgesEl) {
+          badgesEl.textContent = "";
+          const badgeTexts = [];
+          if (meta.divergence && typeof meta.divergence.extreme_badge === "string" && meta.divergence.extreme_badge.trim()) {
+            badgeTexts.push(meta.divergence.extreme_badge.trim());
+          }
+          if (meta.divergence && typeof meta.divergence.divergence_badge === "string" && meta.divergence.divergence_badge.trim()) {
+            badgeTexts.push(meta.divergence.divergence_badge.trim());
+          }
+          if (meta.hangang && meta.hangang.available === true && typeof meta.hangang.badge_label === "string" && meta.hangang.badge_label.trim()) {
+            badgeTexts.push(meta.hangang.badge_label.trim());
+          }
+          badgeTexts.forEach((txt) => {
+            const span = document.createElement("span");
+            span.className = "meme-card-badge";
+            span.textContent = txt;
+            badgesEl.appendChild(span);
+          });
+        }
+        if (discEl) {
+          discEl.textContent = typeof meta.disclaimer === "string" && meta.disclaimer.trim()
+            ? meta.disclaimer.trim()
+            : "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.";
+        }
+
+        renderMemePoll(meta);
+        revealMemeCard();
+      };
+
+      _memePendingUrl = svgUrl;
+      imgEl.onload = commitMemeCard;
+      imgEl.onerror = () => {
+        if (reqSeq !== _memeRequestSeq) return;
+        clearMemeCardState();
+      };
+      imgEl.loading = "eager";
+      imgEl.alt = `${meta.date} 개미공탐지수 ${Math.round(meta.score)}점 (${meta.grade}) 밈카드`;
+      imgEl.src = svgUrl;
+      if (imgEl.complete && Number.isFinite(imgEl.naturalWidth) && imgEl.naturalWidth > 0) {
+        commitMemeCard();
+      }
+      return true;
+    } catch {
+      if (reqSeq === _memeRequestSeq) clearMemeCardState();
+      return false;
+    } finally {
+      if (timer !== null) clearTimeout(timer);
+    }
+  }
+
+  function initMemeCard() {
+    const saveBtn = _raw$("#btn-meme-save");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", async () => {
+        if (!_memeMeta || !_memeSvgUrl || _memeSaveBusy) return;
+        _memeSaveBusy = true;
+        const orig = saveBtn.textContent;
+        saveBtn.disabled = true;
+        saveBtn.textContent = "이미지 준비 중…";
+        const day = _memeMeta.date;
+        try {
+          const blob = await exportMemeSvgToPng(_memeSvgUrl, 1080, 1350);
+          const href = URL.createObjectURL(blob);
+          try {
+            triggerMemeDownload(href, `gongtam-meme-${day}.png`);
+          } finally {
+            setTimeout(() => URL.revokeObjectURL(href), 1500);
+          }
+          setMemeStatus("PNG 이미지를 저장했습니다 ✓");
+        } catch {
+          try {
+            triggerMemeDownload(_memeSvgUrl, `gongtam-meme-${day}.svg`);
+            setMemeStatus("SVG 이미지로 저장했습니다 ✓");
+          } catch {
+            setMemeStatus("이미지 저장에 실패했습니다.");
+          }
+        } finally {
+          _memeSaveBusy = false;
+          saveBtn.disabled = false;
+          saveBtn.textContent = orig;
+        }
+      });
+    }
+
+    const copyBtn = _raw$("#btn-meme-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        if (!_memeMeta) return;
+        const line = buildMemeOneLiner(_memeMeta);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(line);
+            setMemeStatus("한줄 요약을 복사했습니다 ✓");
+            return;
+          }
+          if (navigator.share) {
+            await navigator.share({ title: "개미공탐지수 밈카드", text: line, url: "https://gongtam.com" });
+            setMemeStatus("한줄 요약을 공유했습니다 ✓");
+            return;
+          }
+          setMemeStatus("복사 기능을 지원하지 않는 브라우저입니다.");
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          setMemeStatus("복사에 실패했습니다.");
+        }
+      });
+    }
+
+    $$(".meme-poll-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!_memeMeta || !isStrictIsoDate(_memeMeta.date)) return;
+        const choice = btn.dataset.choice;
+        if (choice !== "up" && choice !== "down") return;
+        writeMemePollVote(_memeMeta.date, choice);
+        renderMemePoll(_memeMeta);
+      });
+    });
+
+    const revalidateMemeCard = () => {
+      if (_memeMeta && !isValidMemeCardMeta(_memeMeta)) {
+        clearMemeCardState();
+      } else if (_memeMeta) {
+        renderMemePoll(_memeMeta);
+      }
+      const stamp = DATA && typeof DATA.updated_at === "string" ? DATA.updated_at : undefined;
+      loadMemeCard(stamp, { force: true }).catch(() => {});
+    };
+    window.addEventListener("pageshow", revalidateMemeCard);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") revalidateMemeCard();
+    });
+  }
+
   initGauge();
   initVote();
   initQuickShare();
+  initMemeCard();
   loadData();
+  loadMemeCard().catch(() => {});
 
   // 1분마다 자동 갱신 (채팅/투표/스크롤 건드리지 않음)
   setInterval(loadData, 60 * 1000);

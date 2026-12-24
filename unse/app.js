@@ -9,10 +9,10 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=0555f143';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=0555f143';
-import { SECTOR_KO } from './zodiac.js?v=0555f143';
-import { renderShareCard } from './share.js?v=0555f143';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=7a0ac0a5';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=7a0ac0a5';
+import { SECTOR_KO } from './zodiac.js?v=7a0ac0a5';
+import { renderShareCard, exportSvgToPng } from './share.js?v=7a0ac0a5';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -29,6 +29,12 @@ let pendingKey = null;   // 복귀와 주기 확인이 겹쳐도 같은 구간�
 let LAST_LOOKUP = null;  // 마지막으로 검색한 말. 새 시세로 검색 결과를 다시 그릴 때 쓴다.
 let suggestIndex = -1;   // 커스텀 자동완성 키보드 선택 위치
 let shareBusy = false;   // 공유 이미지 생성 중복 실행 방지
+let CARD_META = null;         // 정적 오늘의 투자운세 카드 메타데이터(fortune-card.json)
+let CARD_SVG_URL = null;      // 캐시 버스팅이 붙은 fortune-card.svg 경로
+let CARD_DAY_KST = null;      // 표시 확정된 카드의 KST 기준일
+let cardRequestSeq = 0;       // 비동기 카드 요청 경쟁 방지
+let cardLastAttemptKey = null; // 같은 날짜·15분 구간 중복 재시도 방지
+let cardPngBusy = false;      // 카드 PNG 변환 중복 실행 방지
 
 /** 시장별 검색창 안내 문구와 원탭 인기 종목 칩(단일 원본). */
 const MARKET_UI = {
@@ -659,10 +665,20 @@ function refreshScreen(dataChanged) {
   if (dataChanged && LAST_LOOKUP !== null) runLookup(LAST_LOOKUP);
 }
 
-async function syncScreen() {
+async function syncScreen(fromEvent = false) {
   if (document.visibilityState !== 'visible' || !TICKERS) return;
   refreshScreen(false); // 한국 자정은 네트워크가 끊겨도 적용한다.
+  const today = todayKST();
   const key = cacheKey();
+  const cardSection = $('fortune-card-section');
+  if (cardSection?.dataset?.cardJson && CARD_DAY_KST !== today) {
+    hideFortuneCard();
+    const attemptKey = `${today}|${key}`;
+    if (fromEvent || cardLastAttemptKey !== attemptKey) {
+      cardLastAttemptKey = attemptKey;
+      loadFortuneCard({ bust: key }).catch(() => {});
+    }
+  }
   if (key === DATA_KEY || key === pendingKey) return;
   pendingKey = key;
   try {
@@ -696,6 +712,9 @@ async function init() {
     if (show(saved)) $('birth').value = saved;
     else safeStore(() => localStorage.removeItem(STORE_KEY));
   }
+
+  // 정적 오늘의 투자운세 카드 미리보기 로드(실패·지연 시 조용히 접힘, 본 화면 차단 안 함).
+  loadFortuneCard().catch(() => {});
 }
 
 $('birth-form').addEventListener('submit', (e) => {
@@ -703,9 +722,9 @@ $('birth-form').addEventListener('submit', (e) => {
   show($('birth').value);
 });
 
-document.addEventListener('visibilitychange', syncScreen);
-window.addEventListener('pageshow', syncScreen);
-window.setInterval(syncScreen, 60 * 1000);
+document.addEventListener('visibilitychange', () => syncScreen(true));
+window.addEventListener('pageshow', () => syncScreen(true));
+window.setInterval(() => syncScreen(false), 60 * 1000);
 
 function selectMarket(market) {
   if (!['KR', 'US'].includes(market)) market = 'KR';
@@ -857,6 +876,206 @@ ${url}`);
 for (const btn of shareButtons()) {
   btn.addEventListener('click', () => shareFortune(btn));
 }
+
+/* ── 오늘의 투자운세 카드 (정적 공유 카드 미리보기) ──── */
+
+function isValidFortuneCard(meta, today) {
+  if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return false;
+  if (meta.schema !== 'fortune_card/v1') return false;
+  if (meta.watermark !== 'gongtam.com/unse') return false;
+  if (meta.dimensions?.width !== 1080 || meta.dimensions?.height !== 1350) return false;
+  if (meta.disclaimer?.entertainment_only !== true || meta.disclaimer?.not_investment_advice !== true) return false;
+  if (!Number.isFinite(meta.fortune?.score) || meta.fortune.score < 0 || meta.fortune.score > 100) return false;
+  if (typeof meta.fortune?.headline !== 'string' || !meta.fortune.headline.trim()) return false;
+  if (typeof meta.zodiac?.name_ko !== 'string' || !meta.zodiac.name_ko.trim()) return false;
+  const day = meta.dates?.fortune_day_kst;
+  if (typeof day !== 'string' || isoDay(day) === null) return false;
+  // "오늘의 투자운세 카드"는 반드시 오늘(KST) 날짜와 정확히 일치해야 노출한다.
+  if (day !== today) return false;
+  return true;
+}
+
+function hideFortuneCard() {
+  const section = $('fortune-card-section');
+  if (section) section.hidden = true;
+  CARD_META = null;
+  CARD_SVG_URL = null;
+  CARD_DAY_KST = null;
+}
+
+function withCardBust(rawUrl, bust) {
+  if (!bust) return rawUrl;
+  const sep = rawUrl.includes('?') ? '&' : '?';
+  return `${rawUrl}${sep}t=${encodeURIComponent(bust)}`;
+}
+
+function setCardStatus(msg) {
+  const el = $('fcp-status');
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.hidden = true;
+    return;
+  }
+  el.textContent = msg;
+  el.hidden = false;
+  setTimeout(() => {
+    if (el.textContent === msg) {
+      el.textContent = '';
+      el.hidden = true;
+    }
+  }, 2400);
+}
+
+function triggerDownload(href, filename) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.download = filename;
+  a.click();
+}
+
+function buildCardSummary(meta) {
+  const day = meta.dates.fortune_day_kst;
+  const sign = meta.zodiac.name_ko;
+  const score = Math.round(meta.fortune.score);
+  const parts = [`[오늘의 투자운세 카드] ${day} · ${sign} ${score}점`, meta.fortune.headline.trim()];
+  const extras = [];
+  if (typeof meta.lucky_sector?.name_ko === 'string' && meta.lucky_sector.name_ko.trim()) {
+    extras.push(`행운 업종: ${meta.lucky_sector.name_ko.trim()}`);
+  }
+  if (typeof meta.lucky_color?.name_ko === 'string' && meta.lucky_color.name_ko.trim()) {
+    extras.push(`행운 색: ${meta.lucky_color.name_ko.trim()}`);
+  }
+  if (extras.length) parts.push(extras.join(' · '));
+  parts.push('https://gongtam.com/unse/');
+  return parts.join('\n');
+}
+
+async function loadFortuneCard({ bust } = {}) {
+  const section = $('fortune-card-section');
+  const baseJsonUrl = section?.dataset?.cardJson;
+  const baseSvgUrl = section?.dataset?.cardSvg;
+  if (!section || !baseJsonUrl || !baseSvgUrl) return false;
+
+  const reqSeq = ++cardRequestSeq;
+  const jsonUrl = withCardBust(baseJsonUrl, bust);
+  const svgUrl = withCardBust(baseSvgUrl, bust);
+
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+  try {
+    const res = await fetch(jsonUrl, ctrl ? { signal: ctrl.signal } : undefined);
+    if (reqSeq !== cardRequestSeq) return false;
+    if (!res?.ok) {
+      hideFortuneCard();
+      return false;
+    }
+    const meta = await res.json();
+    if (reqSeq !== cardRequestSeq) return false;
+    if (!isValidFortuneCard(meta, todayKST())) {
+      hideFortuneCard();
+      return false;
+    }
+
+    const day = meta.dates.fortune_day_kst;
+    const score = Math.round(meta.fortune.score);
+    const metaEl = $('fcp-meta');
+    const headEl = $('fcp-headline');
+    const imgEl = $('fcp-img');
+    const svgLink = $('fcp-save-svg');
+    if (!imgEl) {
+      hideFortuneCard();
+      return false;
+    }
+
+    const commitCard = () => {
+      if (reqSeq !== cardRequestSeq) return;
+      if (!isValidFortuneCard(meta, todayKST())) {
+        hideFortuneCard();
+        return;
+      }
+      CARD_META = meta;
+      CARD_SVG_URL = svgUrl;
+      CARD_DAY_KST = day;
+      if (metaEl) metaEl.textContent = `${day} · ${meta.zodiac.name_ko} · ${score}점`;
+      if (headEl) headEl.textContent = meta.fortune.headline.trim();
+      if (svgLink) {
+        svgLink.href = svgUrl;
+        svgLink.download = `오늘의투자운세카드-${day}.svg`;
+      }
+      section.hidden = false;
+    };
+
+    imgEl.onload = commitCard;
+    imgEl.onerror = () => {
+      if (reqSeq === cardRequestSeq) hideFortuneCard();
+    };
+    imgEl.loading = 'eager';
+    imgEl.alt = `${day} ${meta.zodiac.name_ko} 오늘의 투자운세 카드 (${score}점)`;
+    imgEl.src = svgUrl;
+    if (imgEl.complete && Number.isFinite(imgEl.naturalWidth) && imgEl.naturalWidth > 0) {
+      commitCard();
+    }
+    return true;
+  } catch {
+    if (reqSeq === cardRequestSeq) hideFortuneCard();
+    return false;
+  } finally {
+    if (timer !== null) clearTimeout(timer);
+  }
+}
+
+$('fcp-save-png')?.addEventListener?.('click', async () => {
+  if (!CARD_META || !CARD_SVG_URL || cardPngBusy) return;
+  cardPngBusy = true;
+  const btn = $('fcp-save-png');
+  const prevLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'PNG 준비 중…';
+  const day = CARD_META.dates.fortune_day_kst;
+  try {
+    const blob = await exportSvgToPng(CARD_SVG_URL, 1080, 1350);
+    const href = URL.createObjectURL(blob);
+    try {
+      triggerDownload(href, `오늘의투자운세카드-${day}.png`);
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(href), 1500);
+    }
+    setCardStatus('PNG 카드를 저장했습니다.');
+  } catch {
+    try {
+      triggerDownload(CARD_SVG_URL, `오늘의투자운세카드-${day}.svg`);
+      setCardStatus('PNG 변환이 지원되지 않아 SVG 카드로 저장했습니다.');
+    } catch {
+      setCardStatus('카드 저장에 실패했습니다. 아래 SVG 저장을 이용해 주세요.');
+    }
+  } finally {
+    cardPngBusy = false;
+    btn.disabled = false;
+    btn.textContent = prevLabel;
+  }
+});
+
+$('fcp-copy')?.addEventListener?.('click', async () => {
+  if (!CARD_META) return;
+  const summary = buildCardSummary(CARD_META);
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(summary);
+      setCardStatus('카드 요약을 복사했습니다.');
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({ title: '오늘의 투자운세 카드', text: summary, url: 'https://gongtam.com/unse/' });
+      setCardStatus('카드 요약을 공유했습니다.');
+      return;
+    }
+    setCardStatus('복사 기능을 사용할 수 없습니다.');
+  } catch (e) {
+    if (e?.name === 'AbortError') return;
+    setCardStatus('요약 복사에 실패했습니다.');
+  }
+});
 
 init().catch((e) => {
   console.error(e);

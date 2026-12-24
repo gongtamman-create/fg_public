@@ -4,7 +4,7 @@
    ══════════════════════════════════════════ */
 
 /* 글꼴은 여기 한 곳에서 부른다 — 각 장의 <head> 에 글꼴 줄을 두지 않는다. */
-/* 2026-12-11 공용 디자인 체계와 같은 글꼴(Pretendard) — REDFIELD·HUPE·DITTO·운세와 한 벌 */
+/* 공용 디자인 체계 글꼴(Pretendard) */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css");
 
 /* 색은 여기 한 곳에서 정한다(2026-12-08 밝은 꼴). 화면 스크립트(app.js · activity-chart.js · chat.js)와
@@ -43,7 +43,7 @@
   --nick-1: #b42318; --nick-2: #0b6e69; --nick-3: #175e86; --nick-4: #2b6b43;
   --nick-5: #7a5b00; --nick-6: #8a3d8a; --nick-7: #1f6f5c; --nick-8: #8a5a00;
   --nick-9: #6b3fa0; --nick-10: #2459a6; --nick-11: #9a4f12; --nick-12: #256b45;
-  --radius: 4px;          /* 공용 체계(REDFIELD·HUPE): 모서리 0/2/4 세 가지 */
+  --radius: 4px;          /* 공용 모서리 반경 체계(0/2/4px) */
   --brand: #d23a2f;        /* 자매 사이트 공용 빨강 — 로고 표지에만 */
   --brand-border: rgba(210, 58, 47, .45);
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -686,7 +686,7 @@ a:hover { text-decoration: underline; }
 .unse-copy small { display: block; font-size: 11.5px; color: var(--dim); margin-top: 2px; }
 .unse-go { flex: 0 0 auto; color: var(--yellow); font-size: 17px; opacity: .75; }
 
-/* ── 오늘 숫자 문단(일일 집계) — 첫 응답 HTML · static_build.py 가 5분마다 갱신 (2026-12-06) ── */
+/* ── 오늘 숫자 문단(일일 집계) — 첫 응답 HTML 자동 갱신 ── */
 .home-summary {
   margin: 10px 0 14px;
   padding: 12px 14px;
@@ -828,7 +828,7 @@ main p a, main li a, .footer-copy a { text-decoration: underline; text-underline
 }
 @media (min-width: 1040px) { body.home .tagline { display: none; } }
 
-/* ── 자매 사이트 한 집안 표지(2026-12-12 시안) — REDFIELD 'R'·HUPE 'H' 와 같은 빨간 네모 + 글자 ── */
+/* ── 브랜드 표지 — 빨간 네모 + 글자 ── */
 .logo { display: inline-flex; align-items: center; gap: 10px; }
 .logo::before {
   content: "공"; display: inline-grid; place-items: center; flex: none;
@@ -874,4 +874,174 @@ a:hover { text-decoration-color: currentColor; }
   outline: 2px solid var(--blue);
   outline-offset: 1px;
   border-color: var(--blue);
+}
+
+/* ── 오늘의 공탐 밈카드 · 일일 미니 투표 ── */
+[hidden] { display: none !important; }
+.meme-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.meme-card-head .section-title { margin-bottom: 0; }
+.meme-card-date { font-size: 11.5px; color: var(--dim); }
+.meme-card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.meme-card-media {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 6px;
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+.meme-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.meme-card-body { min-width: 0; }
+.meme-card-caption {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.meme-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.meme-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+.meme-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.meme-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 130px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.meme-action-btn:hover { border-color: var(--dim); background: var(--bg2); }
+.meme-action-btn:active { transform: scale(.98); }
+.meme-action-btn:disabled { opacity: .45; cursor: default; }
+.meme-action-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-accent);
+}
+.meme-action-primary:hover { background: var(--text); border-color: var(--text); }
+.meme-card-status {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+}
+.meme-poll {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+.meme-poll-question {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  word-break: keep-all;
+}
+.meme-poll-buttons {
+  display: flex;
+  gap: 8px;
+}
+.meme-poll-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.meme-poll-btn:active:not(:disabled) { transform: scale(.98); }
+.meme-poll-up:hover:not(:disabled) { border-color: var(--green); }
+.meme-poll-down:hover:not(:disabled) { border-color: var(--red); }
+.meme-poll-btn.is-selected {
+  color: var(--on-accent);
+}
+.meme-poll-up.is-selected {
+  background: var(--green);
+  border-color: var(--green);
+}
+.meme-poll-down.is-selected {
+  background: var(--red);
+  border-color: var(--red);
+}
+.meme-poll-btn:disabled:not(.is-selected) {
+  opacity: .55;
+  cursor: default;
+}
+.meme-poll-status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.meme-card-disc {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+@media (min-width: 640px) {
+  .meme-card-layout {
+    grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .meme-card-media { max-width: none; margin: 0; }
 }

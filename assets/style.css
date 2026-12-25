@@ -1111,3 +1111,28 @@ a:hover { text-decoration-color: currentColor; }
   text-align: center;
   pointer-events: none;
 }
+
+/* SSR 최근 14일 지수표 */
+#day-card { min-width: 0; }
+.recent-days {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(12px, 2vw, 14px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.recent-days caption { padding: 6px 0; text-align: left; color: var(--dim); }
+.recent-days :is(th, td) {
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--card-border);
+  text-align: right;
+  white-space: normal;
+}
+.recent-days tr > :first-child { width: 31%; text-align: left; }
+.recent-days tr > :nth-child(2) { width: 17%; font-weight: 700; }
+.recent-days tr > :nth-child(3) { width: 30%; text-align: center; }
+.recent-days tbody th { font-weight: 400; }
+.recent-days .badge { margin: 0; padding: 2px 4px; font-size: inherit; }
+.recent-days + .table-scroll:has(#day-tbody:empty),
+#day-card:has(#day-tbody:not(:empty)) .recent-days { display: none; }

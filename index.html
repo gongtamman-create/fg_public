@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 옛 SW/캐시 자가정리 — 인라인이었으나 CSP(script-src 무 unsafe-inline)를 위해 외부 파일로. 동기 로드 필수(defer 금지). -->
-<script src="assets/boot.js?v=52e69c42"></script>
+<script src="assets/boot.js?v=cce1ed6c"></script>
 <title>개미공탐지수 — 한국 투자자 감정 기반 공포·탐욕 지수</title>
 <meta name="description" content="한국 온라인 투자자 커뮤니티 글을 매일 분석해 만든 공포·탐욕 지수. 30분마다 지금 분위기를, 매일 아침 하루 점수를 냅니다. 매일 업데이트.">
 <meta name="keywords" content="공포탐욕지수,fear and greed index,미국주식,나스닥,투자심리,개미투자자">
@@ -22,11 +22,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/survival.css?v=52e69c42">
-<script defer src="assets/survival.js?v=52e69c42"></script>
-<link rel="stylesheet" href="assets/blind-card.css?v=52e69c42">
-<script defer src="assets/blind-card.js?v=52e69c42"></script>
-<link rel="stylesheet" href="assets/style.css?v=52e69c42">
+<link rel="stylesheet" href="assets/survival.css?v=cce1ed6c">
+<script defer src="assets/survival.js?v=cce1ed6c"></script>
+<link rel="stylesheet" href="assets/blind-card.css?v=cce1ed6c">
+<script defer src="assets/blind-card.js?v=cce1ed6c"></script>
+<link rel="stylesheet" href="assets/style.css?v=1c22e87b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gongtam.com/#site","url":"https://gongtam.com/","name":"개미공탐지수","inLanguage":"ko"},{"@type":"Organization","@id":"https://gongtam.com/#org","name":"개미공탐지수","url":"https://gongtam.com/","logo":"https://gongtam.com/apple-touch-icon.png"},{"@type":"Dataset","name":"개미공탐지수 — 한국 투자자 공포·탐욕 지수","description":"한국 온라인 투자자 커뮤니티 글을 매일 분석해 0(극단적 공포)~100(극단적 탐욕)으로 낸 지수. 2022년 1월부터 일별 기록.","url":"https://gongtam.com/","creator":{"@id":"https://gongtam.com/#org"},"temporalCoverage":"2022-01-01/..","inLanguage":"ko","isAccessibleForFree":true}]}</script>
 </head>
 <body class="home">
@@ -35,7 +35,7 @@
   <!-- ── 헤더 ── -->
   <header class="header">
     <h1 class="logo">개미공탐지수</h1>
-    <span class="updated" id="updated">1356일 분석 · 17:50 갱신</span>
+    <span class="updated" id="updated">1356일 분석 · 18:25 갱신</span>
     <p class="tagline">한국 개미 투자자들이 쓴 글로 매일 재는 공포·탐욕 지수 — 0에 가까울수록 공포, 100에 가까울수록 탐욕</p>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="/" aria-current="page">오늘 지수</a>
@@ -78,8 +78,8 @@
         <circle id="gauge-needle-inner" r="4"/>
       </svg>
       <div class="gauge-center">
-        <div class="gauge-score" id="gauge-score">63</div>
-        <div class="gauge-grade" id="gauge-grade">탐욕</div>
+        <div class="gauge-score" id="gauge-score">58</div>
+        <div class="gauge-grade" id="gauge-grade">중립</div>
       </div>
     </div>
     <!-- 3눈금 병기 — 실시간(게이지)·일일·AI가 갈라지는 날이 정보다.
@@ -97,24 +97,24 @@
       <div class="pill-divider"></div>
       <div class="pill" id="pill-gap" style="display:none;">
         <span class="pill-label">괴리(실시간−일일)</span>
-        <span class="pill-value mono" id="pill-gap-v">-2</span>
+        <span class="pill-value mono" id="pill-gap-v">-7</span>
       </div>
     </div>
     <div class="delta-strip" id="delta-strip" style="display:none;" aria-label="최근 심리 변화량">
       <div class="delta-row">
         <span class="delta-item">
           <span class="delta-label">1시간 변화</span>
-          <strong class="delta-val mono" id="delta-1h">-4.7p</strong>
+          <strong class="delta-val mono" id="delta-1h">-5.6p</strong>
         </span>
         <span class="delta-sep"></span>
         <span class="delta-item">
           <span class="delta-label">24시간 변화</span>
-          <strong class="delta-val mono" id="delta-24h">+4.3p</strong>
+          <strong class="delta-val mono" id="delta-24h">-5.5p</strong>
         </span>
         <span class="delta-sep"></span>
         <a href="#spark-section" class="delta-link" id="delta-trend-link">24시간 추이 →</a>
       </div>
-      <p class="delta-context" id="delta-context">최근 실시간 평균 기준</p>
+      <p class="delta-context" id="delta-context">중립 구간 · 최근 실시간 평균 기준</p>
     </div>
     <p class="gauge-date" id="gauge-date"></p>
     <div class="hero-quick-actions" aria-label="공유 및 오늘의 운세">
@@ -137,12 +137,12 @@
     <div class="vs-row">
       <div class="vs-col">
         <span class="vs-label">개미공탐</span>
-        <span class="vs-score mono" id="vs-our">63</span>
+        <span class="vs-score mono" id="vs-our">58</span>
         <span class="vs-grade" id="vs-our-grade"></span>
       </div>
       <div class="vs-mid">
         <span class="vs-label">괴리</span>
-        <span class="vs-gap mono" id="vs-gap">8.5p</span>
+        <span class="vs-gap mono" id="vs-gap">3.4p</span>
         <div class="vs-bar"><div class="vs-bar-fill" id="vs-bar-fill"></div></div>
       </div>
       <div class="vs-col">
@@ -168,7 +168,7 @@
     </div>
     <div class="stat-card">
       <span class="stat-label">한강 수온</span>
-      <span class="stat-value" id="stat-hangang">6.7°C</span>
+      <span class="stat-value" id="stat-hangang">6.6°C</span>
       <span class="stat-sub" id="stat-hangang-time"></span>
     </div>
   </section>
@@ -237,7 +237,7 @@
   <section class="spark-section" id="spark-section" style="display:none;">
     <div class="spark-head">
       <div class="spark-label">24시간 추이</div>
-      <span class="spark-summary" id="spark-summary">24시간 변화 +4.3p</span>
+      <span class="spark-summary" id="spark-summary">24시간 변화 -5.5p</span>
     </div>
     <svg id="spark-svg" class="spark-svg"></svg>
     <div class="chart-tooltip" id="spark-tooltip"></div>
@@ -383,6 +383,7 @@
   <section class="card day-card" id="day-card">
     <h3 class="section-title">일별 기록</h3>
     <p style="font-size:11px;color:var(--dim);margin-bottom:8px;">미장 마감 후 투자자 반응을 익일 07:00(KST)에 집계한 결과입니다.</p>
+    <!--ssr-recent-14d:start--><table class="recent-days"><caption>공포·탐욕 지수 최근 14일 기록 · 변화는 직전 기록 대비</caption><thead><tr><th scope="col">날짜</th><th scope="col">점수</th><th scope="col">등급</th><th scope="col">변화</th></tr></thead><tbody><tr><th scope="row"><time datetime="2026-12-25">2026-12-25</time></th><td>64.4</td><td><span class="badge">탐욕</span></td><td>-17.4p</td></tr><tr><th scope="row"><time datetime="2026-12-24">2026-12-24</time></th><td>81.8</td><td><span class="badge">극단적 탐욕</span></td><td>+8.3p</td></tr><tr><th scope="row"><time datetime="2026-12-23">2026-12-23</time></th><td>73.5</td><td><span class="badge">탐욕</span></td><td>-0.1p</td></tr><tr><th scope="row"><time datetime="2026-12-22">2026-12-22</time></th><td>73.6</td><td><span class="badge">탐욕</span></td><td>+22.8p</td></tr><tr><th scope="row"><time datetime="2026-12-21">2026-12-21</time></th><td>50.8</td><td><span class="badge">중립</span></td><td>+0.3p</td></tr><tr><th scope="row"><time datetime="2026-12-20">2026-12-20</time></th><td>50.5</td><td><span class="badge">중립</span></td><td>-22.1p</td></tr><tr><th scope="row"><time datetime="2026-12-19">2026-12-19</time></th><td>72.6</td><td><span class="badge">탐욕</span></td><td>+6.9p</td></tr><tr><th scope="row"><time datetime="2026-12-18">2026-12-18</time></th><td>65.7</td><td><span class="badge">탐욕</span></td><td>+4.6p</td></tr><tr><th scope="row"><time datetime="2026-12-17">2026-12-17</time></th><td>61.1</td><td><span class="badge">탐욕</span></td><td>+16.6p</td></tr><tr><th scope="row"><time datetime="2026-12-16">2026-12-16</time></th><td>44.5</td><td><span class="badge">중립</span></td><td>-7.4p</td></tr><tr><th scope="row"><time datetime="2026-12-15">2026-12-15</time></th><td>51.9</td><td><span class="badge">중립</span></td><td>-5.6p</td></tr><tr><th scope="row"><time datetime="2026-12-14">2026-12-14</time></th><td>57.5</td><td><span class="badge">중립</span></td><td>-0.6p</td></tr><tr><th scope="row"><time datetime="2026-12-13">2026-12-13</time></th><td>58.1</td><td><span class="badge">중립</span></td><td>-2.9p</td></tr><tr><th scope="row"><time datetime="2026-12-12">2026-12-12</time></th><td>61.0</td><td><span class="badge">탐욕</span></td><td>+19.0p</td></tr></tbody></table><!--ssr-recent-14d:end-->
     <div class="table-scroll">
       <table class="day-table">
         <thead><tr><th>날짜</th><th>공탐</th><th>나스닥</th><th>등락</th></tr></thead>
@@ -419,31 +420,14 @@
 
 </div>
 
-<!-- ── 채팅 (하단 고정) ── -->
-<div class="chat-wrap" id="chat-wrap">
-  <div class="chat-header" id="chat-toggle">
-    <span class="chat-title">실시간 채팅</span>
-    <span class="chat-online" id="chat-online">0명</span>
-    <span class="chat-arrow" id="chat-arrow">▲</span>
-  </div>
-  <div class="chat-body" id="chat-body">
-    <div class="chat-messages" id="chat-messages"></div>
-    <div class="chat-banned" id="chat-banned" style="display:none;">살충 당했습니다</div>
-    <div class="chat-input-row" id="chat-input-row">
-      <span class="chat-nick" id="chat-nick"></span>
-      <input type="text" class="chat-input" id="chat-input" maxlength="20" placeholder="메시지 (20자)">
-      <button class="chat-send" id="chat-send" tabindex="-1">전송</button>
-    </div>
-  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" integrity="sha384-sEVIly94UBRLKWdkYoPpSG7GD/e79YHMrxVyZaOk712Ga7+EAw6w1EFi+xBzBdd+" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" integrity="sha384-EkqK+ezBWJuvO3hfrSx2iVqr3YQbhmnzn8kPhOpBZ+0GMVU5oGSgptwIu8D84HjE" crossorigin="anonymous"></script>
-<script src="assets/app.js?v=65fcc86e"></script>
-<script src="assets/activity-chart.js?v=52e69c42" defer></script>
-<script src="assets/chat.js?v=52e69c42"></script>
+<script src="assets/app.js?v=cce1ed6c"></script>
+<script src="assets/activity-chart.js?v=cce1ed6c" defer></script>
 <!-- first-party 방문 통계 (2026-08-15) — assets/beacon.js (인라인이었으나 CSP 를 위해 외부 파일로, 2026-10-05) -->
-<script src="assets/beacon.js?v=52e69c42" defer></script>
+<script src="assets/beacon.js?v=cce1ed6c" defer></script>
 </body>
 </html>

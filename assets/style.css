@@ -780,6 +780,22 @@ a:hover {
 .bento-slot:empty {
   display: none;
 }
+#shortpos-section[style*="display: none"] + #activity-slot,
+#shortpos-section[style*="display:none"] + #activity-slot {
+  grid-column: 1 / -1;
+}
+.bento-main > [id],
+.bento-pair > [id],
+#spark-section,
+#community-row,
+#survival-section,
+#meme-card-section,
+#shortpos-section,
+#cal-card,
+#day-card,
+#read-card {
+  scroll-margin-top: 108px;
+}
 
 .card {
   background: var(--card);
@@ -1511,19 +1527,29 @@ body:not(.home) main.months h2 {
   margin: 0 0 10px;
   line-height: 1.35;
 }
-body:not(.home) main > p,
-body:not(.home) main .card > p,
+body:not(.home) main > p:not([style*="font-size:12px"]),
+body:not(.home) main .card > p:not([style*="font-size:12px"]),
 body:not(.home) main .card li {
   font-size: 15px !important;
   line-height: 1.8 !important;
   color: var(--text-2);
   word-break: keep-all;
 }
-body:not(.home) main > p:first-child {
+body:not(.home) main > p:first-child,
+body:not(.home) main > p[style*="font-size:12px"],
+body:not(.home) main .card > p[style*="font-size:12px"] {
   font-size: 12.5px !important;
-  line-height: 1.5 !important;
+  line-height: 1.55 !important;
   color: var(--dim);
+}
+body:not(.home) main > p:first-child {
   margin-top: 0 !important;
+}
+body:not(.home) main > h1 + p[style*="font-size:12px"] {
+  margin: -4px 0 12px !important;
+}
+body:not(.home) .method-stats {
+  margin: 4px 0 14px;
 }
 body:not(.home) main .card.byline {
   position: relative;
@@ -1785,6 +1811,18 @@ main.months td:nth-child(2), main.months td a { font-weight: 750; }
   .bento-main {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 18px;
+  }
+  .bento-main > [id],
+  .bento-pair > [id],
+  #spark-section,
+  #community-row,
+  #survival-section,
+  #meme-card-section,
+  #shortpos-section,
+  #cal-card,
+  #day-card,
+  #read-card {
+    scroll-margin-top: 76px;
   }
   .span-12 { grid-column: span 12; }
   .span-8, #trend-card { grid-column: span 8; }

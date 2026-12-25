@@ -259,10 +259,10 @@
     renderHeroTimestamp(d);
 
     // 1시간·24시간 변화량 + 중립 구간 24시간 추이 연결 (2026-12-22 UX 업그레이드)
-    renderDeltaStrip(d);
+    const delta24h = renderDeltaStrip(d);
 
-    // 24시간 스파크라인
-    renderSparkline(d.realtime_24h);
+    // 24시간 스파크라인 (히어로 변화량과 같은 24h 기준값 사용)
+    renderSparkline(d.realtime_24h, delta24h);
 
     // 시그널
     // 스탯 카드
@@ -298,27 +298,37 @@
   }
 
   /* ── 1시간·24시간 변화량 + 중립 구간 추이 연결 ── */
+  let _lastDelta24h = null;
   function renderDeltaStrip(d) {
     const strip = $("#delta-strip");
-    if (!strip || !d || !d.current) return;
+    if (!strip || !d || !d.current) return null;
     const r24 = Array.isArray(d.realtime_24h) ? d.realtime_24h.filter((x) => x && Number.isFinite(x.score)) : [];
     const curScore = Number.isFinite(d.current.score) ? d.current.score : (r24.length ? r24[r24.length - 1].score : null);
-    if (curScore == null) return;
+    if (curScore == null) return null;
 
-    // realtime_24h 는 30분 간격 → 1시간 전은 끝에서 3번째(없으면 2번째), 24시간 전은 첫 항목
-    let d1h = null;
-    if (r24.length >= 3) d1h = curScore - r24[r24.length - 3].score;
-    else if (r24.length >= 2) d1h = curScore - r24[r24.length - 2].score;
+    // 서버 Rust realtime_delta(SSOT, 2시간 창 평균 비교)가 신선하면 우선 사용해 SSR·스파크라인과 일치시킨다.
+    const rd = d.realtime_delta && typeof d.realtime_delta === "object" && d.realtime_delta.stale === false
+      ? d.realtime_delta
+      : null;
 
-    let d24h = null;
-    if (r24.length >= 2) {
-      d24h = curScore - r24[0].score;
-    } else if (Array.isArray(d.history) && d.history.length >= 2) {
-      const prev = d.history[d.history.length - 2];
-      if (prev && Number.isFinite(prev.score)) d24h = curScore - prev.score;
+    let d1h = (rd && Number.isFinite(rd.delta_1h)) ? rd.delta_1h : null;
+    if (d1h == null) {
+      if (r24.length >= 3) d1h = curScore - r24[r24.length - 3].score;
+      else if (r24.length >= 2) d1h = curScore - r24[r24.length - 2].score;
     }
 
-    if (d1h == null && d24h == null) return;
+    let d24h = (rd && Number.isFinite(rd.delta_24h)) ? rd.delta_24h : null;
+    if (d24h == null) {
+      if (r24.length >= 2) {
+        d24h = curScore - r24[0].score;
+      } else if (Array.isArray(d.history) && d.history.length >= 2) {
+        const prev = d.history[d.history.length - 2];
+        if (prev && Number.isFinite(prev.score)) d24h = curScore - prev.score;
+      }
+    }
+
+    _lastDelta24h = d24h;
+    if (d1h == null && d24h == null) return null;
     strip.style.display = "block";
 
     const fmt = (val) => {
@@ -364,10 +374,11 @@
         setTimeout(() => target.classList.remove("spark-pulse"), 1400);
       });
     }
+    return d24h;
   }
 
   /* ── 24시간 스파크라인 ── */
-  function renderSparkline(data) {
+  function renderSparkline(data, d24hOverride) {
     if (!data || data.length < 3) return;
     const section = $("#spark-section");
     section.style.display = "block";
@@ -448,7 +459,8 @@
     $("#spark-max").textContent = data[data.length - 1].time;
     const sumEl = $("#spark-summary");
     if (sumEl) {
-      const diff24 = Math.round((scores[scores.length - 1] - scores[0]) * 10) / 10;
+      const rawDiff = Number.isFinite(d24hOverride) ? d24hOverride : (scores[scores.length - 1] - scores[0]);
+      const diff24 = Math.round(rawDiff * 10) / 10;
       const sign = diff24 > 0 ? "+" : "";
       sumEl.textContent = `최저 ${Math.round(minS)} · 최고 ${Math.round(maxS)} · 24h ${sign}${diff24.toFixed(1)}p`;
     }
@@ -789,6 +801,7 @@
      SVG 추이 차트
      ════════════════════════════════════════ */
   let _currentTrendDays = 30;
+  let _trendTouchState = null;
   function renderTrendChart(days) {
     _currentTrendDays = days;
     const history = DATA.history;
@@ -918,25 +931,33 @@
       });
     });
 
-    // 터치 지원
-    svg.addEventListener("touchmove", (e) => {
-      const touch = e.touches[0];
-      const wrap = $(".svg-chart-wrap");
-      const rect2 = wrap.getBoundingClientRect();
-      const x = touch.clientX - rect2.left;
-      const idx = Math.round((x - PAD.left) / xStep);
-      if (idx >= 0 && idx < points.length) {
-        const d = data[idx];
-        tooltip.style.display = "block";
-        tooltip.innerHTML = `<strong>${d.date}</strong><br>키워드: ${d.score ?? "—"} · AI: ${d.hybrid ?? "—"}`;
-        let left = touch.clientX - rect2.left + 10;
-        const maxLeft = Math.max(4, rect2.width - tooltip.offsetWidth - 4);
-        if (left > maxLeft) left = maxLeft;
-        tooltip.style.left = Math.max(4, left) + "px";
-        tooltip.style.top = Math.max(4, touch.clientY - rect2.top - 40) + "px";
-      }
-    });
-    svg.addEventListener("touchend", () => { tooltip.style.display = "none"; });
+    // 터치 지원 (60초 갱신·리사이즈·탭 전환 시 중복 바인딩·구 클로저 방지)
+    _trendTouchState = { data, points, padLeft: PAD.left, xStep };
+    const rawSvg = _raw$("#trend-svg");
+    if (rawSvg && !rawSvg.dataset.touchBound) {
+      rawSvg.dataset.touchBound = "1";
+      rawSvg.addEventListener("touchmove", (e) => {
+        const st = _trendTouchState;
+        if (!st || !e.touches || !e.touches[0]) return;
+        const touch = e.touches[0];
+        const wrap = $(".svg-chart-wrap");
+        const rect2 = wrap.getBoundingClientRect();
+        const x = touch.clientX - rect2.left;
+        const idx = Math.round((x - st.padLeft) / st.xStep);
+        if (idx >= 0 && idx < st.points.length) {
+          const d = st.data[idx];
+          const tt = $("#chart-tooltip");
+          tt.style.display = "block";
+          tt.innerHTML = `<strong>${d.date}</strong><br>키워드: ${d.score ?? "—"} · AI: ${d.hybrid ?? "—"}`;
+          let left = touch.clientX - rect2.left + 10;
+          const maxLeft = Math.max(4, rect2.width - tt.offsetWidth - 4);
+          if (left > maxLeft) left = maxLeft;
+          tt.style.left = Math.max(4, left) + "px";
+          tt.style.top = Math.max(4, touch.clientY - rect2.top - 40) + "px";
+        }
+      }, { passive: true });
+      rawSvg.addEventListener("touchend", () => { $("#chart-tooltip").style.display = "none"; });
+    }
   }
 
   function initChartTabs() {
@@ -1843,7 +1864,7 @@
       clearTimeout(_resizeTimer);
       _resizeTimer = setTimeout(() => {
         renderTrendChart(_currentTrendDays);
-        if (DATA && DATA.realtime_24h) renderSparkline(DATA.realtime_24h);
+        if (DATA && DATA.realtime_24h) renderSparkline(DATA.realtime_24h, _lastDelta24h);
       }, 150);
     });
   }

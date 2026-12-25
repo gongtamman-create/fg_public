@@ -1126,33 +1126,135 @@
   }
 
   /* ════════════════════════════════════════
-     초기화
+     공유 유틸 · 토스트 · 초기화
      ════════════════════════════════════════ */
+  const GONGTAM_SHARE_URL = "https://gongtam.com/";
+  let _shareToastTimer = null;
+  let _quickShareBusy = false;
+
+  function showShareToast(msg) {
+    if (typeof msg !== "string" || !msg.trim()) return;
+    if (!document || typeof document.createElement !== "function" || !document.body || typeof document.body.appendChild !== "function") {
+      return;
+    }
+    let el = document.getElementById("share-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "share-toast";
+      el.className = "share-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.hidden = true;
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    el.classList.add("is-visible");
+    if (_shareToastTimer !== null) clearTimeout(_shareToastTimer);
+    _shareToastTimer = setTimeout(() => {
+      el.classList.remove("is-visible");
+      el.hidden = true;
+      _shareToastTimer = null;
+    }, 2400);
+  }
+
+  async function copyTextSafe(text) {
+    const value = typeof text === "string" ? text : "";
+    if (!value) return false;
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch { /* 아래 레거시 폴백 시도 */ }
+    }
+    if (document && typeof document.createElement === "function"
+      && typeof document.execCommand === "function"
+      && document.body && typeof document.body.appendChild === "function") {
+      let ta = null;
+      try {
+        ta = document.createElement("textarea");
+        ta.value = value;
+        if (typeof ta.setAttribute === "function") ta.setAttribute("readonly", "");
+        if (ta.style) {
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.pointerEvents = "none";
+        }
+        document.body.appendChild(ta);
+        if (typeof ta.select === "function") ta.select();
+        return Boolean(document.execCommand("copy"));
+      } catch {
+        return false;
+      } finally {
+        if (ta && typeof ta.remove === "function") ta.remove();
+      }
+    }
+    return false;
+  }
+
+  async function shareTextWithFallback(opts) {
+    const title = opts && typeof opts.title === "string" && opts.title.trim() ? opts.title.trim() : "개미공탐지수";
+    const url = opts && typeof opts.url === "string" && opts.url.trim() ? opts.url.trim() : GONGTAM_SHARE_URL;
+    const rawText = opts && typeof opts.text === "string" && opts.text.trim() ? opts.text.trim() : url;
+    const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const shareBody = rawText.replace(new RegExp(`(?:\\s*—\\s*|\\s*\\n)?${escapedUrl}$`), "").trim() || rawText;
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text: shareBody, url });
+        return { ok: true, method: "share", aborted: false };
+      } catch (e) {
+        if (e && e.name === "AbortError") {
+          return { ok: false, method: "share", aborted: true };
+        }
+      }
+    }
+    const clipPayload = rawText.includes(url) ? rawText : `${rawText} — ${url}`;
+    const copied = await copyTextSafe(clipPayload);
+    return { ok: copied, method: copied ? "clipboard" : "none", aborted: false };
+  }
+
+  function buildQuickShareSummary() {
+    const c = DATA && DATA.current ? DATA.current : null;
+    const scoreText = c && Number.isFinite(c.score)
+      ? String(Math.round(c.score))
+      : ((_raw$("#gauge-score")?.textContent || "--").trim() || "--");
+    const gradeText = c && typeof c.grade === "string" && c.grade.trim()
+      ? c.grade.trim()
+      : (_raw$("#gauge-grade")?.textContent || "").trim();
+    return `오늘 개미공탐지수 ${scoreText}점${gradeText ? ` (${gradeText})` : ""} — ${GONGTAM_SHARE_URL}`;
+  }
+
   function initQuickShare() {
-    const btn = $("#btn-share-score");
+    const btn = _raw$("#btn-share-score");
     if (!btn) return;
     btn.addEventListener("click", async () => {
-      const scoreText = ($("#gauge-score")?.textContent || "--").trim();
-      const gradeText = ($("#gauge-grade")?.textContent || "").trim();
-      const summary = `오늘 개미공탐지수 ${scoreText}점${gradeText ? ` (${gradeText})` : ""} — https://gongtam.com`;
+      if (_quickShareBusy) return;
+      _quickShareBusy = true;
       const orig = btn.textContent;
+      btn.disabled = true;
       try {
-        if (navigator.share) {
-          await navigator.share({ title: "개미공탐지수", text: summary, url: "https://gongtam.com" });
-          btn.textContent = "공유 완료 ✓";
-        } else if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(summary);
-          btn.textContent = "점수·링크 복사됨 ✓";
+        const summary = buildQuickShareSummary();
+        const res = await shareTextWithFallback({
+          title: "개미공탐지수",
+          text: summary,
+          url: GONGTAM_SHARE_URL,
+        });
+        if (res.aborted) return;
+        const msg = res.method === "share"
+          ? "오늘 점수를 공유했습니다 ✓"
+          : res.method === "clipboard"
+            ? "점수·링크를 복사했습니다 ✓"
+            : "공유·복사를 지원하지 않는 브라우저입니다.";
+        showShareToast(msg);
+        if (res.ok) {
+          btn.textContent = res.method === "share" ? "공유 완료 ✓" : "점수·링크 복사됨 ✓";
+          setTimeout(() => { btn.textContent = orig; }, 2400);
         }
-      } catch {
-        try {
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(summary);
-            btn.textContent = "점수·링크 복사됨 ✓";
-          }
-        } catch { /* ignore */ }
+      } finally {
+        _quickShareBusy = false;
+        btn.disabled = false;
       }
-      setTimeout(() => { btn.textContent = orig; }, 2400);
     });
   }
 
@@ -1171,6 +1273,7 @@
   let _memeRequestSeq = 0;
   let _memePendingUrl = null;
   let _memeSaveBusy = false;
+  let _memeShareBusy = false;
   let _memePollMemory = {};
 
   function isStrictIsoDate(str) {
@@ -1394,11 +1497,18 @@
   }
 
   function buildMemeOneLiner(meta) {
+    if (!meta || typeof meta !== "object") {
+      return `[개미공탐지수] 오늘의 공탐 밈카드 — ${GONGTAM_SHARE_URL}`;
+    }
     const score = Number.isFinite(meta.score) ? meta.score.toFixed(1) : "--";
-    const hangang = meta.hangang && meta.hangang.available === true && typeof meta.hangang.display_text === "string"
-      ? ` · 한강수온 ${meta.hangang.display_text}`
+    const grade = typeof meta.grade === "string" && meta.grade.trim() ? meta.grade.trim() : "";
+    const caption = typeof meta.meme_caption === "string" ? meta.meme_caption.trim() : "";
+    const hangang = meta.hangang && meta.hangang.available === true && typeof meta.hangang.display_text === "string" && meta.hangang.display_text.trim()
+      ? ` · 한강수온 ${meta.hangang.display_text.trim()}`
       : "";
-    return `[개미공탐지수] ${score}점 (${meta.grade}) · ${meta.meme_caption.trim()}${hangang} — https://gongtam.com`;
+    const head = grade ? `[개미공탐지수] ${score}점 (${grade})` : `[개미공탐지수] ${score}점`;
+    const body = caption ? ` · ${caption}` : "";
+    return `${head}${body}${hangang} — ${GONGTAM_SHARE_URL}`;
   }
 
   async function loadMemeCard(stamp, opts) {
@@ -1530,12 +1640,15 @@
             setTimeout(() => URL.revokeObjectURL(href), 1500);
           }
           setMemeStatus("PNG 이미지를 저장했습니다 ✓");
+          showShareToast("PNG 이미지를 저장했습니다 ✓");
         } catch {
           try {
             triggerMemeDownload(_memeSvgUrl, `gongtam-meme-${day}.svg`);
             setMemeStatus("SVG 이미지로 저장했습니다 ✓");
+            showShareToast("SVG 이미지로 저장했습니다 ✓");
           } catch {
             setMemeStatus("이미지 저장에 실패했습니다.");
+            showShareToast("이미지 저장에 실패했습니다.");
           }
         } finally {
           _memeSaveBusy = false;
@@ -1545,27 +1658,56 @@
       });
     }
 
+    const shareBtn = _raw$("#btn-meme-share");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        if (!_memeMeta || _memeShareBusy) return;
+        _memeShareBusy = true;
+        shareBtn.disabled = true;
+        try {
+          const line = buildMemeOneLiner(_memeMeta);
+          const res = await shareTextWithFallback({
+            title: "오늘의 개미공탐지수 밈카드",
+            text: line,
+            url: GONGTAM_SHARE_URL,
+          });
+          if (res.aborted) return;
+          const msg = res.method === "share"
+            ? "밈카드를 공유했습니다 ✓"
+            : res.method === "clipboard"
+              ? "공유 문구와 링크를 복사했습니다 ✓"
+              : "공유·복사를 지원하지 않는 브라우저입니다.";
+          setMemeStatus(msg);
+          showShareToast(msg);
+        } finally {
+          _memeShareBusy = false;
+          shareBtn.disabled = false;
+        }
+      });
+    }
+
     const copyBtn = _raw$("#btn-meme-copy");
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
         if (!_memeMeta) return;
         const line = buildMemeOneLiner(_memeMeta);
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(line);
-            setMemeStatus("한줄 요약을 복사했습니다 ✓");
-            return;
-          }
-          if (navigator.share) {
-            await navigator.share({ title: "개미공탐지수 밈카드", text: line, url: "https://gongtam.com" });
-            setMemeStatus("한줄 요약을 공유했습니다 ✓");
-            return;
-          }
-          setMemeStatus("복사 기능을 지원하지 않는 브라우저입니다.");
-        } catch (e) {
-          if (e && e.name === "AbortError") return;
-          setMemeStatus("복사에 실패했습니다.");
+        const copied = await copyTextSafe(line);
+        if (copied) {
+          setMemeStatus("한줄 요약을 복사했습니다 ✓");
+          showShareToast("한줄 요약을 복사했습니다 ✓");
+          return;
         }
+        const res = await shareTextWithFallback({
+          title: "개미공탐지수 밈카드",
+          text: line,
+          url: GONGTAM_SHARE_URL,
+        });
+        if (res.aborted) return;
+        const msg = res.method === "share"
+          ? "한줄 요약을 공유했습니다 ✓"
+          : "복사 기능을 지원하지 않는 브라우저입니다.";
+        setMemeStatus(msg);
+        showShareToast(msg);
       });
     }
 

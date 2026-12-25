@@ -116,7 +116,7 @@ app.store.endless.bestRoi!==null
 function setExecTape(tag,msg,cls=""){dom.execTag.textContent=tag;dom.execTag.className=`exec-tag${cls ? ` ${cls}` : ""}`;dom.execMsg.textContent=msg;}
 function updateMarginBar(){if(!app.bundle) return;const rules=getRules();const pct=app.liquidated
 ?0
-:Math.max(0,Math.round((app.equity / rules.starting_capital)*100));const barW=Math.max(0,Math.min(100,pct));dom.marginFill.style.width=`${barW}%`;dom.marginVal.textContent=`${pct}%`;const isCritical=app.liquidated||pct<35;const isWarn=!isCritical&&pct<65;dom.marginMeter.classList.toggle("is-critical",isCritical);dom.marginMeter.classList.toggle("is-warn",isWarn);dom.marginLabel.textContent=isCritical?"반대매매 임박":"유지증거금";}
+:Math.max(0,Math.round((app.equity / rules.starting_capital)*100));const barW=Math.max(0,Math.min(100,pct));dom.marginFill.style.width=`${barW}%`;dom.marginVal.textContent=`${pct}%`;const warnPct=Math.round((rules.margin_warning_ratio??0.60)*100);const critPct=Math.min(35,Math.max(15,Math.round(warnPct*0.55)));const isCritical=app.liquidated||pct<critPct;const isWarn=!isCritical&&pct<warnPct;dom.marginMeter.classList.toggle("is-critical",isCritical);dom.marginMeter.classList.toggle("is-warn",isWarn);dom.marginLabel.textContent=isCritical?"반대매매 임박":"유지증거금";}
 function pushObservedCandle(candle){app.observedCandles.push(candle);if(app.observedCandles.length>MAX_CANDLES_RING){app.observedCandles.shift();}
 }
 function recordEquityPoint(val){app.liveEquityRing.push(val);if(app.liveEquityRing.length>MAX_EQUITY_RING){app.liveEquityRing.shift();}

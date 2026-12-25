@@ -359,3 +359,111 @@ export async function exportSvgToPng(svgUrl, width = W, height = H) {
     'image/png'
   ));
 }
+
+export const UNSE_SHARE_URL = 'https://gongtam.com/unse/';
+
+/** 개인 운세 결과 공유 문구를 조립한다(생년월일·내부 정보 미포함, null 안전). */
+export function formatFortuneShareText(fortune, url = UNSE_SHARE_URL) {
+  const cleanUrl = typeof url === 'string' && url.trim() ? url.trim() : UNSE_SHARE_URL;
+  if (!fortune || typeof fortune !== 'object') {
+    return `[오늘의 투자 운세] 오늘의 기운과 인연 종목을 확인해 보세요\n${cleanUrl}`;
+  }
+  const western = typeof fortune.western?.ko === 'string' ? fortune.western.ko.trim() : '';
+  const chinese = typeof fortune.chinese?.ko === 'string' ? `${fortune.chinese.ko.trim()}띠` : '';
+  const pair = [western, chinese].filter(Boolean).join(' × ');
+  const score = Number.isFinite(fortune.score) ? `${Math.round(fortune.score)}점` : '';
+  const head = [pair, score].filter(Boolean).join(' — ');
+  const headline = typeof fortune.headline === 'string' ? fortune.headline.trim() : '';
+  const lines = [head ? `[오늘의 투자 운세] ${head}` : '[오늘의 투자 운세]'];
+  if (headline) lines.push(headline);
+  lines.push(cleanUrl);
+  return lines.join('\n');
+}
+
+/** 오늘의 투자운세 카드(정적 카드) 공유·복사 문구를 조립한다(null 안전). */
+export function formatFortuneCardShareText(meta, url = UNSE_SHARE_URL) {
+  const cleanUrl = typeof url === 'string' && url.trim() ? url.trim() : UNSE_SHARE_URL;
+  if (!meta || typeof meta !== 'object') {
+    return `[오늘의 투자운세 카드]\n${cleanUrl}`;
+  }
+  const day = typeof meta.dates?.fortune_day_kst === 'string' ? meta.dates.fortune_day_kst.trim() : '';
+  const sign = typeof meta.zodiac?.name_ko === 'string' ? meta.zodiac.name_ko.trim() : '';
+  const score = Number.isFinite(meta.fortune?.score) ? `${Math.round(meta.fortune.score)}점` : '';
+  const lead = [day, [sign, score].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+  const parts = [lead ? `[오늘의 투자운세 카드] ${lead}` : '[오늘의 투자운세 카드]'];
+  const headline = typeof meta.fortune?.headline === 'string' ? meta.fortune.headline.trim() : '';
+  if (headline) parts.push(headline);
+  const extras = [];
+  if (typeof meta.lucky_sector?.name_ko === 'string' && meta.lucky_sector.name_ko.trim()) {
+    extras.push(`행운 업종: ${meta.lucky_sector.name_ko.trim()}`);
+  }
+  if (typeof meta.lucky_color?.name_ko === 'string' && meta.lucky_color.name_ko.trim()) {
+    extras.push(`행운 색: ${meta.lucky_color.name_ko.trim()}`);
+  }
+  if (extras.length) parts.push(extras.join(' · '));
+  parts.push(cleanUrl);
+  return parts.join('\n');
+}
+
+/** 클립보드 API → 레거시 execCommand('copy') 순으로 안전하게 복사한다. */
+export async function copyTextWithFallback(text) {
+  const value = typeof text === 'string' ? text : '';
+  if (!value) return false;
+  if (typeof globalThis.navigator?.clipboard?.writeText === 'function') {
+    try {
+      await globalThis.navigator.clipboard.writeText(value);
+      return true;
+    } catch { /* 아래 폴백 시도 */ }
+  }
+  const doc = globalThis.document;
+  if (typeof doc?.createElement === 'function'
+    && typeof doc?.execCommand === 'function'
+    && typeof doc?.body?.appendChild === 'function') {
+    let ta = null;
+    try {
+      ta = doc.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute?.('readonly', '');
+      if (ta.style) {
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+      }
+      doc.body.appendChild(ta);
+      ta.select?.();
+      return Boolean(doc.execCommand('copy'));
+    } catch {
+      return false;
+    } finally {
+      ta?.remove?.();
+    }
+  }
+  return false;
+}
+
+/** Web Share API(navigator.share)를 우선 시도하고 미지원·실패 시 클립보드 복사로 안전 폴백한다. */
+export async function shareTextWithFallback({
+  title = '오늘의 투자 운세',
+  text = '',
+  url = UNSE_SHARE_URL,
+} = {}) {
+  const cleanUrl = typeof url === 'string' && url.trim() ? url.trim() : UNSE_SHARE_URL;
+  const fullText = typeof text === 'string' && text.trim() ? text.trim() : cleanUrl;
+  const escapedUrl = cleanUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const shareBody = fullText.includes(cleanUrl)
+    ? (fullText.replace(new RegExp(`(?:\\s*\\n)?${escapedUrl}$`), '').trim() || fullText)
+    : fullText;
+
+  if (typeof globalThis.navigator?.share === 'function') {
+    try {
+      await globalThis.navigator.share({ title, text: shareBody, url: cleanUrl });
+      return { ok: true, method: 'share', aborted: false };
+    } catch (e) {
+      if (e?.name === 'AbortError') return { ok: false, method: 'share', aborted: true };
+    }
+  }
+
+  const clipPayload = fullText.includes(cleanUrl) ? fullText : `${fullText}\n${cleanUrl}`;
+  const copied = await copyTextWithFallback(clipPayload);
+  return { ok: copied, method: copied ? 'clipboard' : 'none', aborted: false };
+}

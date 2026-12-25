@@ -9,10 +9,18 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=7a0ac0a5';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=7a0ac0a5';
-import { SECTOR_KO } from './zodiac.js?v=7a0ac0a5';
-import { renderShareCard, exportSvgToPng } from './share.js?v=7a0ac0a5';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=8ba17d6b';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=8ba17d6b';
+import { SECTOR_KO } from './zodiac.js?v=8ba17d6b';
+import {
+  renderShareCard,
+  exportSvgToPng,
+  UNSE_SHARE_URL,
+  formatFortuneShareText,
+  formatFortuneCardShareText,
+  copyTextWithFallback,
+  shareTextWithFallback,
+} from './share.js?v=8ba17d6b';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -35,6 +43,8 @@ let CARD_DAY_KST = null;      // 표시 확정된 카드의 KST 기준일
 let cardRequestSeq = 0;       // 비동기 카드 요청 경쟁 방지
 let cardLastAttemptKey = null; // 같은 날짜·15분 구간 중복 재시도 방지
 let cardPngBusy = false;      // 카드 PNG 변환 중복 실행 방지
+let cardShareBusy = false;    // 카드 공유 중복 실행 방지
+let toastTimer = null;        // 공유 토스트 자동 숨김 타이머
 
 /** 시장별 검색창 안내 문구와 원탭 인기 종목 칩(단일 원본). */
 const MARKET_UI = {
@@ -113,7 +123,7 @@ const todayKST = () => kstDate(new Date());
 const cacheKey = () => {
   const p = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hour12: false,
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).formatToParts(new Date());
   const g = (t) => p.find((x) => x.type === t).value;
   const q = String(Math.floor(Number(g('minute')) / 15) * 15).padStart(2, '0');
@@ -815,20 +825,45 @@ $('change-birth-btn').addEventListener('click', resetToInput);
 
 const shareButtons = () => [$('share-top-btn'), $('share-btn')].filter(Boolean);
 
+function showToast(msg) {
+  if (typeof msg !== 'string' || !msg.trim()) return;
+  const doc = globalThis.document;
+  if (typeof doc?.createElement !== 'function' || typeof doc?.body?.appendChild !== 'function') return;
+  let el = doc.getElementById?.('share-toast');
+  if (!el) {
+    el = doc.createElement('div');
+    el.id = 'share-toast';
+    el.className = 'share-toast';
+    el.setAttribute?.('role', 'status');
+    el.setAttribute?.('aria-live', 'polite');
+    el.hidden = true;
+    doc.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.hidden = false;
+  el.classList?.add('is-visible');
+  if (toastTimer !== null) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList?.remove('is-visible');
+    el.hidden = true;
+    toastTimer = null;
+  }, 2400);
+}
+
 async function shareFortune(triggerBtn) {
   const f = CURRENT;
   if (!f || shareBusy) return;
   shareBusy = true;
 
   const btn = triggerBtn || $('share-btn');
-  const label = btn.textContent;
+  const label = btn?.textContent || '결과 공유하기';
   for (const b of shareButtons()) b.disabled = true;
-  btn.textContent = '이미지 만드는 중…';
+  if (btn) btn.textContent = '이미지 만드는 중…';
 
-  const text = `[오늘의 투자 운세] ${f.western.ko} × ${f.chinese.ko}띠 — ${f.score}점
-${f.headline}`;
-  // 생년월일은 로컬 전용 원칙을 지켜 공유 URL에 절대 싣지 않는다.
-  const url = location.origin + location.pathname;
+  // 생년월일은 로컬 전용 원칙을 지켜 공유 문구·URL에 절대 싣지 않는다.
+  const fullText = formatFortuneShareText(f, UNSE_SHARE_URL);
+  const text = fullText.replace(new RegExp(`\\n?${UNSE_SHARE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '').trim();
+  const url = UNSE_SHARE_URL;
 
   let feedback = null;
   try {
@@ -837,7 +872,8 @@ ${f.headline}`;
 
     // 1순위: 이미지를 그대로 공유. 카톡·인스타에 결과가 그림으로 올라간다.
     if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], text, url });
+      await navigator.share({ files: [file], title: '오늘의 투자 운세', text, url });
+      feedback = '운세 카드를 공유했습니다';
       return;
     }
 
@@ -857,20 +893,33 @@ ${f.headline}`;
     shareBusy = false;
     for (const b of shareButtons()) b.disabled = false;
     if (feedback) {
-      btn.textContent = feedback;
-      setTimeout(() => { if (btn.textContent === feedback) btn.textContent = label; }, 2000);
-    } else if (btn.textContent === '이미지 만드는 중…') {
+      showToast(feedback);
+      if (btn) {
+        btn.textContent = feedback;
+        setTimeout(() => { if (btn.textContent === feedback) btn.textContent = label; }, 2000);
+      }
+    } else if (btn && btn.textContent === '이미지 만드는 중…') {
       btn.textContent = label;
     }
   }
 
-  // 3순위: 이미지가 안 되면 글이라도 남긴다.
-  try {
-    await navigator.clipboard.writeText(`${text}
-${url}`);
-    btn.textContent = '내용을 복사했습니다';
-    setTimeout(() => { if (btn.textContent === '내용을 복사했습니다') btn.textContent = label; }, 2000);
-  } catch { /* 무시 */ }
+  // 3순위: 이미지 생성·공유가 안 되면 Web Share API → 클립보드 복사로 안전 폴백한다.
+  const res = await shareTextWithFallback({
+    title: '오늘의 투자 운세',
+    text: fullText,
+    url,
+  });
+  if (res.aborted) return;
+  const fallbackMsg = res.method === 'share'
+    ? '운세 요약을 공유했습니다'
+    : res.method === 'clipboard'
+      ? '내용을 복사했습니다'
+      : '공유·복사를 사용할 수 없습니다';
+  showToast(fallbackMsg);
+  if (btn && res.ok) {
+    btn.textContent = fallbackMsg;
+    setTimeout(() => { if (btn.textContent === fallbackMsg) btn.textContent = label; }, 2000);
+  }
 }
 
 for (const btn of shareButtons()) {
@@ -935,20 +984,7 @@ function triggerDownload(href, filename) {
 }
 
 function buildCardSummary(meta) {
-  const day = meta.dates.fortune_day_kst;
-  const sign = meta.zodiac.name_ko;
-  const score = Math.round(meta.fortune.score);
-  const parts = [`[오늘의 투자운세 카드] ${day} · ${sign} ${score}점`, meta.fortune.headline.trim()];
-  const extras = [];
-  if (typeof meta.lucky_sector?.name_ko === 'string' && meta.lucky_sector.name_ko.trim()) {
-    extras.push(`행운 업종: ${meta.lucky_sector.name_ko.trim()}`);
-  }
-  if (typeof meta.lucky_color?.name_ko === 'string' && meta.lucky_color.name_ko.trim()) {
-    extras.push(`행운 색: ${meta.lucky_color.name_ko.trim()}`);
-  }
-  if (extras.length) parts.push(extras.join(' · '));
-  parts.push('https://gongtam.com/unse/');
-  return parts.join('\n');
+  return formatFortuneCardShareText(meta, UNSE_SHARE_URL);
 }
 
 async function loadFortuneCard({ bust } = {}) {
@@ -1056,25 +1092,52 @@ $('fcp-save-png')?.addEventListener?.('click', async () => {
   }
 });
 
+$('fcp-share')?.addEventListener?.('click', async () => {
+  if (!CARD_META || cardShareBusy) return;
+  cardShareBusy = true;
+  const btn = $('fcp-share');
+  if (btn) btn.disabled = true;
+  try {
+    const summary = buildCardSummary(CARD_META);
+    const res = await shareTextWithFallback({
+      title: '오늘의 투자운세 카드',
+      text: summary,
+      url: UNSE_SHARE_URL,
+    });
+    if (res.aborted) return;
+    const msg = res.method === 'share'
+      ? '오늘의 투자운세 카드를 공유했습니다.'
+      : res.method === 'clipboard'
+        ? '카드 요약과 링크를 복사했습니다.'
+        : '공유·복사 기능을 사용할 수 없습니다.';
+    setCardStatus(msg);
+    showToast(msg);
+  } finally {
+    cardShareBusy = false;
+    if (btn) btn.disabled = false;
+  }
+});
+
 $('fcp-copy')?.addEventListener?.('click', async () => {
   if (!CARD_META) return;
   const summary = buildCardSummary(CARD_META);
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(summary);
-      setCardStatus('카드 요약을 복사했습니다.');
-      return;
-    }
-    if (navigator.share) {
-      await navigator.share({ title: '오늘의 투자운세 카드', text: summary, url: 'https://gongtam.com/unse/' });
-      setCardStatus('카드 요약을 공유했습니다.');
-      return;
-    }
-    setCardStatus('복사 기능을 사용할 수 없습니다.');
-  } catch (e) {
-    if (e?.name === 'AbortError') return;
-    setCardStatus('요약 복사에 실패했습니다.');
+  const copied = await copyTextWithFallback(summary);
+  if (copied) {
+    setCardStatus('카드 요약을 복사했습니다.');
+    showToast('카드 요약을 복사했습니다.');
+    return;
   }
+  const res = await shareTextWithFallback({
+    title: '오늘의 투자운세 카드',
+    text: summary,
+    url: UNSE_SHARE_URL,
+  });
+  if (res.aborted) return;
+  const msg = res.method === 'share'
+    ? '카드 요약을 공유했습니다.'
+    : '복사 기능을 사용할 수 없습니다.';
+  setCardStatus(msg);
+  showToast(msg);
 });
 
 init().catch((e) => {

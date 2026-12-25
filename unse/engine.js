@@ -22,11 +22,11 @@
 import {
   sectorAffinity, SECTOR_KO, ELEMENT_KO, CHINESE,
   getWesternZodiac, getChineseZodiac,
-} from './zodiac.js?v=7a0ac0a5';
-import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=7a0ac0a5';
-import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=7a0ac0a5';
-import { castHexagram } from './iching.js?v=7a0ac0a5';
-import { stockCompatibility, compatLine } from './compat.js?v=7a0ac0a5';
+} from './zodiac.js?v=8ba17d6b';
+import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=8ba17d6b';
+import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=8ba17d6b';
+import { castHexagram } from './iching.js?v=8ba17d6b';
+import { stockCompatibility, compatLine } from './compat.js?v=8ba17d6b';
 
 /* ── 날짜 (KST 달력 · 시세 기준일 나이) ─────────────────────── */
 
@@ -380,11 +380,13 @@ export function buildFortune(birth, today, snapshot, ipo = {}, market = 'KR') {
   const dayRel = jiRelation(pillar.jiIndex, ganji.jiIndex);
   const yearRel = jiRelation(jiIndex, ganji.jiIndex);
   const aspect = sunAspect(western.id, ty, tm, td);
+  // 매화역수 시(時) 자리에 오늘의 월·일을 별자리 번호와 함께 넣어
+  // (하괘 - 상괘)가 별자리별 상수로 굳어 8괘에만 갇히는 편향을 막는다.
   const hexagram = castHexagram(
     pillar.index + ganji.index,
     m,
     d,
-    TROPICAL_ORDER.indexOf(western.id) + 1
+    ((TROPICAL_ORDER.indexOf(western.id) + tm + td) % 12) + 1
   );
 
   // 축마다 무게를 달리해 더한다. 사주의 무게중심이 일간에 있으므로 십성을 가장 크게 본다.

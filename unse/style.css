@@ -691,3 +691,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   color: var(--gold);
   font-weight: 600;
 }
+.share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(92vw, 360px);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card-1);
+  border: 1px solid var(--gold-edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sign);
+  text-align: center;
+  pointer-events: none;
+}

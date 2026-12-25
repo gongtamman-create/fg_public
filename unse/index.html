@@ -5,7 +5,7 @@
 <!-- CSP: 종목 이름 같은 외부 글이 innerHTML 로 들어가므로 이스케이프가 풀려도 스크립트가 돌지 않게 하는 둘째 둑.
      정적 호스팅이라 머리글 대신 meta 로 건다. 광고·분석 스크립트를 붙일 때는 script-src 에 그 출처를 더해야 한다(Cloudflare Pages 가 넣는 웹 분석 비컨은 허용해 둠)
      (tests/engine.test.js 'CSP' 시험도 함께). style 은 innerHTML 의 style="width:…" 때문에 'unsafe-inline' 을 둔다. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com https://redalert.red; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 투자 운세 — 별자리 · 띠로 보는 하루</title>
@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="./style.css?v=7a0ac0a5">
+<link rel="stylesheet" href="./style.css?v=8ba17d6b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 투자 운세","url":"https://gongtam.com/unse/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
 </head>
 <body>
@@ -243,7 +243,7 @@
 
   <!-- ── 오늘의 투자운세 카드 (정적 공유 카드 미리보기) ── -->
   <section class="card fortune-card-preview" id="fortune-card-section"
-           data-card-json="./fortune-card.json?v=f858157f" data-card-svg="./fortune-card.svg?v=f858157f" hidden>
+           data-card-json="./fortune-card.json?v=78d6c4d1" data-card-svg="./fortune-card.svg?v=78d6c4d1" hidden>
     <div class="fcp-head">
       <h2>오늘의 투자운세 카드</h2>
       <span class="fcp-meta" id="fcp-meta"></span>
@@ -254,10 +254,31 @@
     </div>
     <div class="fcp-actions">
       <button type="button" class="primary fcp-btn" id="fcp-save-png">이미지 저장 (PNG)</button>
-      <a class="ghost fcp-btn fcp-link" id="fcp-save-svg" href="./fortune-card.svg?v=f858157f" download="오늘의투자운세카드.svg">SVG 저장</a>
+      <button type="button" class="ghost fcp-btn" id="fcp-share">카드 공유</button>
+      <a class="ghost fcp-btn fcp-link" id="fcp-save-svg" href="./fortune-card.svg?v=78d6c4d1" download="오늘의투자운세카드.svg">SVG 저장</a>
       <button type="button" class="ghost fcp-btn" id="fcp-copy">요약 복사</button>
     </div>
     <p class="note fcp-status" id="fcp-status" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- ── 계산 원리 · 자주 묻는 질문 (정적 해설) ── -->
+  <section class="card guide-card" aria-label="투자 운세 계산 원리와 자주 묻는 질문">
+    <h2>투자 운세는 어떻게 계산되나요?</h2>
+    <p class="sub">오늘의 투자 운세는 무작위 난수(Random)를 전혀 사용하지 않고, 입력하신 생년월일과 오늘 날짜(한국 시간 기준)·실제 시장 종가 데이터를 바탕으로 매일 새롭게 결정론적으로 산출됩니다.</p>
+    <ul class="method-list">
+      <li><strong>사주 일주(나)와 일진(날):</strong> 태어난 날의 천간·지지(60갑자)를 세워 오늘 천간과의 십성(비겁·식상·재성·관성·인성)과 지지 합·충 관계를 계산합니다.</li>
+      <li><strong>매화역수 주역 64괘:</strong> 생년월일과 오늘 날짜의 수리로 상괘·하괘·동효를 조합해 64괘 중 오늘의 괘를 산출합니다. 모든 별자리와 띠가 1년 동안 64괘를 고르게 만나도록 균형 설계되어 있습니다.</li>
+      <li><strong>별자리·태양 황경:</strong> 24절기와 태양 황경 각도(합·삼합·충·사각)를 결합해 재물·타이밍·판단 세부 지표를 구성합니다.</li>
+      <li><strong>종목 상장일 궁합:</strong> 한국(코스피·코스닥)과 미국 주요 상장사 1,300여 종목의 실제 상장일로 종목 고유의 일주를 세워, 내 생일과의 오행 조화를 비교합니다.</li>
+    </ul>
+    <details class="method">
+      <summary>자주 묻는 질문 (FAQ)</summary>
+      <ul class="method-list">
+        <li><strong>생년월일이 서버에 저장되나요?</strong> 아니요. 모든 계산은 이용자의 브라우저 안에서만 실행되며 생년월일은 외부 서버로 전송되지 않습니다.</li>
+        <li><strong>오늘의 인연 종목은 매수 추천인가요?</strong> 아닙니다. 사주·주역·별자리 오행 조합에 따른 오락용 참고 콘텐츠이며 투자 자문이나 매매 권유가 아닙니다.</li>
+        <li><strong>결과는 언제 바뀌나요?</strong> 매일 한국 시간(KST) 자정에 오늘의 간지와 64괘가 갱신되며, 시장 지표와 종목 시세는 한국·미국 장 마감 후 순차 반영됩니다.</li>
+      </ul>
+    </details>
   </section>
 
 </main>
@@ -269,9 +290,10 @@
     수익을 보장하지 않으며 투자 결정에 따른 손실의 책임은 이용자 본인에게 있습니다.
   </p>
   <p class="credit">시장 데이터 · 공포탐욕지수 제공</p>
-  <p class="credit footer-links"><a href="/">개미공탐지수 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/disclaimer">면책조항</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터 RED ALERT</a></p>
+  <p class="credit footer-links"><a href="/">개미공탐지수 홈</a> · <a href="/game/">개미 생존 60초</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/disclaimer">면책조항</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터 RED ALERT</a></p>
 </footer>
 
-<script type="module" src="./app.js?v=7a0ac0a5"></script>
+<script type="module" src="./app.js?v=8ba17d6b"></script>
+<script defer src="/assets/beacon.js"></script>
 </body>
 </html>

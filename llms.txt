@@ -1,0 +1,39 @@
+# 개미공탐지수 (Gongtam) — Korean Retail Investor Fear & Greed Index
+
+> Public read-only market sentiment index measuring Korean retail investor fear and greed on a 0 (Extreme Fear) to 100 (Extreme Greed) scale. Informational observation only; not investment, financial, or trading advice.
+
+- Canonical Site: https://gongtam.com/
+- Primary Language: Korean (ko)
+- Last Updated (KST): 2026-12-25
+- Update Cadence: Real-time sentiment every 30 minutes; daily index finalized at 07:00 KST.
+
+## Machine-Readable Data & Visual Cards (Read-Only, No Auth)
+- [Live & Historical Index JSON](https://gongtam.com/data.json): Current real-time and daily Fear & Greed scores, 24-hour trajectory, 90-day and full daily history, Wall Street CNN comparison, and Han River water temperature.
+- [Daily Meme Card SVG](https://gongtam.com/assets/meme-card.svg): 1080x1350 shareable visual summary card showing today's sentiment score, grade, 1h/24h change, and Han River temperature.
+- [Daily Meme Card Metadata JSON](https://gongtam.com/assets/meme-card.json): Structured metadata for the daily meme card including score, grade, caption, and divergence badges.
+- [Daily Investment Fortune Data JSON](https://gongtam.com/unse/data.json): Public market snapshot powering the daily entertainment fortune page.
+- [Daily Fortune Card SVG](https://gongtam.com/unse/fortune-card.svg): 1080x1350 shareable daily investment fortune summary card (entertainment only).
+- [Daily Fortune Card Metadata JSON](https://gongtam.com/unse/fortune-card.json): Structured metadata for the daily fortune card.
+- [XML Sitemap (Root)](https://gongtam.com/sitemap.xml): Canonical index of core pages and weekly summaries.
+- [XML Sitemap (Monthly Archive)](https://gongtam.com/m/sitemap.xml): Index of monthly Fear & Greed score archives.
+- [XML Sitemap (Reading Guides)](https://gongtam.com/read/sitemap.xml): Index of long-form sentiment analysis articles.
+
+## Core Public Pages
+- [Today's Fear & Greed Index](https://gongtam.com/): Real-time gauge, 24-hour trend, 30/60/90-day charts, calendar heatmap, and daily meme card.
+- [Daily Investment Fortune (/unse/)](https://gongtam.com/unse/): Entertainment-only daily fortune combining zodiac, traditional calendar, and market mood (date of birth stays in the browser only).
+- [Ant Survival 60s Game (/game/)](https://gongtam.com/game/): Daily seeded 60-second market survival trading challenge powered by public sentiment waves with shareable 1080x1350 PNG result cards (entertainment only).
+- [Monthly Archive (/m/)](https://gongtam.com/m/): Month-by-month historical Fear & Greed records since January 2022.
+- [Historical Extremes & Records (/m/records)](https://gongtam.com/m/records): Notable highs, lows, and historical milestones.
+- [Weekday Patterns (/m/weekdays)](https://gongtam.com/m/weekdays): Sentiment averages grouped by day of the week.
+- [After Extremes (/m/after-extremes)](https://gongtam.com/m/after-extremes): Historical sentiment behavior following extreme fear and greed readings.
+- [Reading Room (/read/)](https://gongtam.com/read/): Long-form market sentiment case studies and historical guides.
+- [Weekly Summaries (/w/)](https://gongtam.com/w/): Curated weekly market sentiment recaps.
+- [Methodology & Reading Guide (/guide)](https://gongtam.com/guide): How the 0-100 index is constructed and how to read real-time vs. daily scores.
+- [Score Levels Explained (/levels)](https://gongtam.com/levels): Definitions of Extreme Fear (0-20), Fear (21-40), Neutral (41-60), Greed (61-80), and Extreme Greed (81-100).
+- [Frequently Asked Questions (/faq)](https://gongtam.com/faq): Common questions on update timing, methodology, and interpretation.
+- [About & Contact (/about)](https://gongtam.com/about): Editorial overview and public data policy.
+- [Privacy Policy (/privacy)](https://gongtam.com/privacy): Privacy notice and local browser storage disclosure.
+- [Disclaimer (/disclaimer)](https://gongtam.com/disclaimer): Informational observation and entertainment notice; not investment advice.
+
+## Weekly Summaries
+- [2026-12-08 Weekly Summary](https://gongtam.com/w/2026-12-08/)

@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /assets/meme-card.svg
+Allow: /unse/fortune-card.svg
+Allow: /game/
 Sitemap: https://gongtam.com/sitemap.xml
 Sitemap: https://gongtam.com/m/sitemap.xml
 Sitemap: https://gongtam.com/read/sitemap.xml

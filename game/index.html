@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>개미 생존 60초 (ANT SURVIVAL 60s) — 개미공탐지수 실전 매매 게임</title>
+<meta name="description" content="시드 100만 원으로 60초 변동성 장세에서 살아남아라! 실제 공포·탐욕 지수 파동 기반 데일리 챌린지, 4종 폭락·광기 시나리오, 무한 모드까지.">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://gongtam.com/game/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://gongtam.com/game/">
+<meta property="og:title" content="개미 생존 60초 — 100만 원으로 버텨라">
+<meta property="og:description" content="현금 관망·매수·3배 야수·인버스 숏! 실제 공포·탐욕 지수 파동에서 당신의 투자 등급을 시험하세요.">
+<meta property="og:image" content="https://gongtam.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개미 생존 60초 — 개미공탐지수 매매 생존 게임">
+<meta name="twitter:description" content="시드 100만 원으로 60초 생존 도전. 워렌 버핏 환생(S+)부터 한강 수온 측정기(F)까지.">
+<meta name="twitter:image" content="https://gongtam.com/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f17'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20'%3E%F0%9F%90%9C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"개미 생존 60초 (ANT SURVIVAL 60s)","alternateName":"ANT SURVIVAL 60s","description":"한국 개미 투자자 공포·탐욕 지수 파동을 60초로 압축해 시드 100만 원으로 생존하는 웹 트레이딩 시뮬레이션 게임","url":"https://gongtam.com/game/","applicationCategory":"Game","genre":"Simulation","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
+</head>
+<body>
+<div class="fx-vignette" id="fx-vignette" aria-hidden="true"></div>
+<div class="fx-fever" id="fx-fever" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-brand" href="/">개미공탐지수</a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="/">오늘 지수</a>
+      <a href="/m/">월별 기록</a>
+      <a href="/unse/">투자 운세</a>
+      <a href="/game/" aria-current="page">개미 생존 게임</a>
+    </nav>
+  </div>
+</header>
+
+<main class="app-shell" id="app-shell">
+  <section class="top-bar" aria-label="게임 모드 선택">
+    <div class="brand-cluster">
+      <h1 class="game-title">개미 생존 60초</h1>
+      <span class="game-sub-badge">ANT SURVIVAL</span>
+    </div>
+    <div class="mode-tabs" role="tablist" aria-label="플레이 모드">
+      <button type="button" class="mode-tab is-active" id="tab-daily" role="tab" aria-selected="true" data-mode="daily">오늘의 챌린지</button>
+      <button type="button" class="mode-tab" id="tab-scenario" role="tab" aria-selected="false" data-mode="scenario">시나리오 4종</button>
+      <button type="button" class="mode-tab" id="tab-endless" role="tab" aria-selected="false" data-mode="endless">무한 모드</button>
+    </div>
+    <div class="util-cluster">
+      <span class="streak-pill" id="streak-pill" title="오늘의 챌린지 연속 참여">🔥 0일</span>
+      <button type="button" class="icon-btn" id="btn-mute" aria-label="효과음 켜기 또는 끄기" aria-pressed="false">🔊</button>
+    </div>
+  </section>
+
+  <section class="scenario-strip" id="scenario-strip" hidden aria-label="시나리오 목록"></section>
+
+  <section class="hud-grid" aria-label="실시간 계좌 현황">
+    <div class="hud-card hud-equity">
+      <div class="hud-label">총 자산 <span class="pos-pill" id="hud-pos">관망</span></div>
+      <div class="hud-value-row">
+        <strong class="hud-num" id="hud-equity">₩1,000,000</strong>
+        <span class="roi-badge is-flat" id="hud-roi">0.0%</span>
+      </div>
+    </div>
+    <div class="hud-card hud-timer">
+      <div class="hud-label" id="hud-timer-label">남은 시간</div>
+      <div class="hud-value-row">
+        <strong class="hud-num" id="hud-timer">60.0s</strong>
+        <span class="hud-sub" id="hud-trades">매매 0</span>
+      </div>
+    </div>
+    <div class="hud-card hud-fg">
+      <div class="hud-label">공탐 심리</div>
+      <div class="hud-value-row">
+        <strong class="hud-num" id="hud-fg">50</strong>
+        <span class="fg-pill" id="hud-fg-grade">중립</span>
+      </div>
+    </div>
+    <div class="hud-card hud-river">
+      <div class="hud-label">한강 수온 <span class="hud-mini" id="hud-station">선유</span></div>
+      <div class="hud-value-row">
+        <strong class="hud-num" id="hud-temp">6.4°C</strong>
+        <span class="river-status" id="hud-river-status">여유</span>
+      </div>
+      <div class="river-track" aria-hidden="true"><div class="river-fill" id="river-fill"></div></div>
+    </div>
+  </section>
+
+  <section class="news-ticker" id="news-ticker" aria-live="polite">
+    <span class="news-tag" id="news-tag">LIVE</span>
+    <p class="news-text" id="news-text">속보를 읽고 1~4 버튼으로 즉시 포지션을 전환하세요.</p>
+  </section>
+
+  <section class="stage-wrap" id="stage-wrap">
+    <canvas id="game-canvas" class="game-canvas" aria-label="실시간 캔들 및 자산 차트"></canvas>
+
+    <div class="stage-overlay" id="start-overlay">
+      <div class="overlay-card">
+        <div class="overlay-kicker" id="overlay-kicker">TODAY · 공식 데일리 파동</div>
+        <h2 class="overlay-title" id="overlay-title">오늘의 챌린지</h2>
+        <p class="overlay-desc" id="overlay-desc">실제 공포·탐욕 지수 흐름을 60초로 압축했습니다. 시드 100만 원을 지켜내세요.</p>
+        <div class="overlay-meta" id="overlay-meta">
+          <span>시드 <strong>₩1,000,000</strong></span>
+          <span>제한 <strong>60초</strong></span>
+          <span id="overlay-best">기록 <strong>로딩 중</strong></span>
+        </div>
+        <button type="button" class="cta-start" id="btn-start" disabled>▶ 60초 생존 시작</button>
+        <button type="button" class="cta-start cta-retry" id="btn-retry-load" hidden>↻ 다시 불러오기</button>
+        <p class="overlay-hint">단축키: <kbd>1</kbd> 관망 · <kbd>2</kbd> 매수 · <kbd>3</kbd> 3배 · <kbd>4</kbd> 숏 · <kbd>Space</kbd> 시작/일시정지</p>
+      </div>
+    </div>
+
+    <div class="stage-overlay" id="pause-overlay" hidden>
+      <div class="overlay-card overlay-card-sm">
+        <h2 class="overlay-title">일시정지</h2>
+        <p class="overlay-desc">숨을 고르고 다음 캔들을 준비하세요.</p>
+        <div class="overlay-btn-row">
+          <button type="button" class="cta-start" id="btn-resume">▶ 계속하기</button>
+          <button type="button" class="btn-ghost" id="btn-restart-paused">↻ 처음부터</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-section" aria-label="매매 포지션 전환">
+    <div class="action-grid" id="action-grid">
+      <button type="button" class="action-btn is-cash is-selected" data-pos="cash" id="btn-pos-cash">
+        <span class="action-key">1</span>
+        <span class="action-main">현금 관망</span>
+        <span class="action-sub">CASH · 0x 안전대기</span>
+      </button>
+      <button type="button" class="action-btn is-long1" data-pos="long1" id="btn-pos-long1">
+        <span class="action-key">2</span>
+        <span class="action-main">매수</span>
+        <span class="action-sub">LONG · 1x 추종</span>
+      </button>
+      <button type="button" class="action-btn is-long3" data-pos="long3" id="btn-pos-long3">
+        <span class="action-key">3</span>
+        <span class="action-main">3배 야수</span>
+        <span class="action-sub">3x LONG · 청산주의</span>
+      </button>
+      <button type="button" class="action-btn is-short1" data-pos="short1" id="btn-pos-short1">
+        <span class="action-key">4</span>
+        <span class="action-main">인버스 숏</span>
+        <span class="action-sub">SHORT · -1x 하락수익</span>
+      </button>
+    </div>
+
+    <div class="sub-controls">
+      <button type="button" class="btn-sub" id="btn-pause" disabled>⏸ 일시정지</button>
+      <button type="button" class="btn-sub btn-cashout" id="btn-cashout" hidden>💰 수익 확정 탈출</button>
+      <button type="button" class="btn-sub" id="btn-restart" disabled>↻ 다시 도전</button>
+      <span class="market-ref" id="market-ref">오늘 공탐 지수 연동</span>
+    </div>
+  </section>
+
+  <section class="deck-section" aria-label="시나리오 기록 및 등급 안내">
+    <div class="deck-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>시나리오 도감 &amp; 개인 최고기록</h2>
+          <span class="panel-sub" id="daily-record-badge">오늘 기록 없음</span>
+        </div>
+        <div class="record-list" id="record-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>7단계 투자자 등급표</h2>
+          <span class="panel-sub" id="rank-seed-caption">시드 ₩1,000,000 기준</span>
+        </div>
+        <div class="rank-table" id="rank-table"></div>
+        <div class="cross-links">
+          <a class="cross-link" href="/">📊 오늘 공탐 지수 보러가기 →</a>
+          <a class="cross-link" href="/unse/">🔮 오늘의 투자 운세 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="result-modal" hidden role="dialog" aria-modal="true" aria-labelledby="res-rank-title">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-top-tags">
+        <span class="res-mode-tag" id="res-mode-tag">오늘의 챌린지</span>
+        <span class="res-attempt-tag" id="res-attempt-tag" hidden>공식 첫 판</span>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-modal" aria-label="결과 닫기">✕</button>
+    </div>
+
+    <div class="res-hero">
+      <div class="res-tier-badge" id="res-tier-badge">B</div>
+      <div class="res-hero-text">
+        <h2 class="res-rank-title" id="res-rank-title">본전 수호자</h2>
+        <p class="res-verdict" id="res-verdict">폭락장을 버텨내고 시드를 지킨 것만으로도 상위권입니다.</p>
+      </div>
+    </div>
+
+    <div class="res-rank-gap" id="res-rank-gap" hidden></div>
+
+    <div class="res-equity-box">
+      <div class="res-equity-col">
+        <span class="res-caption">최종 자산</span>
+        <strong class="res-big-num" id="res-equity">₩1,000,000</strong>
+      </div>
+      <div class="res-equity-col is-right">
+        <span class="res-caption">수익률</span>
+        <strong class="res-big-roi" id="res-roi">+0.0%</strong>
+      </div>
+    </div>
+
+    <div class="res-stats-grid">
+      <div class="res-stat"><span>최고 수익률</span><strong id="res-peak">+0.0%</strong></div>
+      <div class="res-stat"><span>최대 낙폭</span><strong id="res-mdd">0.0%</strong></div>
+      <div class="res-stat"><span>매매 횟수</span><strong id="res-trades">0회</strong></div>
+      <div class="res-stat"><span>한강 판정</span><strong id="res-river">여유</strong></div>
+    </div>
+
+    <div class="res-timeline-box">
+      <span class="res-caption" id="res-timeline-caption">60초 생존 타임라인</span>
+      <div class="res-emoji-bar" id="res-emoji-bar">⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜</div>
+      <div class="res-daily-note" id="res-daily-note" hidden></div>
+    </div>
+
+    <div class="res-card-preview-wrap">
+      <img id="res-card-img" class="res-card-img" alt="개미 생존 60초 결과 공유 카드 미리보기">
+    </div>
+
+    <div class="res-actions-primary">
+      <button type="button" class="btn-share-png" id="btn-download-card">📸 결과 카드 PNG 저장</button>
+      <button type="button" class="btn-share-copy" id="btn-copy-share">📋 기록 복사 · 공유</button>
+    </div>
+
+    <div class="res-actions-secondary">
+      <button type="button" class="cta-start" id="btn-play-again">↻ 한 판 더 도전</button>
+    </div>
+
+    <div class="res-cross-row">
+      <a class="cross-link" href="/">📊 오늘 공탐 지수 보러가기</a>
+      <a class="cross-link" href="/unse/">🔮 오늘의 투자 운세</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="./game.js"></script>
+<script src="/assets/beacon.js" defer></script>
+</body>
+</html>

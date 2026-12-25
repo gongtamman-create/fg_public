@@ -880,7 +880,7 @@
     data.forEach((d, i) => {
       const isLast = i === data.length - 1;
       const x = PAD.left + i * xStep;
-      if (i === 0 || isLast || (i % labelInterval === 0 && (x - prevLabelX) >= 42 && (lastX - x) >= 42)) {
+      if (i === 0 || isLast || (i % labelInterval === 0 && (x - prevLabelX) >= 52 && (lastX - x) >= 58)) {
         const anchor = i === 0 ? "start" : isLast ? "end" : "middle";
         html += `<text x="${x}" y="${H - 6}" fill="${C.dim}" font-size="10.5" font-weight="600" text-anchor="${anchor}" font-family="Pretendard Variable, -apple-system, sans-serif">${d.date.slice(5)}</text>`;
         prevLabelX = x;

@@ -1,0 +1,106 @@
+/* gongtam.com Loop C — 오늘의 블라인드 60초 도전 카드 (360px~1440px 0px overflow) */
+[data-blind-card] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.gt-blind {
+  background: linear-gradient(155deg, #0d3326 0%, #123e2f 100%);
+  color: #f6f4ec;
+  border: 1px solid #1e5240;
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin: 0 0 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.gt-blind-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.gt-blind-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #d7fa6b;
+  margin: 0;
+}
+.gt-blind-timer {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f6f4ec;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.gt-blind-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+.gt-blind-sub {
+  font-size: 13px;
+  line-height: 1.48;
+  color: #d7e5de;
+  margin: 0 0 12px;
+}
+.gt-blind-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 28, 21, 0.45);
+  border: 1px solid rgba(215, 250, 107, 0.22);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #e9f3ee;
+}
+.gt-blind-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #d7fa6b;
+  color: #0d3326;
+}
+.gt-blind-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #d7fa6b;
+  color: #0d3326 !important;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none !important;
+  padding: 12px 14px;
+  border-radius: 12px;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.gt-blind-cta:hover {
+  opacity: 0.93;
+}
+.gt-blind-cta:active {
+  transform: scale(0.99);
+}
+.gt-blind-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #a9c4b8;
+  text-align: center;
+}

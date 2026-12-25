@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- 옛 SW/캐시 자가정리 — 인라인이었으나 CSP(script-src 무 unsafe-inline)를 위해 외부 파일로. 동기 로드 필수(defer 금지). -->
-<script src="assets/boot.js?v=cce1ed6c"></script>
+<!-- 옛 SW/캐시 자가정리 — 외부 파일, 동기 로드 필수(defer 금지). -->
+<script src="assets/boot.js?v=59e78c98"></script>
 <title>개미공탐지수 — 한국 투자자 감정 기반 공포·탐욕 지수</title>
 <meta name="description" content="한국 온라인 투자자 커뮤니티 글을 매일 분석해 만든 공포·탐욕 지수. 30분마다 지금 분위기를, 매일 아침 하루 점수를 냅니다. 매일 업데이트.">
 <meta name="keywords" content="공포탐욕지수,fear and greed index,미국주식,나스닥,투자심리,개미투자자">
@@ -20,23 +20,24 @@
 <link rel="canonical" href="https://gongtam.com/">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/survival.css?v=cce1ed6c">
-<script defer src="assets/survival.js?v=cce1ed6c"></script>
-<link rel="stylesheet" href="assets/blind-card.css?v=cce1ed6c">
-<script defer src="assets/blind-card.js?v=cce1ed6c"></script>
-<link rel="stylesheet" href="assets/style.css?v=1c22e87b">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/survival.css?v=59e78c98">
+<script defer src="assets/survival.js?v=59e78c98"></script>
+<link rel="stylesheet" href="assets/blind-card.css?v=59e78c98">
+<script defer src="assets/blind-card.js?v=59e78c98"></script>
+<link rel="stylesheet" href="assets/style.css?v=59e78c98">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gongtam.com/#site","url":"https://gongtam.com/","name":"개미공탐지수","inLanguage":"ko"},{"@type":"Organization","@id":"https://gongtam.com/#org","name":"개미공탐지수","url":"https://gongtam.com/","logo":"https://gongtam.com/apple-touch-icon.png"},{"@type":"Dataset","name":"개미공탐지수 — 한국 투자자 공포·탐욕 지수","description":"한국 온라인 투자자 커뮤니티 글을 매일 분석해 0(극단적 공포)~100(극단적 탐욕)으로 낸 지수. 2022년 1월부터 일별 기록.","url":"https://gongtam.com/","creator":{"@id":"https://gongtam.com/#org"},"temporalCoverage":"2022-01-01/..","inLanguage":"ko","isAccessibleForFree":true}]}</script>
 </head>
 <body class="home">
 <div id="app">
 
-  <!-- ── 헤더 ── -->
+  <!-- ── 상단 고정 마스트헤드 ── -->
   <header class="header">
-    <h1 class="logo">개미공탐지수</h1>
-    <span class="updated" id="updated">1356일 분석 · 18:25 갱신</span>
-    <p class="tagline">한국 개미 투자자들이 쓴 글로 매일 재는 공포·탐욕 지수 — 0에 가까울수록 공포, 100에 가까울수록 탐욕</p>
+    <div class="header-top">
+      <h1 class="logo">개미공탐지수</h1>
+      <span class="updated mono" id="updated">1356일 분석 · 22:25 갱신</span>
+    </div>
+    <p class="tagline">한국 개인 투자자 글로 매일 재는 공포·탐욕 지수 — 0 공포 · 100 탐욕</p>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="/" aria-current="page">오늘 지수</a>
       <a href="/m/">월별 기록</a>
@@ -50,357 +51,427 @@
     </nav>
   </header>
 
-  <!-- ── 본문: 왼쪽(오늘) · 오른쪽(흐름과 기록). 좁은 화면에서는 위에서 아래로 한 줄 ── -->
   <div class="layout">
-  <aside class="rail" aria-label="오늘">
 
-  <!-- ── 게이지 ── -->
-  <section class="gauge-section">
-    <div class="gauge-container">
-      <svg id="gauge-svg" viewBox="0 0 280 170" class="gauge-svg">
-        <defs>
-          <linearGradient id="gaugeBg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color:var(--red)"/>
-            <stop offset="25%" style="stop-color:var(--orange)"/>
-            <stop offset="50%" style="stop-color:var(--yellow)"/>
-            <stop offset="75%" style="stop-color:var(--green)"/>
-            <stop offset="100%" style="stop-color:var(--green-dark)"/>
-          </linearGradient>
-        </defs>
-        <!-- 배경 아크 -->
-        <path id="gauge-bg" fill="none" stroke-width="18" stroke-linecap="round"/>
-        <!-- 그라데이션 아크 -->
-        <path id="gauge-arc" fill="none" stroke="url(#gaugeBg)" stroke-width="16" stroke-linecap="round"/>
-        <!-- 활성 아크 -->
-        <path id="gauge-active" fill="none" stroke-width="16" stroke-linecap="round"/>
-        <!-- 니들 -->
-        <circle id="gauge-needle" r="8"/>
-        <circle id="gauge-needle-inner" r="4"/>
-      </svg>
-      <div class="gauge-center">
-        <div class="gauge-score" id="gauge-score">58</div>
-        <div class="gauge-grade" id="gauge-grade">중립</div>
-      </div>
-    </div>
-    <!-- 3눈금 병기 — 실시간(게이지)·일일·AI가 갈라지는 날이 정보다.
-         괴리 = 실시간 − 일일: 아침 7시에 확정한 값 대비 지금 심리가 어느 쪽으로 움직였는가(일일은 그날 07:00 집계) -->
-    <div class="score-pills" id="realtime-badge" style="display:none;">
-      <div class="pill" id="pill-daily" style="display:none;">
-        <span class="pill-label">일일(아침 7시)</span>
-        <span class="pill-value mono" id="pill-daily-v">64</span>
-      </div>
-      <div class="pill-divider"></div>
-      <div class="pill" id="pill-hybrid" style="display:none;">
-        <span class="pill-label">AI 하이브리드</span>
-        <span class="pill-value mono" id="pill-hybrid-v">61</span>
-      </div>
-      <div class="pill-divider"></div>
-      <div class="pill" id="pill-gap" style="display:none;">
-        <span class="pill-label">괴리(실시간−일일)</span>
-        <span class="pill-value mono" id="pill-gap-v">-7</span>
-      </div>
-    </div>
-    <div class="delta-strip" id="delta-strip" style="display:none;" aria-label="최근 심리 변화량">
-      <div class="delta-row">
-        <span class="delta-item">
-          <span class="delta-label">1시간 변화</span>
-          <strong class="delta-val mono" id="delta-1h">-5.6p</strong>
-        </span>
-        <span class="delta-sep"></span>
-        <span class="delta-item">
-          <span class="delta-label">24시간 변화</span>
-          <strong class="delta-val mono" id="delta-24h">-5.5p</strong>
-        </span>
-        <span class="delta-sep"></span>
-        <a href="#spark-section" class="delta-link" id="delta-trend-link">24시간 추이 →</a>
-      </div>
-      <p class="delta-context" id="delta-context">중립 구간 · 최근 실시간 평균 기준</p>
-    </div>
-    <p class="gauge-date" id="gauge-date"></p>
-    <div class="hero-quick-actions" aria-label="공유 및 오늘의 운세">
-      <button type="button" class="hero-action-btn" id="btn-share-score">오늘 점수 복사 · 공유</button>
-      <a href="/unse/" class="hero-action-btn hero-action-link">오늘의 투자 운세 →</a>
-      <a href="/game/" class="hero-action-btn hero-action-link">개미 생존 60초 게임 →</a>
-    </div>
-  </section>
+    <!-- ══════════════════════════════════════════
+         ZONE 1 — HERO COCKPIT (첫 화면 2초 스캔)
+         게이지 · 점수 · 등급 · 일일/AI/괴리 · 1h/24h 변화 ·
+         핵심 한줄 판정 · 나스닥 · 숏 군중 · 한강 수온 · 월가 비교
+         ══════════════════════════════════════════ -->
+    <section class="hero-cockpit" aria-label="오늘의 공포·탐욕 지수 현황">
 
-  <!-- ── 오늘 숫자(일일 집계) — 첫 응답 HTML 문단(표시 사이는 자동 갱신) ── -->
-  <section class="home-summary" aria-label="일일 집계">
-    <h2 class="home-summary-title">일일 집계</h2>
-    <!--home-summary:start--><p>2026년 12월 25일 개미공탐지수는 64.4점, ‘탐욕’ 구간입니다. 전날(81.8점)보다 17.4점 내렸습니다. 최근 7일 평균은 66.7점, 최근 90일은 8.6~98.0점 사이에서 움직였습니다.</p><!--home-summary:end-->
-    <p class="home-summary-note">위 눈금은 실시간 값이라 일일 집계와 조금 다를 수 있습니다.</p>
-    <p class="home-summary-note"><a href="/w/2026-12-08/">이번 주 기록: 엔비디아에 식고 코인에 들썩인 한 주</a></p>
-  </section>
-
-  <!-- ── ★ 개미 vs 월가 (개선안 A: 9번째 섹션 → 히어로 직하 승격) ── -->
-  <section class="vs-strip" id="vs-strip" style="display:none;">
-    <div class="vs-row">
-      <div class="vs-col">
-        <span class="vs-label">개미공탐</span>
-        <span class="vs-score mono" id="vs-our">58</span>
-        <span class="vs-grade" id="vs-our-grade"></span>
-      </div>
-      <div class="vs-mid">
-        <span class="vs-label">괴리</span>
-        <span class="vs-gap mono" id="vs-gap">3.4p</span>
-        <div class="vs-bar"><div class="vs-bar-fill" id="vs-bar-fill"></div></div>
-      </div>
-      <div class="vs-col">
-        <span class="vs-label">CNN 월가</span>
-        <span class="vs-score mono" id="vs-cnn">54</span>
-        <span class="vs-grade" id="vs-cnn-grade"></span>
-      </div>
-    </div>
-    <p class="vs-note" id="vs-note"></p>
-  </section>
-
-  <!-- ── 스탯 카드 (3열) ── -->
-  <section class="stats-row">
-    <div class="stat-card">
-      <span class="stat-label">나스닥 (전일)</span>
-      <span class="stat-value" id="stat-nasdaq">25,187</span>
-      <span class="stat-sub" id="stat-nasdaq-pct"></span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label">숏 군중</span>
-      <span class="stat-value" id="stat-short">51</span>
-      <span class="stat-sub" id="stat-short-sub"></span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label">한강 수온</span>
-      <span class="stat-value" id="stat-hangang">6.6°C</span>
-      <span class="stat-sub" id="stat-hangang-time"></span>
-    </div>
-  </section>
-
-  <!-- ── 10초 계좌 생존력 자가진단 + 공유 카드 ── -->
-  <section data-survival-card></section>
-
-  <!-- ── 오늘 세계 위험 — 심리 바깥의 까닭(표시 사이는 자동 갱신) ── -->
-  <section class="risk-bridge" aria-labelledby="risk-bridge-title">
-    <h2 class="risk-bridge-title" id="risk-bridge-title">심리 바깥의 까닭 · 오늘 세계 위험</h2>
-    <!--risk-bridge:start--><p class="risk-bridge-lead">세계 위험은 안정 단계지만, 안보와 통상 움직임이 이어집니다.</p><p class="risk-bridge-meta">12월 25일 아침 브리핑에서</p><ul class="risk-bridge-links"><li><a href="https://redalert.red/briefings/2026-12-25?from=gongtam" rel="noopener">브리핑 전문 읽기</a></li><li><a href="https://redalert.red/red?from=gongtam" rel="noopener">네 가지 위험 한눈에</a></li><li><a href="https://redalert.red/guide?from=gongtam" rel="noopener">위험 단계 읽는 법</a></li></ul><!--risk-bridge:end-->
-    <p class="risk-bridge-note">개미공탐지수는 사람들의 기분을 잽니다. 그 기분을 흔드는 바깥의 사건은 자매 서비스인 글로벌 리스크 모니터 RED ALERT(redalert.red)에서 이어 봅니다.</p>
-  </section>
-
-  <!-- ── 오늘의 투표 ── -->
-  <section class="card vote-card" id="vote-section" aria-labelledby="vote-question">
-    <h3 class="section-title" id="vote-question">오늘 나스닥 오를까?</h3>
-    <p class="vote-total" id="vote-status" role="status">참여 인원을 확인하고 있습니다</p>
-    <button type="button" id="vote-retry" hidden>집계 다시 보기</button>
-    <div class="vote-buttons" id="vote-buttons" hidden>
-      <button type="button" class="vote-btn vote-up" data-vote="up">오른다</button>
-      <button type="button" class="vote-btn vote-down" data-vote="down">내린다</button>
-    </div>
-    <div class="vote-result" id="vote-result" hidden>
-      <div class="vote-bar-wrap" aria-hidden="true">
-        <div class="vote-bar vote-bar-up" id="vote-bar-up"></div>
-      </div>
-      <div class="vote-labels">
-        <span class="vote-pct up" id="vote-up-pct"></span>
-        <span class="vote-pct down" id="vote-down-pct"></span>
-      </div>
-      <p id="vote-mine"></p>
-      <strong id="vote-streak"></strong>
-    </div>
-  </section>
-
-  <!-- ── 광고 슬롯 1 ── -->
-  <div class="ad-slot" id="ad-1"></div>
-
-  <!-- ── 오늘의 60초 생존 도전 ── -->
-  <section data-blind-card></section>
-
-  <!-- 오늘의 투자 운세 -->
-  <a class="unse-banner" href="/unse/">
-    <span class="unse-icon">&#10022;</span>
-    <span class="unse-copy">
-      <b>오늘의 투자 운세</b>
-      <small>재미로 보는 오늘의 기운과 오락 운세</small>
-    </span>
-    <span class="unse-go">&rarr;</span>
-  </a>
-
-  </aside>
-
-  <main class="main" aria-label="흐름과 기록">
-
-  <!-- ── 섹션 칩 내비 (개선안 A: 긴 단일 스크롤에 앵커) ── -->
-  <nav class="chip-nav" id="chip-nav">
-    <button class="chip active" data-target="trend-card">추이</button>
-    <button class="chip" data-target="meme-card-section" id="chip-meme-card" style="display:none;">밈카드</button>
-    <button class="chip" data-target="shortpos-section">숏 군중</button>
-    <button class="chip" data-target="method-card">방법</button>
-  </nav>
-
-  <!-- ── 24시간 실시간 추이 ── -->
-  <section class="spark-section" id="spark-section" style="display:none;">
-    <div class="spark-head">
-      <div class="spark-label">24시간 추이</div>
-      <span class="spark-summary" id="spark-summary">24시간 변화 -5.5p</span>
-    </div>
-    <svg id="spark-svg" class="spark-svg"></svg>
-    <div class="chart-tooltip" id="spark-tooltip"></div>
-    <div class="spark-range">
-      <span id="spark-min"></span>
-      <span id="spark-max"></span>
-    </div>
-  </section>
-
-  <!-- ── 추이 차트 (SVG) ── -->
-  <section class="card" id="trend-card">
-    <div class="chart-header">
-      <h3 class="section-title">공탐지수 추이</h3>
-      <div class="chart-tabs">
-        <button class="chart-tab active" data-days="30">30일</button>
-        <button class="chart-tab" data-days="60">60일</button>
-        <button class="chart-tab" data-days="90">90일</button>
-      </div>
-    </div>
-    <div class="chart-legend">
-      <span><i class="leg-line" style="background:var(--blue);"></i>키워드</span>
-      <span><i class="leg-line leg-dash" style="color:var(--orange);"></i>AI 하이브리드</span>
-    </div>
-    <div class="svg-chart-wrap">
-      <svg id="trend-svg" class="trend-svg" preserveAspectRatio="none"></svg>
-      <div class="chart-tooltip" id="chart-tooltip"></div>
-    </div>
-  </section>
-
-  <!-- ── 오늘의 공탐 밈카드 (assets/meme-card.{json,svg} 확인 뒤 표시 — 부분 배포에도 안전하게 숨김 유지) ── -->
-  <section class="card meme-card" id="meme-card-section" hidden style="display:none;" aria-labelledby="meme-card-title">
-    <div class="meme-card-head">
-      <h3 class="section-title" id="meme-card-title">오늘의 공탐 밈카드</h3>
-      <span class="meme-card-date mono" id="meme-card-date"></span>
-    </div>
-    <div class="meme-card-layout">
-      <div class="meme-card-media">
-        <img id="meme-card-img" class="meme-card-img" alt="오늘의 공탐 밈카드" width="1080" height="1350" loading="eager" decoding="async">
-      </div>
-      <div class="meme-card-body">
-        <p class="meme-card-caption" id="meme-card-caption"></p>
-        <div class="meme-card-badges" id="meme-card-badges"></div>
-        <div class="meme-card-actions">
-          <button type="button" class="meme-action-btn meme-action-primary" id="btn-meme-save">카드 이미지 저장</button>
-          <button type="button" class="meme-action-btn" id="btn-meme-share">밈카드 공유</button>
-          <button type="button" class="meme-action-btn" id="btn-meme-copy">한줄 복사</button>
+      <!-- 좌측: 실시간 게이지 + 3눈금 병기 -->
+      <div class="hero-gauge-col gauge-section">
+        <div class="hero-eyebrow-row">
+          <span class="hero-eyebrow">실시간 개미 심리</span>
+          <p class="gauge-date" id="gauge-date"></p>
         </div>
-        <p class="meme-card-status" id="meme-card-status" role="status" aria-live="polite" hidden></p>
-        <div class="meme-poll" id="meme-poll" aria-label="오늘의 방향성 미니 투표">
-          <p class="meme-poll-question" id="meme-poll-question"></p>
-          <div class="meme-poll-buttons" id="meme-poll-buttons">
-            <button type="button" class="meme-poll-btn meme-poll-up" data-choice="up" aria-pressed="false">상승 우세</button>
-            <button type="button" class="meme-poll-btn meme-poll-down" data-choice="down" aria-pressed="false">하락 우세</button>
+
+        <div class="gauge-container">
+          <svg id="gauge-svg" viewBox="0 0 280 170" class="gauge-svg" role="img" aria-label="개미공탐지수 게이지">
+            <defs>
+              <linearGradient id="gaugeBg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--red)"/>
+                <stop offset="25%" style="stop-color:var(--orange)"/>
+                <stop offset="50%" style="stop-color:var(--yellow)"/>
+                <stop offset="75%" style="stop-color:var(--green)"/>
+                <stop offset="100%" style="stop-color:var(--green-dark)"/>
+              </linearGradient>
+            </defs>
+            <path id="gauge-bg" fill="none" stroke-width="18" stroke-linecap="round"/>
+            <path id="gauge-arc" fill="none" stroke="url(#gaugeBg)" stroke-width="16" stroke-linecap="round"/>
+            <path id="gauge-active" fill="none" stroke-width="16" stroke-linecap="round"/>
+            <circle id="gauge-needle" r="8"/>
+            <circle id="gauge-needle-inner" r="4"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-score mono" id="gauge-score">69</div>
+            <div class="gauge-grade" id="gauge-grade">탐욕</div>
           </div>
-          <p class="meme-poll-status" id="meme-poll-status" role="status" aria-live="polite"></p>
+          <div class="gauge-scale" aria-hidden="true">
+            <span>0 극공포</span>
+            <span>50 중립</span>
+            <span>100 극탐욕</span>
+          </div>
         </div>
-        <p class="meme-card-disc" id="meme-card-disc"></p>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── 산출 방법론 ── -->
-  <section class="card method-card" id="method-card">
-    <h3 class="section-title">산출 방법</h3>
-    <p class="method-desc">온라인 투자자 커뮤니티 게시글의 공포·탐욕 표현을 키워드로 분석해 산출합니다. 하루 한 번 AI 분류를 더한 'AI 하이브리드' 점수도 함께 냅니다.</p>
-    <div class="method-stats" style="grid-template-columns:repeat(3,1fr);">
-      <div class="method-stat">
-        <div class="method-num">30분</div>
-        <div class="method-label">실시간 점수 갱신</div>
+        <!-- 3눈금 병기: 일일(아침 7시) · AI 하이브리드 · 괴리(실시간−일일) -->
+        <div class="score-pills" id="realtime-badge" style="display:none;">
+          <div class="pill" id="pill-daily" style="display:none;">
+            <span class="pill-label">일일(아침 7시)</span>
+            <span class="pill-value mono" id="pill-daily-v">64</span>
+          </div>
+          <div class="pill-divider"></div>
+          <div class="pill" id="pill-hybrid" style="display:none;">
+            <span class="pill-label">AI 하이브리드</span>
+            <span class="pill-value mono" id="pill-hybrid-v">61</span>
+          </div>
+          <div class="pill-divider"></div>
+          <div class="pill" id="pill-gap" style="display:none;">
+            <span class="pill-label">괴리(실시간−일일)</span>
+            <span class="pill-value mono" id="pill-gap-v">+5</span>
+          </div>
+        </div>
       </div>
-      <div class="method-stat">
-        <div class="method-num">07:00</div>
-        <div class="method-label">일일 점수 집계 (KST)</div>
-      </div>
-      <div class="method-stat">
-        <div class="method-num">0~100</div>
-        <div class="method-label">0 공포 · 100 탐욕</div>
-      </div>
-    </div>
-    <p class="method-desc" style="margin:12px 0 0;">이 지수는 분위기를 보여 줄 뿐 매매 시점을 알려 주지 않습니다. 그래서 지난 점수 뒤의 성과 숫자는 싣지 않습니다.</p>
-  </section>
 
-  <!-- ── 개미 숏/롱 포지션 (베팅 지형 관찰) ── -->
-  <section class="card" id="shortpos-section" style="display:none;">
-    <h3 class="section-title">개미 베팅 지형 (숏 vs 롱)</h3>
-    <p class="bt-sub" id="shortpos-sub"></p>
-    <div id="shortpos-strength" style="display:none;margin:10px 0 14px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
-        <span style="font-size:12px;font-weight:700;color:var(--dim);" id="shortpos-str-label">숏 쏠림 강도</span>
-        <span class="mono" style="font-size:13px;font-weight:800;" id="shortpos-str-score">51 / 100</span>
-      </div>
-      <div style="height:10px;background:var(--track);border-radius:5px;overflow:hidden;">
-        <div id="shortpos-str-bar" style="height:100%;width:0;border-radius:5px;transition:width .4s;"></div>
-      </div>
-      <div style="font-size:11px;color:var(--dim);margin-top:4px;" id="shortpos-str-sub"></div>
-    </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;">
-      <div style="flex:1;min-width:130px;">
-        <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:4px;">하락 베팅 (숏)</div>
-        <div id="shortpos-short-list"></div>
-      </div>
-      <div style="flex:1;min-width:130px;">
-        <div style="font-size:12px;font-weight:700;color:var(--green-dark);margin-bottom:4px;">상승 베팅 (롱)</div>
-        <div id="shortpos-long-list"></div>
-      </div>
-    </div>
-    <div id="shortpos-trend-wrap" style="display:none;margin-top:14px;">
-      <div id="shortpos-trend-title" style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:6px;"></div>
-      <svg id="shortpos-trend-svg" style="width:100%;height:90px;display:block;"></svg>
-      <div id="shortpos-trend-axis" style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:2px;"></div>
-    </div>
-    <p class="shortpos-note" id="shortpos-note" style="font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5;"></p>
-  </section>
+      <!-- 우측: 오늘 판정 요약 · 변화량 · 핵심 KPI(나스닥·숏·한강수온·월가) · 빠른 이동 -->
+      <div class="hero-intel-col">
 
-  <!-- ── 공탐 달력 (히트맵) ── -->
-  <section class="card cal-card" id="cal-card">
-    <div class="cal-header">
-      <h3 class="section-title">공탐 달력</h3>
-      <div class="cal-nav">
-        <button class="cal-btn" id="cal-prev">&lt;</button>
-        <span class="cal-month mono" id="cal-month">—</span>
-        <button class="cal-btn" id="cal-next">&gt;</button>
+        <!-- 일일 집계 한줄 요약 (자동 갱신 마커 유지) -->
+        <section class="home-summary" aria-label="일일 집계">
+          <div class="home-summary-head">
+            <h2 class="home-summary-title">오늘의 시장 심리 요약 · 일일 집계</h2>
+            <a class="home-summary-week" href="/w/2026-12-08/">주간 리포트 →</a>
+          </div>
+          <!--home-summary:start--><p>2026년 12월 25일 개미공탐지수는 64.4점, ‘탐욕’ 구간입니다. 전날(81.8점)보다 17.4점 내렸습니다. 최근 7일 평균은 66.7점, 최근 90일은 8.6~98.0점 사이에서 움직였습니다.</p><!--home-summary:end-->
+          <p class="home-summary-note">게이지 숫자는 최근 30분 실시간 평균이며, 일일 집계는 매일 오전 7시(KST) 확정값입니다.</p>
+        </section>
+
+        <!-- 1시간 · 24시간 변화량 스트립 -->
+        <div class="delta-strip" id="delta-strip" style="display:none;" aria-label="최근 심리 변화량">
+          <div class="delta-row">
+            <span class="delta-item">
+              <span class="delta-label">1시간 변화</span>
+              <strong class="delta-val mono" id="delta-1h">+12.5p</strong>
+            </span>
+            <span class="delta-sep"></span>
+            <span class="delta-item">
+              <span class="delta-label">24시간 변화</span>
+              <strong class="delta-val mono" id="delta-24h">+3.7p</strong>
+            </span>
+            <span class="delta-sep"></span>
+            <a href="#spark-section" class="delta-link" id="delta-trend-link">24시간 추이 →</a>
+          </div>
+          <p class="delta-context" id="delta-context">최근 실시간 평균 기준</p>
+        </div>
+
+        <!-- 핵심 KPI 3열 + 개미 vs 월가 비교 -->
+        <div class="hero-kpi-grid">
+          <section class="stats-row" aria-label="주요 시장 지표">
+            <div class="stat-card">
+              <span class="stat-label">나스닥 (전일)</span>
+              <span class="stat-value mono" id="stat-nasdaq">25,187</span>
+              <span class="stat-sub mono" id="stat-nasdaq-pct"></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">숏 군중</span>
+              <span class="stat-value mono" id="stat-short">51</span>
+              <span class="stat-sub" id="stat-short-sub"></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">한강 수온</span>
+              <span class="stat-value mono" id="stat-hangang">6.1°C</span>
+              <span class="stat-sub" id="stat-hangang-time"></span>
+            </div>
+          </section>
+
+          <section class="vs-strip" id="vs-strip" style="display:none;" aria-label="개미공탐과 CNN 월가 비교">
+            <div class="vs-row">
+              <div class="vs-col">
+                <span class="vs-label">개미공탐</span>
+                <span class="vs-score mono" id="vs-our">69</span>
+                <span class="vs-grade" id="vs-our-grade"></span>
+              </div>
+              <div class="vs-mid">
+                <span class="vs-label">월가 괴리</span>
+                <span class="vs-gap mono" id="vs-gap">14.6p</span>
+                <div class="vs-bar"><div class="vs-bar-fill" id="vs-bar-fill"></div></div>
+                <p class="vs-note" id="vs-note"></p>
+              </div>
+              <div class="vs-col">
+                <span class="vs-label">CNN 월가</span>
+                <span class="vs-score mono" id="vs-cnn">54</span>
+                <span class="vs-grade" id="vs-cnn-grade"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 빠른 실행 바 -->
+        <div class="hero-quick-actions" aria-label="공유 및 주요 기능">
+          <button type="button" class="hero-action-btn hero-action-primary" id="btn-share-score">오늘 점수 공유</button>
+          <a href="/game/" class="hero-action-btn hero-action-link">생존 60초 게임 →</a>
+          <a href="/unse/" class="hero-action-btn hero-action-link">오늘의 투자 운세 →</a>
+        </div>
+
       </div>
-    </div>
-    <div class="cal-legend">
-      <span class="cal-leg-item"><span class="cal-dot" style="background:var(--red)"></span>극공포</span>
-      <span class="cal-leg-item"><span class="cal-dot" style="background:var(--orange)"></span>공포</span>
-      <span class="cal-leg-item"><span class="cal-dot" style="background:var(--yellow)"></span>중립</span>
-      <span class="cal-leg-item"><span class="cal-dot" style="background:var(--green)"></span>탐욕</span>
-      <span class="cal-leg-item"><span class="cal-dot" style="background:var(--green-dark)"></span>극탐욕</span>
-    </div>
-    <div class="cal-weekdays">
-      <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
-    </div>
-    <div class="cal-grid" id="cal-grid"></div>
-    <div class="cal-tooltip" id="cal-tooltip"></div>
-  </section>
+    </section>
 
-  <!-- ── 광고 슬롯 2 ── -->
-  <div class="ad-slot" id="ad-2"></div>
+    <!-- ── 섹션 빠른 이동 칩 바 ── -->
+    <nav class="chip-nav" id="chip-nav" aria-label="화면 구역 이동">
+      <button type="button" class="chip active" data-target="trend-card">추이 차트</button>
+      <button type="button" class="chip" data-target="meme-card-section" id="chip-meme-card" style="display:none;">밈카드</button>
+      <button type="button" class="chip" data-target="community-row">투표·60초 도전</button>
+      <button type="button" class="chip" data-target="survival-section">계좌 생존 진단</button>
+      <button type="button" class="chip" data-target="shortpos-section">숏 군중</button>
+      <button type="button" class="chip" data-target="cal-card">달력·일별 기록</button>
+      <button type="button" class="chip" data-target="read-card">읽을거리</button>
+    </nav>
 
-  <!-- ── 일별 기록 ── -->
-  <section class="card day-card" id="day-card">
-    <h3 class="section-title">일별 기록</h3>
-    <p style="font-size:11px;color:var(--dim);margin-bottom:8px;">미장 마감 후 투자자 반응을 익일 07:00(KST)에 집계한 결과입니다.</p>
-    <!--ssr-recent-14d:start--><table class="recent-days"><caption>공포·탐욕 지수 최근 14일 기록 · 변화는 직전 기록 대비</caption><thead><tr><th scope="col">날짜</th><th scope="col">점수</th><th scope="col">등급</th><th scope="col">변화</th></tr></thead><tbody><tr><th scope="row"><time datetime="2026-12-25">2026-12-25</time></th><td>64.4</td><td><span class="badge">탐욕</span></td><td>-17.4p</td></tr><tr><th scope="row"><time datetime="2026-12-24">2026-12-24</time></th><td>81.8</td><td><span class="badge">극단적 탐욕</span></td><td>+8.3p</td></tr><tr><th scope="row"><time datetime="2026-12-23">2026-12-23</time></th><td>73.5</td><td><span class="badge">탐욕</span></td><td>-0.1p</td></tr><tr><th scope="row"><time datetime="2026-12-22">2026-12-22</time></th><td>73.6</td><td><span class="badge">탐욕</span></td><td>+22.8p</td></tr><tr><th scope="row"><time datetime="2026-12-21">2026-12-21</time></th><td>50.8</td><td><span class="badge">중립</span></td><td>+0.3p</td></tr><tr><th scope="row"><time datetime="2026-12-20">2026-12-20</time></th><td>50.5</td><td><span class="badge">중립</span></td><td>-22.1p</td></tr><tr><th scope="row"><time datetime="2026-12-19">2026-12-19</time></th><td>72.6</td><td><span class="badge">탐욕</span></td><td>+6.9p</td></tr><tr><th scope="row"><time datetime="2026-12-18">2026-12-18</time></th><td>65.7</td><td><span class="badge">탐욕</span></td><td>+4.6p</td></tr><tr><th scope="row"><time datetime="2026-12-17">2026-12-17</time></th><td>61.1</td><td><span class="badge">탐욕</span></td><td>+16.6p</td></tr><tr><th scope="row"><time datetime="2026-12-16">2026-12-16</time></th><td>44.5</td><td><span class="badge">중립</span></td><td>-7.4p</td></tr><tr><th scope="row"><time datetime="2026-12-15">2026-12-15</time></th><td>51.9</td><td><span class="badge">중립</span></td><td>-5.6p</td></tr><tr><th scope="row"><time datetime="2026-12-14">2026-12-14</time></th><td>57.5</td><td><span class="badge">중립</span></td><td>-0.6p</td></tr><tr><th scope="row"><time datetime="2026-12-13">2026-12-13</time></th><td>58.1</td><td><span class="badge">중립</span></td><td>-2.9p</td></tr><tr><th scope="row"><time datetime="2026-12-12">2026-12-12</time></th><td>61.0</td><td><span class="badge">탐욕</span></td><td>+19.0p</td></tr></tbody></table><!--ssr-recent-14d:end-->
-    <div class="table-scroll">
-      <table class="day-table">
-        <thead><tr><th>날짜</th><th>공탐</th><th>나스닥</th><th>등락</th></tr></thead>
-        <tbody id="day-tbody"></tbody>
-      </table>
-    </div>
-    <p class="more-link"><a href="/m/">지난 달 기록 전체 보기 &rarr;</a></p>
-  </section>
+    <!-- ══════════════════════════════════════════
+         MAIN BENTO COCKPIT
+         ══════════════════════════════════════════ -->
+    <main class="bento-main" aria-label="시장 흐름과 기록">
 
-  <!-- ── 읽을거리 ── -->
-  <section class="card" id="read-card">
-    <h3 class="section-title">읽을거리</h3>
-    <p style="font-size:13px;line-height:1.7;color:var(--dim);">공포·탐욕 지수를 읽는 법과, 큰 급락·급등 때 개미공탐지수가 어떻게 움직였는지를 날짜별 기록과 출처로 풀어 쓴 해설 글 모음입니다.</p>
-    <p class="more-link"><a href="/read/">해설 글 전체 보기 &rarr;</a></p>
-  </section>
+      <!-- ── 24시간 실시간 스파크라인 (전폭) ── -->
+      <section class="spark-section span-12" id="spark-section" style="display:none;" aria-label="최근 24시간 실시간 추이">
+        <div class="spark-head">
+          <div class="spark-label">24시간 실시간 심리 흐름</div>
+          <span class="spark-summary mono" id="spark-summary">24시간 변화 +3.7p</span>
+        </div>
+        <svg id="spark-svg" class="spark-svg"></svg>
+        <div class="chart-tooltip" id="spark-tooltip"></div>
+        <div class="spark-range mono">
+          <span id="spark-min"></span>
+          <span id="spark-max"></span>
+        </div>
+      </section>
 
-  </main>
+      <!-- ── Row 1: 공탐지수 추이 차트 (8열) + 오늘 세계 위험 브릿지 (4열) ── -->
+      <section class="card span-8" id="trend-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="section-title">공탐지수 추이</h3>
+            <div class="chart-legend">
+              <span><i class="leg-line" style="background:var(--blue);"></i>키워드 지수</span>
+              <span><i class="leg-line leg-dash" style="color:var(--orange);"></i>AI 하이브리드</span>
+            </div>
+          </div>
+          <div class="chart-tabs" role="group" aria-label="조회 기간">
+            <button type="button" class="chart-tab active" data-days="30">30일</button>
+            <button type="button" class="chart-tab" data-days="60">60일</button>
+            <button type="button" class="chart-tab" data-days="90">90일</button>
+          </div>
+        </div>
+        <div class="svg-chart-wrap">
+          <svg id="trend-svg" class="trend-svg" preserveAspectRatio="none"></svg>
+          <div class="chart-tooltip" id="chart-tooltip"></div>
+        </div>
+      </section>
+
+      <section class="risk-bridge span-4" aria-labelledby="risk-bridge-title">
+        <span class="risk-bridge-kicker">심리 바깥의 까닭</span>
+        <h2 class="risk-bridge-title" id="risk-bridge-title">오늘 세계 위험</h2>
+        <!--risk-bridge:start--><p class="risk-bridge-lead">세계 위험은 안정 단계지만, 안보와 통상 움직임이 이어집니다.</p><p class="risk-bridge-meta">12월 25일 아침 브리핑에서</p><ul class="risk-bridge-links"><li><a href="https://redalert.red/briefings/2026-12-25?from=gongtam" rel="noopener">브리핑 전문 읽기</a></li><li><a href="https://redalert.red/red?from=gongtam" rel="noopener">네 가지 위험 한눈에</a></li><li><a href="https://redalert.red/guide?from=gongtam" rel="noopener">위험 단계 읽는 법</a></li></ul><!--risk-bridge:end-->
+        <p class="risk-bridge-note">개미공탐지수는 사람들의 기분을 잽니다. 그 기분을 흔드는 바깥의 사건은 글로벌 리스크 모니터 RED ALERT(redalert.red)에서 이어 봅니다.</p>
+      </section>
+
+      <!-- ── 광고 슬롯 1 ── -->
+      <div class="ad-slot span-12" id="ad-1"></div>
+
+      <!-- ── Row 2: 인터랙티브 군중 투표 (Loop B, 6열) + 오늘의 60초 생존 도전 (Loop C, 6열) ── -->
+      <div class="bento-pair span-12" id="community-row">
+        <section class="card vote-card" id="vote-section" aria-labelledby="vote-question">
+          <span class="card-kicker">실시간 참여 · 1일 1회</span>
+          <h3 class="section-title" id="vote-question">오늘 나스닥 오를까?</h3>
+          <p class="vote-total" id="vote-status" role="status">참여 인원을 확인하고 있습니다</p>
+          <button type="button" id="vote-retry" hidden>집계 다시 보기</button>
+          <div class="vote-buttons" id="vote-buttons" hidden>
+            <button type="button" class="vote-btn vote-up" data-vote="up">오른다</button>
+            <button type="button" class="vote-btn vote-down" data-vote="down">내린다</button>
+          </div>
+          <div class="vote-result" id="vote-result" hidden>
+            <div class="vote-bar-wrap" aria-hidden="true">
+              <div class="vote-bar vote-bar-up" id="vote-bar-up"></div>
+            </div>
+            <div class="vote-labels">
+              <span class="vote-pct up mono" id="vote-up-pct"></span>
+              <span class="vote-pct down mono" id="vote-down-pct"></span>
+            </div>
+            <p id="vote-mine"></p>
+            <strong id="vote-streak"></strong>
+          </div>
+        </section>
+
+        <section data-blind-card aria-label="오늘의 60초 생존 도전"></section>
+      </div>
+
+      <!-- ── Row 3: 10초 계좌 생존력 자가진단 (Loop A, 전폭 — @container 2단 활성화) ── -->
+      <section data-survival-card id="survival-section" class="span-12"></section>
+
+      <!-- ── Row 4: 오늘의 공탐 밈카드 (신선·검증 통과 시 노출, 전폭) ── -->
+      <section class="card meme-card span-12" id="meme-card-section" hidden style="display:none;" aria-labelledby="meme-card-title">
+        <div class="meme-card-head">
+          <h3 class="section-title" id="meme-card-title">오늘의 공탐 밈카드</h3>
+          <span class="meme-card-date mono" id="meme-card-date"></span>
+        </div>
+        <div class="meme-card-layout">
+          <div class="meme-card-media">
+            <img id="meme-card-img" class="meme-card-img" alt="오늘의 공탐 밈카드" width="1080" height="1350" loading="eager" decoding="async">
+          </div>
+          <div class="meme-card-body">
+            <p class="meme-card-caption" id="meme-card-caption"></p>
+            <div class="meme-card-badges" id="meme-card-badges"></div>
+            <div class="meme-card-actions">
+              <button type="button" class="meme-action-btn meme-action-primary" id="btn-meme-save">카드 이미지 저장</button>
+              <button type="button" class="meme-action-btn" id="btn-meme-share">밈카드 공유</button>
+              <button type="button" class="meme-action-btn" id="btn-meme-copy">한줄 복사</button>
+            </div>
+            <p class="meme-card-status" id="meme-card-status" role="status" aria-live="polite" hidden></p>
+            <div class="meme-poll" id="meme-poll" aria-label="오늘의 방향성 미니 투표">
+              <p class="meme-poll-question" id="meme-poll-question"></p>
+              <div class="meme-poll-buttons" id="meme-poll-buttons">
+                <button type="button" class="meme-poll-btn meme-poll-up" data-choice="up" aria-pressed="false">상승 우세</button>
+                <button type="button" class="meme-poll-btn meme-poll-down" data-choice="down" aria-pressed="false">하락 우세</button>
+              </div>
+              <p class="meme-poll-status" id="meme-poll-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="meme-card-disc" id="meme-card-disc"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Row 5: 개미 베팅 지형 (6열) + 투자자 활동량 추이 (6열) ── -->
+      <section class="card span-6" id="shortpos-section" style="display:none;">
+        <div class="card-head">
+          <h3 class="section-title">개미 베팅 지형 (숏 vs 롱)</h3>
+        </div>
+        <p class="bt-sub" id="shortpos-sub"></p>
+        <div id="shortpos-strength" class="sp-strength" style="display:none;">
+          <div class="sp-strength-head">
+            <span class="sp-strength-label" id="shortpos-str-label">숏 쏠림 강도</span>
+            <span class="mono sp-strength-score" id="shortpos-str-score">51 / 100</span>
+          </div>
+          <div class="sp-track">
+            <div id="shortpos-str-bar" class="sp-bar"></div>
+          </div>
+          <div class="sp-strength-sub" id="shortpos-str-sub"></div>
+        </div>
+        <div class="sp-columns">
+          <div class="sp-col">
+            <div class="sp-col-head is-short">하락 베팅 (숏)</div>
+            <div id="shortpos-short-list"></div>
+          </div>
+          <div class="sp-col">
+            <div class="sp-col-head is-long">상승 베팅 (롱)</div>
+            <div id="shortpos-long-list"></div>
+          </div>
+        </div>
+        <div id="shortpos-trend-wrap" class="sp-trend" style="display:none;">
+          <div id="shortpos-trend-title" class="sp-trend-title"></div>
+          <svg id="shortpos-trend-svg" class="sp-trend-svg"></svg>
+          <div id="shortpos-trend-axis" class="sp-trend-axis mono"></div>
+        </div>
+        <p class="shortpos-note" id="shortpos-note"></p>
+      </section>
+
+      <div id="activity-slot" class="bento-slot span-6"></div>
+
+      <!-- ── 광고 슬롯 2 ── -->
+      <div class="ad-slot span-12" id="ad-2"></div>
+
+      <!-- ── Row 6: 공탐 달력 히트맵 (5열) + 일별 기록 표 (7열) ── -->
+      <section class="card cal-card span-5" id="cal-card">
+        <div class="cal-header">
+          <h3 class="section-title">공탐 달력</h3>
+          <div class="cal-nav">
+            <button type="button" class="cal-btn" id="cal-prev" aria-label="이전 달">&lt;</button>
+            <span class="cal-month mono" id="cal-month">—</span>
+            <button type="button" class="cal-btn" id="cal-next" aria-label="다음 달">&gt;</button>
+          </div>
+        </div>
+        <div class="cal-legend">
+          <span class="cal-leg-item"><span class="cal-dot" style="background:var(--red)"></span>극공포</span>
+          <span class="cal-leg-item"><span class="cal-dot" style="background:var(--orange)"></span>공포</span>
+          <span class="cal-leg-item"><span class="cal-dot" style="background:var(--yellow)"></span>중립</span>
+          <span class="cal-leg-item"><span class="cal-dot" style="background:var(--green)"></span>탐욕</span>
+          <span class="cal-leg-item"><span class="cal-dot" style="background:var(--green-dark)"></span>극탐욕</span>
+        </div>
+        <div class="cal-weekdays">
+          <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-tooltip" id="cal-tooltip"></div>
+      </section>
+
+      <section class="card day-card span-7" id="day-card">
+        <div class="card-head">
+          <h3 class="section-title">일별 기록</h3>
+          <a class="head-more" href="/m/">월별 전체 →</a>
+        </div>
+        <p class="day-sub">미장 마감 후 투자자 반응을 다음 날 오전 7시(KST)에 집계한 일일 점수입니다.</p>
+        <!--ssr-recent-14d:start--><table class="recent-days"><caption>공포·탐욕 지수 최근 14일 기록 · 변화는 직전 기록 대비</caption><thead><tr><th scope="col">날짜</th><th scope="col">점수</th><th scope="col">등급</th><th scope="col">변화</th></tr></thead><tbody><tr><th scope="row"><time datetime="2026-12-25">2026-12-25</time></th><td>64.4</td><td><span class="badge">탐욕</span></td><td>-17.4p</td></tr><tr><th scope="row"><time datetime="2026-12-24">2026-12-24</time></th><td>81.8</td><td><span class="badge">극단적 탐욕</span></td><td>+8.3p</td></tr><tr><th scope="row"><time datetime="2026-12-23">2026-12-23</time></th><td>73.5</td><td><span class="badge">탐욕</span></td><td>-0.1p</td></tr><tr><th scope="row"><time datetime="2026-12-22">2026-12-22</time></th><td>73.6</td><td><span class="badge">탐욕</span></td><td>+22.8p</td></tr><tr><th scope="row"><time datetime="2026-12-21">2026-12-21</time></th><td>50.8</td><td><span class="badge">중립</span></td><td>+0.3p</td></tr><tr><th scope="row"><time datetime="2026-12-20">2026-12-20</time></th><td>50.5</td><td><span class="badge">중립</span></td><td>-22.1p</td></tr><tr><th scope="row"><time datetime="2026-12-19">2026-12-19</time></th><td>72.6</td><td><span class="badge">탐욕</span></td><td>+6.9p</td></tr><tr><th scope="row"><time datetime="2026-12-18">2026-12-18</time></th><td>65.7</td><td><span class="badge">탐욕</span></td><td>+4.6p</td></tr><tr><th scope="row"><time datetime="2026-12-17">2026-12-17</time></th><td>61.1</td><td><span class="badge">탐욕</span></td><td>+16.6p</td></tr><tr><th scope="row"><time datetime="2026-12-16">2026-12-16</time></th><td>44.5</td><td><span class="badge">중립</span></td><td>-7.4p</td></tr><tr><th scope="row"><time datetime="2026-12-15">2026-12-15</time></th><td>51.9</td><td><span class="badge">중립</span></td><td>-5.6p</td></tr><tr><th scope="row"><time datetime="2026-12-14">2026-12-14</time></th><td>57.5</td><td><span class="badge">중립</span></td><td>-0.6p</td></tr><tr><th scope="row"><time datetime="2026-12-13">2026-12-13</time></th><td>58.1</td><td><span class="badge">중립</span></td><td>-2.9p</td></tr><tr><th scope="row"><time datetime="2026-12-12">2026-12-12</time></th><td>61.0</td><td><span class="badge">탐욕</span></td><td>+19.0p</td></tr></tbody></table><!--ssr-recent-14d:end-->
+        <div class="table-scroll">
+          <table class="day-table">
+            <thead><tr><th>날짜</th><th>공탐</th><th>나스닥</th><th>등락</th></tr></thead>
+            <tbody id="day-tbody"></tbody>
+          </table>
+        </div>
+        <p class="more-link"><a href="/m/">지난 달 기록 전체 보기 &rarr;</a></p>
+      </section>
+
+      <!-- ── Row 7: 읽을거리 에디토리얼 쇼케이스 (7열) + 산출 방법 & 투자 운세 (5열) ── -->
+      <section class="card read-showcase span-7" id="read-card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">편집부 리포트 · 33편</span>
+            <h3 class="section-title">읽을거리</h3>
+          </div>
+          <a class="head-more" href="/read/">전체 보기 →</a>
+        </div>
+        <p class="read-intro">공포·탐욕 지수를 읽는 법과 큰 급락·급등 장면에서 한국 개인 투자자 심리가 어떻게 움직였는지 공식 시장 종가와 날짜순으로 대조한 해설입니다.</p>
+        <ul class="read-list">
+          <li>
+            <a href="/read/year-end-closing-week-2022-2025">
+              <span class="read-tag">최신</span>
+              <span class="read-item-title">연말 폐장 주간과 새해 첫 주의 공포·탐욕 점수 — 2022·2024·2025년 비교</span>
+            </a>
+          </li>
+          <li>
+            <a href="/read/christmas-week-2024-2026">
+              <span class="read-tag">최신</span>
+              <span class="read-item-title">성탄절 주간 3년(2024~2026)의 공포·탐욕 점수 — 지수가 올라도 점수가 내려간 아침</span>
+            </a>
+          </li>
+          <li>
+            <a href="/read/morning-after-drops-2026">
+              <span class="read-tag">분석</span>
+              <span class="read-item-title">코스피가 5% 넘게 내린 이튿날 아침의 점수 — 2026년 10월 이후 여덟 번</span>
+            </a>
+          </li>
+          <li>
+            <a href="/read/what-is-fear-greed">
+              <span class="read-tag">입문</span>
+              <span class="read-item-title">공포·탐욕 지수란 무엇인가 — 시장 값으로 재는 법과 사람 말로 재는 법</span>
+            </a>
+          </li>
+        </ul>
+        <p class="more-link"><a href="/read/">해설 글 33편 전체 보기 &rarr;</a></p>
+      </section>
+
+      <div class="stack-col span-5">
+        <section class="card method-card" id="method-card">
+          <h3 class="section-title">산출 방법</h3>
+          <p class="method-desc">온라인 투자자 커뮤니티 게시글의 공포·탐욕 표현을 키워드로 분석해 산출합니다. 하루 한 번 AI 분류를 더한 ‘AI 하이브리드’ 점수도 함께 냅니다.</p>
+          <div class="method-stats">
+            <div class="method-stat">
+              <div class="method-num mono">30분</div>
+              <div class="method-label">실시간 갱신</div>
+            </div>
+            <div class="method-stat">
+              <div class="method-num mono">07:00</div>
+              <div class="method-label">일일 집계(KST)</div>
+            </div>
+            <div class="method-stat">
+              <div class="method-num mono">0~100</div>
+              <div class="method-label">공포 → 탐욕</div>
+            </div>
+          </div>
+          <p class="method-desc method-foot">이 지수는 분위기를 보여 줄 뿐 거래 시점을 알려 주지 않습니다. 그래서 지난 점수 뒤의 성과 숫자는 싣지 않습니다.</p>
+        </section>
+
+        <a class="unse-banner" href="/unse/">
+          <span class="unse-icon" aria-hidden="true">&#10022;</span>
+          <span class="unse-copy">
+            <b>오늘의 투자 운세</b>
+            <small>생년월일·별자리로 가볍게 보는 오늘의 기운</small>
+          </span>
+          <span class="unse-go" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+    </main>
+
   </div>
 
   <!-- ── 광고 슬롯 3 ── -->
@@ -408,7 +479,7 @@
 
   <!-- ── 푸터 ── -->
   <footer class="footer">
-    <p class="footer-disc">본 지표는 참고용이며 투자 권유가 아닙니다. 과거 성과가 미래를 보장하지 않습니다.</p>
+    <p class="footer-disc">본 지표는 참고용이며 투자 권유가 아닙니다. 과거 기록이 앞날을 보장하지 않습니다.</p>
     <p class="footer-links">
       <a href="/about">소개·문의</a> · <a href="/guide">지수 읽는 법</a> · <a href="/levels">점수 구간별 뜻</a> · <a href="/faq">자주 묻는 질문</a> · <a href="/read/">읽을거리</a>
     </p>
@@ -420,14 +491,12 @@
 
 </div>
 
-</div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" integrity="sha384-sEVIly94UBRLKWdkYoPpSG7GD/e79YHMrxVyZaOk712Ga7+EAw6w1EFi+xBzBdd+" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" integrity="sha384-EkqK+ezBWJuvO3hfrSx2iVqr3YQbhmnzn8kPhOpBZ+0GMVU5oGSgptwIu8D84HjE" crossorigin="anonymous"></script>
-<script src="assets/app.js?v=cce1ed6c"></script>
-<script src="assets/activity-chart.js?v=cce1ed6c" defer></script>
-<!-- first-party 방문 통계 (2026-08-15) — assets/beacon.js (인라인이었으나 CSP 를 위해 외부 파일로, 2026-10-05) -->
-<script src="assets/beacon.js?v=cce1ed6c" defer></script>
+<script src="assets/app.js?v=59e78c98"></script>
+<script src="assets/activity-chart.js?v=59e78c98" data-mount="#activity-slot" defer></script>
+<!-- first-party 방문 통계 — 외부 파일(assets/beacon.js) -->
+<script src="assets/beacon.js?v=59e78c98" defer></script>
 </body>
 </html>

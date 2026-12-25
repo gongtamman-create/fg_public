@@ -17,7 +17,10 @@
   const _rootStyle = (() => { try { return getComputedStyle(document.documentElement); } catch (_) { return null; } })();
   const tok = (name) => ((_rootStyle && _rootStyle.getPropertyValue(name)) || "").trim() || "currentColor";
   const C = {
-    red: tok("--red"), orange: tok("--orange"), yellow: tok("--yellow"), green: tok("--green"),
+    red: tok("--red"), redSoft: tok("--red-soft"),
+    orange: tok("--orange"), orangeSoft: tok("--orange-soft"),
+    yellow: tok("--yellow"), yellowSoft: tok("--yellow-soft"),
+    green: tok("--green"), greenSoft: tok("--green-soft"),
     greenDark: tok("--green-dark"), blue: tok("--blue"), dim: tok("--dim"), line: tok("--card-border"),
     track: tok("--track"), cool: tok("--cool"), mild: tok("--mild"), warm: tok("--warm"),
   };
@@ -26,12 +29,12 @@
      등급 판정
      ════════════════════════════════════════ */
   function getGrade(score) {
-    if (score == null) return { label: "--", color: C.dim };
-    if (score <= 20) return { label: "극단적 공포", color: C.red };
-    if (score <= 40) return { label: "공포", color: C.orange };
-    if (score <= 60) return { label: "중립", color: C.yellow };
-    if (score <= 80) return { label: "탐욕", color: C.green };
-    return { label: "극단적 탐욕", color: C.greenDark };
+    if (score == null) return { label: "--", color: C.dim, bg: "var(--bg2)" };
+    if (score <= 20) return { label: "극단적 공포", color: C.red, bg: C.redSoft };
+    if (score <= 40) return { label: "공포", color: C.orange, bg: C.orangeSoft };
+    if (score <= 60) return { label: "중립", color: C.yellow, bg: C.yellowSoft };
+    if (score <= 80) return { label: "탐욕", color: C.green, bg: C.greenSoft };
+    return { label: "극단적 탐욕", color: C.greenDark, bg: C.greenSoft };
   }
 
 
@@ -110,8 +113,11 @@
 
       if (progress < 1) requestAnimationFrame(step);
       else {
-        $("#gauge-grade").textContent = grade.label;
-        $("#gauge-grade").style.color = grade.color;
+        const gradeEl = $("#gauge-grade");
+        gradeEl.textContent = grade.label;
+        gradeEl.style.color = grade.color;
+        if (grade.bg && grade.bg !== "currentColor") gradeEl.style.background = grade.bg;
+        gradeEl.style.borderColor = grade.color;
       }
     }
 
@@ -267,17 +273,19 @@
     renderMyVoteRecord(today);
 
     // 차트
-    renderTrendChart(30);
+    renderTrendChart(_currentTrendDays);
     initChartTabs();
-    initChipNav();
 
-    // 숏 군중 (개미 하락 베팅 관찰)
+    // 숏 군중 (개미 하락 베팅 관찰) — initChipNav 보다 먼저 표시 상태를 정한다
     renderShortpos(d.shortpos);
 
     // 달력
-    calendarMonth = c.date.slice(0, 7);
+    if (!calendarMonth) calendarMonth = c.date.slice(0, 7);
     renderCalendar();
     initCalendarNav();
+
+    // 섹션 칩 내비 (shortpos 등 조건부 섹션 표시 확정 뒤 갱신)
+    initChipNav();
 
     // CNN 비교 (실시간 점수 반영)
     renderVsStrip(d.cnn_comparison);
@@ -410,15 +418,15 @@
 
     // 최고점 표시
     const hi = points[maxIdx];
-    const hiLabelY = hi.y - 6 < PAD.top ? hi.y + 12 : hi.y - 6;
-    html += `<circle cx="${hi.x}" cy="${hi.y}" r="3" fill="${scoreColor(hi.score)}"/>`;
-    html += `<text x="${hi.x}" y="${hiLabelY}" fill="${scoreColor(hi.score)}" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">${Math.round(maxS)}</text>`;
+    const hiLabelY = hi.y - 6 < PAD.top ? hi.y + 13 : hi.y - 6;
+    html += `<circle cx="${hi.x}" cy="${hi.y}" r="3.5" fill="${scoreColor(hi.score)}"/>`;
+    html += `<text x="${hi.x}" y="${hiLabelY}" fill="${scoreColor(hi.score)}" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard Variable, -apple-system, sans-serif">${Math.round(maxS)}</text>`;
 
     // 최저점 표시
     const lo = points[minIdx];
-    const loLabelY = lo.y + 12 > H - PAD.bottom ? lo.y - 6 : lo.y + 12;
-    html += `<circle cx="${lo.x}" cy="${lo.y}" r="3" fill="${scoreColor(lo.score)}"/>`;
-    html += `<text x="${lo.x}" y="${loLabelY}" fill="${scoreColor(lo.score)}" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">${Math.round(minS)}</text>`;
+    const loLabelY = lo.y + 13 > H - PAD.bottom ? lo.y - 6 : lo.y + 13;
+    html += `<circle cx="${lo.x}" cy="${lo.y}" r="3.5" fill="${scoreColor(lo.score)}"/>`;
+    html += `<text x="${lo.x}" y="${loLabelY}" fill="${scoreColor(lo.score)}" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard Variable, -apple-system, sans-serif">${Math.round(minS)}</text>`;
 
     // 마지막 점 (현재)
     const last = points[points.length - 1];
@@ -780,15 +788,17 @@
   /* ════════════════════════════════════════
      SVG 추이 차트
      ════════════════════════════════════════ */
+  let _currentTrendDays = 30;
   function renderTrendChart(days) {
+    _currentTrendDays = days;
     const history = DATA.history;
     const data = history.slice(-days);
     if (!data.length) return;
 
     const svg = $("#trend-svg");
-    const W = svg.clientWidth || 520;
-    const H = 200;
-    const PAD = { top: 10, right: 10, bottom: 24, left: 32 };
+    const W = svg.clientWidth || 560;
+    const H = svg.clientHeight || 220;
+    const PAD = { top: 12, right: 12, bottom: 26, left: 34 };
     const cw = W - PAD.left - PAD.right;
     const ch = H - PAD.top - PAD.bottom;
 
@@ -797,11 +807,11 @@
 
     // 구간 배경 밴드
     const bands = [
-      { y1: 0, y2: 20, fill: C.red, op: 0.08 },
-      { y1: 20, y2: 40, fill: C.orange, op: 0.07 },
-      { y1: 40, y2: 60, fill: C.yellow, op: 0.06 },
-      { y1: 60, y2: 80, fill: C.green, op: 0.07 },
-      { y1: 80, y2: 100, fill: C.greenDark, op: 0.09 },
+      { y1: 0, y2: 20, fill: C.red, op: 0.06 },
+      { y1: 20, y2: 40, fill: C.orange, op: 0.05 },
+      { y1: 40, y2: 60, fill: C.yellow, op: 0.04 },
+      { y1: 60, y2: 80, fill: C.green, op: 0.05 },
+      { y1: 80, y2: 100, fill: C.greenDark, op: 0.07 },
     ];
 
     let html = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -816,8 +826,9 @@
     // Y축 눈금
     [0, 25, 50, 75, 100].forEach((v) => {
       const y = PAD.top + ch - (v / 100) * ch;
-      html += `<line x1="${PAD.left}" y1="${y}" x2="${W - PAD.right}" y2="${y}" stroke="${C.line}" stroke-width="0.5"/>`;
-      html += `<text x="${PAD.left - 4}" y="${y + 3}" fill="${C.dim}" font-size="9" text-anchor="end" font-family="Inter, sans-serif">${v}</text>`;
+      const dash = v === 50 ? ' stroke-dasharray="3 3"' : '';
+      html += `<line x1="${PAD.left}" y1="${y}" x2="${W - PAD.right}" y2="${y}" stroke="${C.line}" stroke-width="${v === 50 ? 1 : 0.6}"${dash}/>`;
+      html += `<text x="${PAD.left - 6}" y="${y + 3.5}" fill="${C.dim}" font-size="10.5" font-weight="600" text-anchor="end" font-family="Pretendard Variable, -apple-system, sans-serif">${v}</text>`;
     });
 
     // 데이터 포인트
@@ -828,9 +839,13 @@
       return { x, y, score, date: d.date, hybrid: d.hybrid };
     });
 
-    // 키워드 라인
+    // 키워드 라인 + 은은한 면 채움
     const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-    html += `<path d="${linePath}" fill="none" stroke="${C.blue}" stroke-width="2" stroke-linejoin="round"/>`;
+    const baseLineY = PAD.top + ch;
+    const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${baseLineY} L ${points[0].x.toFixed(1)} ${baseLineY} Z`;
+    html += `<defs><linearGradient id="trendArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${C.blue}" stop-opacity="0.09"/><stop offset="100%" stop-color="${C.blue}" stop-opacity="0"/></linearGradient></defs>`;
+    html += `<path d="${areaPath}" fill="url(#trendArea)"/>`;
+    html += `<path d="${linePath}" fill="none" stroke="${C.blue}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
 
     // AI보강 라인
     const hybridPoints = points.filter((p) => p.hybrid != null);
@@ -842,7 +857,13 @@
         return { x, y };
       }).filter(Boolean);
       const hLine = hPath.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-      html += `<path d="${hLine}" fill="none" stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="4 2" stroke-linejoin="round"/>`;
+      html += `<path d="${hLine}" fill="none" stroke="${C.orange}" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/>`;
+    }
+
+    // 마지막 점 강조
+    const lastPt = points[points.length - 1];
+    if (lastPt) {
+      html += `<circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4" fill="${scoreColor(lastPt.score)}" stroke="var(--card)" stroke-width="1.5"/>`;
     }
 
     // 인터랙션 영역 (투명 사각형)
@@ -856,7 +877,8 @@
     data.forEach((d, i) => {
       if (i % labelInterval === 0 || i === data.length - 1) {
         const x = PAD.left + i * xStep;
-        html += `<text x="${x}" y="${H - 4}" fill="${C.dim}" font-size="9" text-anchor="middle" font-family="Inter, sans-serif">${d.date.slice(5)}</text>`;
+        const anchor = i === 0 ? "start" : i === data.length - 1 ? "end" : "middle";
+        html += `<text x="${x}" y="${H - 6}" fill="${C.dim}" font-size="10.5" font-weight="600" text-anchor="${anchor}" font-family="Pretendard Variable, -apple-system, sans-serif">${d.date.slice(5)}</text>`;
       }
     });
 
@@ -914,6 +936,8 @@
 
   function initChartTabs() {
     $$(".chart-tab").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
       btn.addEventListener("click", () => {
         $$(".chart-tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
@@ -940,13 +964,12 @@
     const maxAll = Math.max(1, ...shorts.map((t) => t.count || 0), ...longs.map((t) => t.count || 0));
     const rows = (arr, color) => arr.map((t, i) => {
       const pct = Math.round(((t.count || 0) / maxAll) * 100);
-      const lead = "";
-      return `<div style="display:flex;align-items:center;gap:6px;margin:5px 0;">
-        <span class="mono" style="width:56px;font-weight:700;color:${i === 0 ? color : C.dim};font-size:13px;">${lead}${t.ticker}</span>
-        <div style="flex:1;height:12px;background:var(--track);border-radius:3px;overflow:hidden;">
-          <div style="width:${pct}%;height:100%;background:${color};border-radius:3px;opacity:${i === 0 ? 1 : 0.8};"></div>
+      return `<div class="sp-row">
+        <span class="mono sp-ticker" style="color:${i === 0 ? color : C.dim};">${t.ticker}</span>
+        <div class="sp-bar-wrap">
+          <div class="sp-bar-fill" style="width:${pct}%;background:${color};opacity:${i === 0 ? 1 : 0.78};"></div>
         </div>
-        <span class="mono" style="width:28px;text-align:right;color:var(--dim);font-size:11px;">${t.count}</span>
+        <span class="mono sp-count">${t.count}</span>
       </div>`;
     }).join("") || '<div style="color:var(--dim);font-size:12px;">—</div>';
     if ($("#shortpos-short-list")) $("#shortpos-short-list").innerHTML = rows(shorts, C.orange);
@@ -1086,11 +1109,16 @@
   }
 
   function initCalendarNav() {
-    $("#cal-prev").addEventListener("click", () => {
+    const prev = _raw$("#cal-prev");
+    const next = _raw$("#cal-next");
+    if (!prev || !next || prev.dataset.bound) return;
+    prev.dataset.bound = "1";
+    next.dataset.bound = "1";
+    prev.addEventListener("click", () => {
       calendarMonth = shiftMonth(calendarMonth, -1);
       renderCalendar();
     });
-    $("#cal-next").addEventListener("click", () => {
+    next.addEventListener("click", () => {
       calendarMonth = shiftMonth(calendarMonth, 1);
       renderCalendar();
     });
@@ -1107,11 +1135,17 @@
      ════════════════════════════════════════ */
   // 섹션 칩 내비 (개선안 A) — 앵커 스크롤 + 활성 표시. 숨겨진 섹션(display:none)은 칩도 숨김.
   function initChipNav() {
-    const nav = $("#chip-nav");
+    const nav = _raw$("#chip-nav");
     if (!nav) return;
     nav.querySelectorAll(".chip").forEach((chip) => {
       const target = document.getElementById(chip.dataset.target);
-      if (!target || target.style.display === "none") { chip.style.display = "none"; return; }
+      if (!target || target.hidden || target.style.display === "none") {
+        chip.style.display = "none";
+        return;
+      }
+      chip.style.display = "";
+      if (chip.dataset.bound) return;
+      chip.dataset.bound = "1";
       chip.addEventListener("click", () => {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
         nav.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
@@ -1795,6 +1829,19 @@
   initMemeCard();
   loadData();
   loadMemeCard().catch(() => {});
+
+  // 화면 폭이 바뀔 때 SVG 차트를 선명하게 다시 그린다
+  let _resizeTimer = null;
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("resize", () => {
+      if (!DATA) return;
+      clearTimeout(_resizeTimer);
+      _resizeTimer = setTimeout(() => {
+        renderTrendChart(_currentTrendDays);
+        if (DATA && DATA.realtime_24h) renderSparkline(DATA.realtime_24h);
+      }, 150);
+    });
+  }
 
   // 1분마다 자동 갱신 (채팅/투표/스크롤 건드리지 않음)
   setInterval(loadData, 60 * 1000);

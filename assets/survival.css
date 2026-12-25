@@ -1,38 +1,37 @@
 body.gt-demo {
   margin: 0;
   padding: clamp(10px, 3vw, 48px);
-  background: #f2f4ef;
+  background: #f4f2ed;
 }
 [data-survival-card] {
   container-type: inline-size;
   min-width: 0;
   width: 100%;
-  max-width: 1024px;
   margin-inline: auto;
 }
 .gt-check {
-  --ink: #10392f;
-  --green: #146448;
-  --muted: #4b645a;
-  --line: #d4ded5;
-  --wash: #eff5ed;
-  --paper: #fff;
-  --accent: #d2f871;
+  --ink: #171614;
+  --green: #1f7a4c;
+  --muted: #5e5950;
+  --line: #e2ddd4;
+  --wash: #f6f4ef;
+  --paper: #ffffff;
+  --accent: #171614;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding: clamp(14px, 4cqi, 38px);
-  gap: clamp(20px, 4cqi, 46px);
+  padding: clamp(18px, 3.2cqi, 32px);
+  gap: clamp(20px, 3.6cqi, 40px);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 14px;
   color: var(--ink);
   background: var(--paper);
-  font: 500 16px/1.45 system-ui, sans-serif;
-  letter-spacing: -.03em;
+  font: 500 15px/1.55 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: -.02em;
   text-align: left;
   word-break: keep-all;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 12px 36px #10392f09;
+  box-shadow: 0 1px 2px rgba(23, 22, 20, .04), 0 4px 12px -4px rgba(23, 22, 20, .04);
 }
 .gt-check, .gt-check * {
   box-sizing: border-box;
@@ -40,40 +39,48 @@ body.gt-demo {
 }
 .gt-check [hidden] { display: none !important; }
 .gt-check .gt-kicker {
-  font-size: 13px;
-  font-weight: 750;
-  letter-spacing: .04em;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
   color: var(--green);
   white-space: pre-wrap;
 }
 .gt-check .gt-title {
-  margin: 10px 0 0;
-  max-width: 14em;
-  font: 800 clamp(24px, 3.3cqi, 34px)/1.22 system-ui, sans-serif;
-  letter-spacing: -.055em;
+  margin: 12px 0 0;
+  max-width: 18em;
+  font: 800 clamp(21px, 2.8cqi, 28px)/1.28 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: -.035em;
   color: var(--ink);
   text-wrap: balance;
 }
 .gt-check .gt-fine, .gt-check .gt-message {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 .gt-check .gt-field {
   display: block;
-  margin: 17px 0 0;
+  margin: 16px 0 0;
+  font-size: 14px;
   font-weight: 700;
 }
 .gt-check .gt-line {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }
 .gt-check .gt-line b {
   color: var(--green);
-  font-size: 20px;
+  font-size: 19px;
+  font-weight: 800;
 }
 .gt-check input[type=range] {
   display: block;
@@ -89,17 +96,17 @@ body.gt-demo {
 }
 .gt-check input[type=range]::-webkit-slider-thumb {
   appearance: none;
-  width: 26px;
-  height: 26px;
-  border: 5px solid var(--green);
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--green);
   border-radius: 50%;
   background: var(--paper);
-  box-shadow: 0 2px 5px #10392f26;
+  box-shadow: 0 2px 6px rgba(23, 22, 20, .18);
 }
 .gt-check input[type=range]::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  border: 5px solid var(--green);
+  border: 4px solid var(--green);
   border-radius: 50%;
   background: var(--paper);
 }
@@ -114,15 +121,16 @@ body.gt-demo {
   margin: 0;
   min-width: 44px;
   min-height: 48px;
-  padding: 8px 4px;
+  padding: 8px 6px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
+  border-radius: 10px;
+  background: var(--wash);
   color: var(--ink);
-  font: 700 16px/1.3 system-ui, sans-serif;
+  font: 700 14.5px/1.3 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   letter-spacing: -.02em;
   cursor: pointer;
   touch-action: manipulation;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
 }
 .gt-check button[aria-pressed=true] {
   background: var(--ink);
@@ -130,47 +138,66 @@ body.gt-demo {
   border-color: var(--ink);
 }
 .gt-check button:focus-visible, .gt-check input:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
-.gt-check button:hover { border-color: var(--green); }
-.gt-check button:disabled { opacity: .65; }
+.gt-check button:hover {
+  border-color: var(--ink);
+}
+.gt-check button:disabled {
+  opacity: .55;
+}
 .gt-check .gt-live {
-  margin-top: 22px;
-  border-radius: 14px;
+  margin-top: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
   padding: 14px 16px;
   background: var(--wash);
 }
 .gt-check .gt-live strong {
   display: block;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
+  letter-spacing: -.025em;
 }
 .gt-check .gt-live span {
   display: block;
-  margin-top: 5px;
-  font-size: 14px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--muted);
 }
 .gt-check .gt-result {
   align-self: center;
   width: 100%;
-  max-width: 440px;
+  max-width: 340px;
   margin-inline: auto;
 }
 .gt-check .gt-card {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
-  box-shadow: 0 0 0 1px var(--line);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 20px -8px rgba(23, 22, 20, .18);
 }
-.gt-check .gt-result .gt-options { margin-top: 16px; }
+.gt-check .gt-result .gt-options {
+  margin-top: 12px;
+}
 .gt-check .gt-action:first-child {
   background: var(--accent);
   border-color: var(--accent);
+  color: var(--paper);
 }
-.gt-check .gt-message { text-align: center; }
-.gt-check .gt-message:empty { margin: 0; }
+.gt-check .gt-action:first-child:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+.gt-check .gt-message {
+  text-align: center;
+}
+.gt-check .gt-message:empty {
+  margin: 0;
+}
 @container (min-width: 680px) {
   .gt-check {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);

@@ -1,18 +1,23 @@
-/* gongtam.com Loop C — 오늘의 블라인드 60초 도전 카드 (360px~1440px 0px overflow) */
+/* gongtam.com Loop C — 오늘의 60초 도전 카드 (360px~1920px 0px overflow) */
 [data-blind-card] {
-  display: block;
+  display: flex;
   width: 100%;
+  height: 100%;
   box-sizing: border-box;
 }
 .gt-blind {
-  background: linear-gradient(155deg, #0d3326 0%, #123e2f 100%);
-  color: #f6f4ec;
-  border: 1px solid #1e5240;
-  border-radius: 16px;
-  padding: 18px 16px;
-  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: linear-gradient(160deg, #171614 0%, #22201c 100%);
+  color: #f6f4ef;
+  border: 1px solid #302d28;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 0;
   box-sizing: border-box;
   overflow: hidden;
+  box-shadow: 0 1px 2px rgba(23, 22, 20, 0.08), 0 8px 20px -8px rgba(23, 22, 20, 0.2);
 }
 .gt-blind-top {
   display: flex;
@@ -20,39 +25,39 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .gt-blind-kicker {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #d7fa6b;
+  letter-spacing: 0.03em;
+  color: #f0b849;
   margin: 0;
 }
 .gt-blind-timer {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #f6f4ec;
-  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f6f4ef;
+  padding: 3px 10px;
   border-radius: 999px;
 }
 .gt-blind-title {
-  font-size: 18px;
-  line-height: 1.32;
+  font-size: 19px;
+  line-height: 1.34;
   font-weight: 800;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: #ffffff;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   word-break: keep-all;
 }
 .gt-blind-sub {
-  font-size: 13px;
-  line-height: 1.48;
-  color: #d7e5de;
-  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #cfcac0;
+  margin: 0 0 14px;
   word-break: keep-all;
 }
 .gt-blind-status {
@@ -60,23 +65,26 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  background: rgba(8, 28, 21, 0.45);
-  border: 1px solid rgba(215, 250, 107, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(240, 184, 73, 0.24);
   border-radius: 10px;
-  padding: 9px 11px;
-  margin: 0 0 12px;
-  font-size: 12px;
-  color: #e9f3ee;
+  padding: 10px 12px;
+  margin: auto 0 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #ece8df;
+  word-break: keep-all;
 }
 .gt-blind-pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
-  background: #d7fa6b;
-  color: #0d3326;
+  background: #f0b849;
+  color: #171614;
+  white-space: nowrap;
 }
 .gt-blind-cta {
   display: flex;
@@ -84,25 +92,29 @@
   justify-content: center;
   gap: 6px;
   width: 100%;
+  min-height: 46px;
   box-sizing: border-box;
-  background: #d7fa6b;
-  color: #0d3326 !important;
-  font-size: 14px;
+  background: #f0b849;
+  color: #171614 !important;
+  font-size: 14.5px;
   font-weight: 800;
   text-decoration: none !important;
-  padding: 12px 14px;
-  border-radius: 12px;
-  transition: transform 0.12s ease, opacity 0.12s ease;
+  padding: 11px 16px;
+  border-radius: 10px;
+  touch-action: manipulation;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
 .gt-blind-cta:hover {
-  opacity: 0.93;
+  background: #f7ca69;
+  text-decoration: none !important;
 }
 .gt-blind-cta:active {
   transform: scale(0.99);
 }
 .gt-blind-note {
-  margin: 8px 0 0;
-  font-size: 11px;
-  color: #a9c4b8;
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: #a6a095;
   text-align: center;
+  word-break: keep-all;
 }

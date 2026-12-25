@@ -872,13 +872,18 @@
       html += `<circle cx="${p.x}" cy="${p.y}" r="0" fill="${scoreColor(p.score)}" class="chart-dot" data-idx="${i}"/>`;
     });
 
-    // X축 날짜 (5~7개)
-    const labelInterval = Math.max(1, Math.floor(data.length / 6));
+    // X축 날짜 (좁은 화면 겹침 방지: 최소 42px 간격)
+    const maxTicks = cw < 320 ? 4 : 6;
+    const labelInterval = Math.max(1, Math.ceil((data.length - 1) / maxTicks));
+    const lastX = PAD.left + (data.length - 1) * xStep;
+    let prevLabelX = -Infinity;
     data.forEach((d, i) => {
-      if (i % labelInterval === 0 || i === data.length - 1) {
-        const x = PAD.left + i * xStep;
-        const anchor = i === 0 ? "start" : i === data.length - 1 ? "end" : "middle";
+      const isLast = i === data.length - 1;
+      const x = PAD.left + i * xStep;
+      if (i === 0 || isLast || (i % labelInterval === 0 && (x - prevLabelX) >= 42 && (lastX - x) >= 42)) {
+        const anchor = i === 0 ? "start" : isLast ? "end" : "middle";
         html += `<text x="${x}" y="${H - 6}" fill="${C.dim}" font-size="10.5" font-weight="600" text-anchor="${anchor}" font-family="Pretendard Variable, -apple-system, sans-serif">${d.date.slice(5)}</text>`;
+        prevLabelX = x;
       }
     });
 

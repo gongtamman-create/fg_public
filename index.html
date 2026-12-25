@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 옛 SW/캐시 자가정리 — 인라인이었으나 CSP(script-src 무 unsafe-inline)를 위해 외부 파일로. 동기 로드 필수(defer 금지). -->
-<script src="assets/boot.js?v=5c0606b0"></script>
+<script src="assets/boot.js?v=52e69c42"></script>
 <title>개미공탐지수 — 한국 투자자 감정 기반 공포·탐욕 지수</title>
 <meta name="description" content="한국 온라인 투자자 커뮤니티 글을 매일 분석해 만든 공포·탐욕 지수. 30분마다 지금 분위기를, 매일 아침 하루 점수를 냅니다. 매일 업데이트.">
 <meta name="keywords" content="공포탐욕지수,fear and greed index,미국주식,나스닥,투자심리,개미투자자">
@@ -22,11 +22,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/survival.css?v=5c0606b0">
-<script defer src="assets/survival.js?v=5c0606b0"></script>
-<link rel="stylesheet" href="assets/blind-card.css?v=492a4c4b">
-<script defer src="assets/blind-card.js?v=956d3455"></script>
-<link rel="stylesheet" href="assets/style.css?v=5c0606b0">
+<link rel="stylesheet" href="assets/survival.css?v=52e69c42">
+<script defer src="assets/survival.js?v=52e69c42"></script>
+<link rel="stylesheet" href="assets/blind-card.css?v=52e69c42">
+<script defer src="assets/blind-card.js?v=52e69c42"></script>
+<link rel="stylesheet" href="assets/style.css?v=ea88210d">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gongtam.com/#site","url":"https://gongtam.com/","name":"개미공탐지수","inLanguage":"ko"},{"@type":"Organization","@id":"https://gongtam.com/#org","name":"개미공탐지수","url":"https://gongtam.com/","logo":"https://gongtam.com/apple-touch-icon.png"},{"@type":"Dataset","name":"개미공탐지수 — 한국 투자자 공포·탐욕 지수","description":"한국 온라인 투자자 커뮤니티 글을 매일 분석해 0(극단적 공포)~100(극단적 탐욕)으로 낸 지수. 2022년 1월부터 일별 기록.","url":"https://gongtam.com/","creator":{"@id":"https://gongtam.com/#org"},"temporalCoverage":"2022-01-01/..","inLanguage":"ko","isAccessibleForFree":true}]}</script>
 </head>
 <body class="home">
@@ -35,7 +35,7 @@
   <!-- ── 헤더 ── -->
   <header class="header">
     <h1 class="logo">개미공탐지수</h1>
-    <span class="updated" id="updated">1356일 분석 · 17:25 갱신</span>
+    <span class="updated" id="updated">1356일 분석 · 17:45 갱신</span>
     <p class="tagline">한국 개미 투자자들이 쓴 글로 매일 재는 공포·탐욕 지수 — 0에 가까울수록 공포, 100에 가까울수록 탐욕</p>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="/" aria-current="page">오늘 지수</a>
@@ -97,19 +97,19 @@
       <div class="pill-divider"></div>
       <div class="pill" id="pill-gap" style="display:none;">
         <span class="pill-label">괴리(실시간−일일)</span>
-        <span class="pill-value mono" id="pill-gap-v">-1</span>
+        <span class="pill-value mono" id="pill-gap-v">-2</span>
       </div>
     </div>
     <div class="delta-strip" id="delta-strip" style="display:none;" aria-label="최근 심리 변화량">
       <div class="delta-row">
         <span class="delta-item">
           <span class="delta-label">1시간 변화</span>
-          <strong class="delta-val mono" id="delta-1h">+1.5p</strong>
+          <strong class="delta-val mono" id="delta-1h">-4.7p</strong>
         </span>
         <span class="delta-sep"></span>
         <span class="delta-item">
           <span class="delta-label">24시간 변화</span>
-          <strong class="delta-val mono" id="delta-24h">+4.4p</strong>
+          <strong class="delta-val mono" id="delta-24h">+4.3p</strong>
         </span>
         <span class="delta-sep"></span>
         <a href="#spark-section" class="delta-link" id="delta-trend-link">24시간 추이 →</a>
@@ -142,7 +142,7 @@
       </div>
       <div class="vs-mid">
         <span class="vs-label">괴리</span>
-        <span class="vs-gap mono" id="vs-gap">9.0p</span>
+        <span class="vs-gap mono" id="vs-gap">8.5p</span>
         <div class="vs-bar"><div class="vs-bar-fill" id="vs-bar-fill"></div></div>
       </div>
       <div class="vs-col">
@@ -173,7 +173,7 @@
     </div>
   </section>
 
-  <!-- ── 10초 계좌 생존력 자가진단 + 공유 카드 (Loop A) ── -->
+  <!-- ── 10초 계좌 생존력 자가진단 + 공유 카드 ── -->
   <section data-survival-card></section>
 
   <!-- ── 오늘 세계 위험 — 심리 바깥의 까닭(표시 사이는 자동 갱신) ── -->
@@ -183,28 +183,32 @@
     <p class="risk-bridge-note">개미공탐지수는 사람들의 기분을 잽니다. 그 기분을 흔드는 바깥의 사건은 자매 서비스인 글로벌 리스크 모니터 RED ALERT(redalert.red)에서 이어 봅니다.</p>
   </section>
 
-  <!-- ── 실시간 투표 ── -->
-  <section class="card vote-card" id="vote-section">
-    <h3 class="section-title">오늘 나스닥 오를까?</h3>
-    <div class="vote-buttons" id="vote-buttons">
-      <button class="vote-btn vote-up" data-vote="up">오른다</button>
-      <button class="vote-btn vote-down" data-vote="down">내린다</button>
+  <!-- ── 오늘의 투표 ── -->
+  <section class="card vote-card" id="vote-section" aria-labelledby="vote-question">
+    <h3 class="section-title" id="vote-question">오늘 나스닥 오를까?</h3>
+    <p class="vote-total" id="vote-status" role="status">참여 인원을 확인하고 있습니다</p>
+    <button type="button" id="vote-retry" hidden>집계 다시 보기</button>
+    <div class="vote-buttons" id="vote-buttons" hidden>
+      <button type="button" class="vote-btn vote-up" data-vote="up">오른다</button>
+      <button type="button" class="vote-btn vote-down" data-vote="down">내린다</button>
     </div>
-    <div class="vote-result" id="vote-result" style="display:none;">
-      <div class="vote-bar-wrap">
+    <div class="vote-result" id="vote-result" hidden>
+      <div class="vote-bar-wrap" aria-hidden="true">
         <div class="vote-bar vote-bar-up" id="vote-bar-up"></div>
       </div>
       <div class="vote-labels">
-        <span class="vote-pct up" id="vote-up-pct">50%</span>
-        <span class="vote-pct down" id="vote-down-pct">50%</span>
+        <span class="vote-pct up" id="vote-up-pct"></span>
+        <span class="vote-pct down" id="vote-down-pct"></span>
       </div>
+      <p id="vote-mine"></p>
+      <strong id="vote-streak"></strong>
     </div>
   </section>
 
   <!-- ── 광고 슬롯 1 ── -->
   <div class="ad-slot" id="ad-1"></div>
 
-  <!-- ── 오늘의 블라인드 60초 생존 도전 (Loop C) ── -->
+  <!-- ── 오늘의 60초 생존 도전 ── -->
   <section data-blind-card></section>
 
   <!-- 오늘의 투자 운세 -->
@@ -233,7 +237,7 @@
   <section class="spark-section" id="spark-section" style="display:none;">
     <div class="spark-head">
       <div class="spark-label">24시간 추이</div>
-      <span class="spark-summary" id="spark-summary">24시간 변화 +4.4p</span>
+      <span class="spark-summary" id="spark-summary">24시간 변화 +4.3p</span>
     </div>
     <svg id="spark-svg" class="spark-svg"></svg>
     <div class="chart-tooltip" id="spark-tooltip"></div>
@@ -436,10 +440,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" integrity="sha384-sEVIly94UBRLKWdkYoPpSG7GD/e79YHMrxVyZaOk712Ga7+EAw6w1EFi+xBzBdd+" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" integrity="sha384-EkqK+ezBWJuvO3hfrSx2iVqr3YQbhmnzn8kPhOpBZ+0GMVU5oGSgptwIu8D84HjE" crossorigin="anonymous"></script>
-<script src="assets/app.js?v=5c0606b0"></script>
-<script src="assets/activity-chart.js?v=5c0606b0" defer></script>
-<script src="assets/chat.js?v=5c0606b0"></script>
+<script src="assets/app.js?v=ea88210d"></script>
+<script src="assets/activity-chart.js?v=52e69c42" defer></script>
+<script src="assets/chat.js?v=52e69c42"></script>
 <!-- first-party 방문 통계 (2026-08-15) — assets/beacon.js (인라인이었으나 CSP 를 위해 외부 파일로, 2026-10-05) -->
-<script src="assets/beacon.js?v=5c0606b0" defer></script>
+<script src="assets/beacon.js?v=52e69c42" defer></script>
 </body>
 </html>

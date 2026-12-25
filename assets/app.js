@@ -262,8 +262,9 @@
     // 스탯 카드
     renderStats(d);
 
-    // 투표 (로컬 상태 복원)
-    restoreVote();
+    const today = voteDay();
+    renderYesterdayVote(today).catch(() => {});
+    renderMyVoteRecord(today);
 
     // 차트
     renderTrendChart(30);
@@ -525,125 +526,173 @@
     }
   }
 
-  /* 2026-10-05 제거: 클라이언트 IP 해시 함수(ipify 조회 + SHA-256)와 그 유일한 호출자 loadVoteResults.
-     둘 다 호출되지 않는 죽은 코드였고, 서버 해시가 HMAC 으로 바뀌어 클라이언트가 votes/ 키와 자기
-     해시를 대조하는 것 자체가 불가능해졌다. "내 투표"는 /api/vote 응답을 localStorage(vote_<날짜>)에
-     저장한 것이 정본이다. 이 삭제로 사이트의 ipify 의존이 사라진다(CSP connect-src 에도 없음). */
-  function getFirebaseDb() {
-    if (typeof firebase !== "undefined" && firebase.apps && firebase.apps.length > 0) {
-      return firebase.database();
+  /* ── 오늘의 투표 (KST) ── */
+  const VOTE_STREAK_KEY = "gt_vote_streak_v1";
+  const MAX_VOTE_STREAK = 36500;
+  const VOTE_QUESTIONS = [
+    "이번 주 나스닥 오를까?", // 일
+    "이번 주 나스닥 오를까?",
+    "오늘 나스닥 오를까?",
+    "이번 주 반등할까?",
+    "오늘 시장 분위기는?",
+    "주말 전에 정리해야 할까?",
+    "다음 주 시장 전망은?",
+  ];
+
+  function voteDay() {
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  }
+
+  // Only a confirmed vote advances the streak. No storage value goes into a request.
+  function recordVoteStreak(today) {
+    let count = 1;
+    const raw = readStore(VOTE_STREAK_KEY);
+    if (typeof raw === "string" && raw.length <= 128) {
+      try {
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === "object" && !Array.isArray(saved) &&
+            Object.keys(saved).length === 2 && isStrictIsoDate(saved.lastDate) &&
+            Number.isSafeInteger(saved.count) && saved.count > 0 && saved.count <= MAX_VOTE_STREAK) {
+          if (saved.lastDate === today) return saved.count;
+          if (saved.lastDate === prevIsoDay(today)) count = Math.min(saved.count + 1, MAX_VOTE_STREAK);
+        }
+      } catch { /* 손상된 기록은 오늘부터 다시 센다 */ }
     }
+    writeStore(VOTE_STREAK_KEY, JSON.stringify({ lastDate: today, count }));
+    return count;
+  }
+
+  function isVoteAggregate(data) {
+    if (!data || data.error || data.unavailable || data.available === false) return false;
+    const { total, up, down } = data;
+    if (!Number.isSafeInteger(total) || total < 0) return false;
+    if (total === 0) return up == null && down == null;
+    if (!Number.isInteger(up) || !Number.isInteger(down) || up < 0 || down < 0 || up + down !== 100) return false;
+    // 소수 표본은 실제 정수 표수로 만들 수 있는 비율만 허용한다.
+    const upVotes = Math.round(total * up / 100);
+    return Math.round(upVotes / total * 100) === up;
+  }
+
+  function savedChoice(day) {
+    const raw = readStore("vote_" + day);
+    if (!raw || raw.length > 512) return null;
+    try {
+      const saved = JSON.parse(raw);
+      // Older receipts lack date. Never render the stored percentages.
+      if (isVoteAggregate(saved) && saved.total > 0 && (saved.date === undefined || saved.date === day) &&
+          (saved.my === "up" || saved.my === "down")) return saved.my;
+    } catch { /* 무효 영수증은 무시한다 */ }
     return null;
   }
 
-  function getChatNick() {
-    return sessionStorage.getItem("chat_nick") || "익명개미";
-  }
+  function initVote() {
+    const status = _raw$("#vote-status");
+    if (!status) return;
+    const buttons = $("#vote-buttons");
+    const choices = $$(".vote-btn");
+    const result = $("#vote-result");
+    const retry = $("#vote-retry");
+    let day, mine, pending, midnightTimer, retryChoice;
 
-  function yesterday(dateStr) {
-    const d = new Date(dateStr);
-    d.setDate(d.getDate() - 1);
-    return d.toISOString().slice(0, 10);
-  }
-
-  /* ════════════════════════════════════════
-     투표: 요일별 질문 + Firebase 연동
-     ════════════════════════════════════════ */
-  const VOTE_QUESTIONS = [
-    "이번 주 나스닥 오를까?",       // 월 0→일요일 getDay, but we use 1=월
-    "이번 주 나스닥 오를까?",       // 월
-    "오늘 나스닥 오를까?",          // 화
-    "이번 주 반등할까?",           // 수
-    "오늘 시장 분위기는?",          // 목
-    "주말 전에 정리해야 할까?",      // 금
-    "다음 주 시장 전망은?",         // 토
-    "다음 주 시장 전망은?",         // 일
-  ];
-
-  function getVoteQuestion() {
-    const dow = new Date().getDay(); // 0=일
-    return VOTE_QUESTIONS[dow] || "오늘 나스닥 오를까?";
-  }
-
-  function restoreVote() {
-    // 질문 갱신
-    const titleEl = $("#vote-section").querySelector(".section-title");
-    if (titleEl) titleEl.textContent = getVoteQuestion();
-
-    const today = DATA.current.date;
-    const saved = readStore("vote_" + today);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed.up === "number") showVoteResult(parsed);
-      } catch { /* 깨진 값은 무시하고 투표 단추를 그대로 둔다 */ }
+    function resetDay() {
+      day = voteDay();
+      mine = savedChoice(day);
+      retryChoice = null;
+      $("#vote-question").textContent = VOTE_QUESTIONS[new Date(day).getUTCDay()];
+      buttons.hidden = !!mine;
+      result.hidden = true;
+      _raw$("#vote-prev")?.remove();
+      clearTimeout(midnightTimer);
+      const midnight = Date.parse(day + "T00:00:00+09:00") + 86400000;
+      midnightTimer = setTimeout(() => refresh(), Math.max(1, midnight - Date.now()));
     }
 
-    // 이전 결과 표시
-    renderYesterdayVote(today).catch(() => {});
-    renderMyVoteRecord(today);
-  }
+    async function refresh(choice) {
+      if (day !== voteDay()) {
+        resetDay();
+        choice = null; // A tap on yesterday's question cannot vote on the new day.
+      }
+      if (choice && mine) return;
+      if (pending?.submitting && pending.day === day) return;
+      pending?.controller.abort();
+      const controller = new AbortController();
+      pending = { controller, day, submitting: !!choice };
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      retry.hidden = true;
+      choices.forEach(btn => { btn.disabled = !!choice; });
+      status.textContent = choice ? "투표를 저장하고 있습니다" : "참여 인원을 확인하고 있습니다";
 
-  function initVote() {
-    $$(".vote-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const vote = btn.dataset.vote;
-        const today = DATA.current.date;
-
-        try {
-          // 서버사이드 프록시로 투표 (IP 위조 방지)
-          const res = await fetch("/api/vote", {
+      try {
+        const response = await fetch("/api/vote", {
+          signal: controller.signal,
+          cache: "no-store",
+          ...(choice && {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ vote }),
-          });
-          const result = await res.json();
-          if (result.error) {
-            console.warn("투표 실패:", result.error);
-            return;
-          }
-          writeStore("vote_" + today, JSON.stringify(result));
-          writeStore("myvote_" + today, vote === "up" ? "up" : "down");
-          showVoteResult(result);
-        } catch (e) {
-          // Firebase 직접 폴백 제거 (2026-06-11): votes 쓰기 규칙이 auth!=null 요구 + 익명 인증 미사용이라
-          // 항상 PERMISSION_DENIED였던 죽은 경로. 살리면 프록시의 IP 위조 방지를 우회하므로 제거가 정답.
-          console.warn("투표 프록시 실패:", e?.message || e);
+            body: JSON.stringify({ vote: choice }),
+          }),
+        });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (pending?.controller !== controller) return;
+        if (day !== voteDay()) return refresh();
+        if (!isVoteAggregate(data) || data.date !== day) throw new Error();
+        if (data.total === 0) {
+          if (mine || choice) throw new Error();
+          status.textContent = "오늘 첫 투표를 남겨 보세요";
+          return;
         }
-      });
+        if (choice) {
+          if (data.my !== "up" && data.my !== "down") throw new Error();
+          mine = data.my; // 중복 요청이면 서버에 먼저 저장된 선택이 정본이다.
+          writeStore("vote_" + day, JSON.stringify(data));
+          writeStore("myvote_" + day, mine);
+        }
+        const total = data.total.toLocaleString("ko-KR");
+        if (!mine) {
+          status.textContent = `${total}명 참여 · 투표하면 결과를 볼 수 있어요`;
+          return;
+        }
+        buttons.hidden = true;
+        $("#vote-bar-up").style.width = data.up + "%";
+        $("#vote-up-pct").textContent = `오른다 ${data.up}%`;
+        $("#vote-down-pct").textContent = `내린다 ${data.down}%`;
+        $("#vote-mine").textContent = `내 선택은 ‘${mine === "up" ? "오른다" : "내린다"}’ · 내일 아침 7시에 결과를 확인하세요`;
+        $("#vote-streak").textContent = `${recordVoteStreak(day)}일 연속 투표 중`;
+        status.textContent = `투표 완료 · ${total}명 참여`;
+        result.hidden = false;
+      } catch {
+        if (pending?.controller !== controller) return;
+        result.hidden = true;
+        status.textContent = "집계를 불러오는 중입니다. 잠시 후 다시 시도해 주세요";
+        retryChoice = choice;
+        retry.textContent = choice ? "같은 선택으로 투표 다시 시도" : "집계 다시 보기";
+        retry.hidden = false;
+      } finally {
+        clearTimeout(timeout);
+        if (pending?.controller === controller) {
+          pending = null;
+          choices.forEach(btn => { btn.disabled = false; });
+        }
+      }
+    }
+
+    choices.forEach(btn => btn.addEventListener("click", () => refresh(btn.dataset.vote)));
+    retry.addEventListener("click", () => refresh(retryChoice));
+    window.addEventListener("storage", event => {
+      if (event.key === "vote_" + day && !mine && !pending?.submitting) {
+        mine = savedChoice(day);
+        if (mine) {
+          buttons.hidden = true;
+          refresh();
+        }
+      }
     });
-  }
-
-  function showVoteResult(result) {
-    $("#vote-buttons").style.display = "none";
-    $("#vote-result").style.display = "block";
-    $("#vote-bar-up").style.width = result.up + "%";
-    $("#vote-up-pct").textContent = `오른다 ${result.up}%`;
-    $("#vote-down-pct").textContent = `내린다 ${result.down}%`;
-
-    // 참여 수 표시
-    if (result.total) {
-      let note = $("#vote-result").querySelector(".vote-total");
-      if (!note) {
-        note = document.createElement("div");
-        note.className = "vote-total";
-        note.style.cssText = "font-size:11px;color:var(--dim);text-align:center;margin-top:4px;";
-        $("#vote-result").appendChild(note);
-      }
-      note.textContent = `${result.total}명 참여`;
-    }
-    // 내일 다시 볼 까닭 — 내 선택과 채점 시각
-    const mine = readStore("myvote_" + DATA.current.date);
-    if (mine === "up" || mine === "down") {
-      let me = _raw$("#vote-mine");
-      if (!me) {
-        me = document.createElement("div");
-        me.id = "vote-mine";
-        me.style.cssText = "font-size:12px;color:var(--text);text-align:center;margin-top:8px;";
-        $("#vote-result").appendChild(me);
-      }
-      me.textContent = `내 선택: ${mine === "up" ? "오른다" : "내린다"} · 맞았는지는 내일 아침 7시 점수와 함께 여기서 알려 드려요`;
-    }
+    window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refresh();
+    });
+    refresh();
   }
 
   // localStorage 를 못 쓰는 브라우저(사생활 모드 등)에서도 화면이 죽지 않게
@@ -681,32 +730,36 @@
   }
 
   async function renderYesterdayVote(today) {
-    const prevDate = yesterday(today);
-    const db = getFirebaseDb();
+    const prevDate = prevIsoDay(today);
+    const db = typeof firebase !== "undefined" && firebase.apps?.length ? firebase.database() : null;
 
     // 어제 투표 결과 + 나스닥 등락으로 정답 여부
     let prevResult = null;
     if (db) {
       const snap = await db.ref(`votes/${prevDate}`).once("value");
       const data = snap.val();
-      if (data) {
+      if (data && typeof data === "object" && !Array.isArray(data)) {
         let up = 0, down = 0;
-        Object.values(data).forEach((v) => { if (!v || typeof v !== "object") return; if (v.vote === "up") up++; else down++; });
+        for (const row of Object.values(data)) {
+          if (row?.vote === "up") up++;
+          else if (row?.vote === "down") down++;
+        }
         const total = up + down;
         if (total === 0) return; // 유효 투표 0건 — 0 나눗셈 방지
-        prevResult = { up: Math.round((up / total) * 100), down: Math.round((down / total) * 100), total };
+        const pct = Math.round((up / total) * 100);
+        prevResult = { up: pct, down: 100 - pct, total, tied: up === down, majorityUp: up > down };
       }
     }
 
-    if (!prevResult) return;
+    if (!prevResult || today !== voteDay()) return;
 
     // 나스닥 등락으로 정답 판정
-    const prevDay = DATA.history.find((h) => h.date === prevDate);
+    const prevDay = Array.isArray(DATA.history) && DATA.history.find((h) => h?.date === prevDate);
     let verdict = "";
-    if (prevDay && prevDay.nasdaq_pct != null) {
+    if (prevResult.tied) verdict = "동률";
+    else if (Number.isFinite(prevDay?.nasdaq_pct)) {
       const nasdaqUp = prevDay.nasdaq_pct >= 0;
-      const majorityUp = prevResult.up > 50;
-      if (majorityUp === nasdaqUp) {
+      if (prevResult.majorityUp === nasdaqUp) {
         verdict = `다수 의견 적중 (나스닥 ${prevDay.nasdaq_pct >= 0 ? "+" : ""}${prevDay.nasdaq_pct.toFixed(2)}%)`;
       } else {
         verdict = `다수 의견 빗나감 (나스닥 ${prevDay.nasdaq_pct >= 0 ? "+" : ""}${prevDay.nasdaq_pct.toFixed(2)}%)`;

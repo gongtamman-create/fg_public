@@ -1,83 +1,72 @@
 /**
- * Cloudflare Pages Function — 투표 프록시
- * 서버사이드에서 실제 IP를 해싱하여 투표 스터핑 방지
- *
- * POST /api/vote  { vote: "up"|"down" }
- *
- * [IP 해시 (2026-10-05)] 키 없는 SHA-256 → HMAC-SHA256(FIREBASE_DB_SECRET). votes/<날짜>/<해시> 키가
- * 공개 읽기(.read:true — 결과 집계를 클라이언트가 직접 읽는다)라 키 없는 해시는 IP 역산이 가능했다.
- * 구현·귀결(구 해시 키와 불일치)은 _lib/shared.js 참조. 날짜가 바뀌면 자연히 새 키 공간이다.
- * 규칙: votes 클라이언트 .write 는 false — 쓰기는 이 함수가 DB 시크릿으로만 한다.
- *
- * 환경변수 필요: FIREBASE_DB_SECRET (Firebase Console → 프로젝트 설정 → 서비스 계정 → 데이터베이스 비밀번호)
- *   미설정 → 500 (구 코드는 auth 없이 시도해 규칙에 막혀 "write failed"로 보였다 — 원인을 드러낸다)
+ * GET returns today's aggregate without looking up a voter.
+ * POST { vote: "up"|"down" } also confirms the stored choice for this IP.
+ * Only the server writes to votes/<KST date>/<HMAC> (see _lib/shared.js).
  */
 import { DB_URL, jsonHeaders, preflight, dbAuth, ipHash } from "../_lib/shared.js";
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export function onRequestGet(context) {
+  return handleVote(context, false);
+}
+
+export function onRequestPost(context) {
+  return handleVote(context, true);
+}
+
+export function onRequestOptions(context) {
+  return preflight(context.request, "GET, POST, OPTIONS");
+}
+
+async function handleVote({ request, env }, submit) {
   const headers = jsonHeaders(request);
-  const fail = (status, error) => new Response(JSON.stringify({ error }), { status, headers });
+  const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
+  const unavailable = () => reply({ error: "unavailable" }, 503);
 
   try {
-    // 1. 요청 파싱
-    const body = await request.json().catch(() => null);
-    const vote = body && body.vote;
-    if (vote !== "up" && vote !== "down") return fail(400, "invalid vote");
-
-    const auth = dbAuth(env);
-    if (!auth) return fail(500, "server misconfigured");
-
-    // 2. 실제 IP 해시 (Cloudflare가 제공하는 진짜 IP, HMAC)
-    const hash = await ipHash(request, env);
-
-    // 3. 날짜 (KST)
-    const now = new Date();
-    const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-    const dateStr = kst.toISOString().slice(0, 10);
-
-    // 4. 중복 체크
-    const existing = await fetch(`${DB_URL}/votes/${dateStr}/${hash}.json${auth}`);
-    const existingData = existing.ok ? await existing.json() : null;
-    if (existingData) {
-      // 이미 투표함 — 전체 결과 반환
-      const result = await getVoteResults(auth, dateStr, hash);
-      return new Response(JSON.stringify(result), { status: 200, headers });
+    let vote;
+    if (submit) {
+      const body = await request.json().catch(() => null);
+      vote = body?.vote;
+      if (vote !== "up" && vote !== "down") return reply({ error: "invalid vote" }, 400);
     }
 
-    // 5. 투표 저장
-    const writeRes = await fetch(`${DB_URL}/votes/${dateStr}/${hash}.json${auth}`, {
-      method: "PUT",
-      body: JSON.stringify({ vote, ts: Date.now() }),
-    });
-    if (!writeRes.ok) return fail(500, "write failed");
+    const auth = dbAuth(env);
+    if (!auth) return unavailable();
+    const date = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    const path = `${DB_URL}/votes/${date}`;
+    let hash = null;
+    if (submit) {
+      hash = await ipHash(request, env);
+      // Create only if absent. A concurrent or repeated vote (412) keeps the first choice.
+      const write = await fetch(`${path}/${hash}.json${auth}`, {
+        method: "PUT",
+        headers: { "If-Match": "null_etag" },
+        body: JSON.stringify({ vote, ts: Date.now() }),
+      });
+      if (!write.ok && write.status !== 412) return unavailable();
+    }
 
-    // 6. 전체 결과 반환
-    const result = await getVoteResults(auth, dateStr, hash);
-    return new Response(JSON.stringify(result), { status: 200, headers });
-  } catch (e) {
-    return fail(500, e.message);
+    const snap = await fetch(`${path}.json${auth}`);
+    if (!snap.ok) return unavailable();
+    const data = await snap.json();
+    if (data !== null && (typeof data !== "object" || Array.isArray(data))) return unavailable();
+
+    let upCount = 0, total = 0, my = null;
+    for (const [key, row] of Object.entries(data ?? {})) {
+      if (row?.vote !== "up" && row?.vote !== "down") continue;
+      total++;
+      if (row.vote === "up") upCount++;
+      if (key === hash) my = row.vote;
+    }
+    // Firebase returns null for an empty day. A POST needs proof of the stored vote.
+    if (submit && !my) return unavailable();
+    if (!total) {
+      if (data && Object.keys(data).length) return unavailable();
+      return reply({ date, total: 0, up: null, down: null, my: null });
+    }
+    const up = Math.round((upCount / total) * 100);
+    return reply({ date, total, up, down: 100 - up, my });
+  } catch {
+    return unavailable();
   }
-}
-
-// CORS preflight
-export async function onRequestOptions(context) {
-  return preflight(context.request, "POST, OPTIONS");
-}
-
-async function getVoteResults(auth, dateStr, myHash) {
-  const snap = await fetch(`${DB_URL}/votes/${dateStr}.json${auth}`);
-  const data = snap.ok ? await snap.json() : null;
-  if (!data || typeof data !== "object") return { up: 50, down: 50, my: null, total: 0 };
-
-  let upCount = 0, downCount = 0, myVote = null;
-  for (const [hash, v] of Object.entries(data)) {
-    if (!v || typeof v !== "object") continue;
-    if (v.vote === "up") upCount++;
-    else downCount++;
-    if (hash === myHash) myVote = v.vote;
-  }
-  const total = upCount + downCount;
-  const upPct = total > 0 ? Math.round((upCount / total) * 100) : 50;
-  return { up: upPct, down: 100 - upPct, my: myVote, total };
 }

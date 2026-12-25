@@ -3,10 +3,10 @@
   "daily_score": 64.4,
   "date": "2026-12-25",
   "deltas": {
-    "delta_1h": -3.9,
-    "delta_1h_text": "-3.9p",
-    "delta_24h": -61.8,
-    "delta_24h_text": "-61.8p",
+    "delta_1h": 3.6,
+    "delta_1h_text": "+3.6p",
+    "delta_24h": -56.1,
+    "delta_24h_text": "-56.1p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": -19.1,
-    "cnn_gap_text": "-19.1p",
+    "cnn_gap": -15.0,
+    "cnn_gap_text": "-15.0p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 괴리 · 개미 위축 -19.1p",
+    "divergence_badge": "수급 괴리 · 개미 위축 -15.0p",
     "divergence_kind": "retail_fearful",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": -29.2,
-    "intraday_gap_text": "-29.2p",
+    "intraday_gap": -25.1,
+    "intraday_gap_text": "-25.1p",
     "is_extreme": false
   },
   "grade": "공포",
@@ -53,10 +53,10 @@
   "hybrid_score": 61.0,
   "meme_caption": "월가보다 차가운 개미 심리 · 공포 과민 구간",
   "realtime": true,
-  "realtime_time": "2026-12-26 02:00:12",
+  "realtime_time": "2026-12-26 02:30:10",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 35.2,
-  "updated_at": "2026-12-26T02:30:03+09:00",
+  "score": 39.3,
+  "updated_at": "2026-12-26T02:35:03+09:00",
   "watermark": "gongtam.com"
 }

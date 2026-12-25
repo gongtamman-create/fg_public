@@ -17,12 +17,12 @@
 <meta name="twitter:title" content="개미공탐지수 — 오늘 점수 확인">
 <meta name="twitter:description" content="한국 개미투자자 감정 기반 공포·탐욕 지수. 매일 업데이트.">
 <meta name="twitter:image" content="https://gongtam.com/assets/og-image.png">
-<link rel="canonical" href="https://gongtam.com">
+<link rel="canonical" href="https://gongtam.com/">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=41dab0bb">
+<link rel="stylesheet" href="assets/style.css?v=2fc33cce">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gongtam.com/#site","url":"https://gongtam.com/","name":"개미공탐지수","inLanguage":"ko"},{"@type":"Organization","@id":"https://gongtam.com/#org","name":"개미공탐지수","url":"https://gongtam.com/","logo":"https://gongtam.com/apple-touch-icon.png"},{"@type":"Dataset","name":"개미공탐지수 — 한국 투자자 공포·탐욕 지수","description":"한국 온라인 투자자 커뮤니티 글을 매일 분석해 0(극단적 공포)~100(극단적 탐욕)으로 낸 지수. 2022년 1월부터 일별 기록.","url":"https://gongtam.com/","creator":{"@id":"https://gongtam.com/#org"},"temporalCoverage":"2022-01-01/..","inLanguage":"ko","isAccessibleForFree":true}]}</script>
 </head>
 <body class="home">
@@ -31,7 +31,7 @@
   <!-- ── 헤더 ── -->
   <header class="header">
     <h1 class="logo">개미공탐지수</h1>
-    <span class="updated" id="updated">1356일 분석 · 12:15 갱신</span>
+    <span class="updated" id="updated">1356일 분석 · 14:25 갱신</span>
     <p class="tagline">한국 개미 투자자들이 쓴 글로 매일 재는 공포·탐욕 지수 — 0에 가까울수록 공포, 100에 가까울수록 탐욕</p>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="/" aria-current="page">오늘 지수</a>
@@ -42,6 +42,7 @@
       <a href="/faq">자주 묻는 질문</a>
       <a href="/about">소개·문의</a>
       <a href="/unse/">투자 운세</a>
+      <a href="/game/">생존 게임</a>
     </nav>
   </header>
 
@@ -73,8 +74,8 @@
         <circle id="gauge-needle-inner" r="4"/>
       </svg>
       <div class="gauge-center">
-        <div class="gauge-score" id="gauge-score">73</div>
-        <div class="gauge-grade" id="gauge-grade">탐욕</div>
+        <div class="gauge-score" id="gauge-score">50</div>
+        <div class="gauge-grade" id="gauge-grade">중립</div>
       </div>
     </div>
     <!-- 3눈금 병기 — 실시간(게이지)·일일·AI가 갈라지는 날이 정보다.
@@ -92,24 +93,24 @@
       <div class="pill-divider"></div>
       <div class="pill" id="pill-gap" style="display:none;">
         <span class="pill-label">괴리(실시간−일일)</span>
-        <span class="pill-value mono" id="pill-gap-v">+8</span>
+        <span class="pill-value mono" id="pill-gap-v">-14</span>
       </div>
     </div>
     <div class="delta-strip" id="delta-strip" style="display:none;" aria-label="최근 심리 변화량">
       <div class="delta-row">
         <span class="delta-item">
           <span class="delta-label">1시간 변화</span>
-          <strong class="delta-val mono" id="delta-1h">+5.7p</strong>
+          <strong class="delta-val mono" id="delta-1h">-16.8p</strong>
         </span>
         <span class="delta-sep"></span>
         <span class="delta-item">
           <span class="delta-label">24시간 변화</span>
-          <strong class="delta-val mono" id="delta-24h">+40.8p</strong>
+          <strong class="delta-val mono" id="delta-24h">-6.1p</strong>
         </span>
         <span class="delta-sep"></span>
         <a href="#spark-section" class="delta-link" id="delta-trend-link">24시간 추이 →</a>
       </div>
-      <p class="delta-context" id="delta-context">최근 실시간 평균 기준</p>
+      <p class="delta-context" id="delta-context">중립 구간 · 최근 실시간 평균 기준</p>
     </div>
     <p class="gauge-date" id="gauge-date"></p>
     <div class="hero-quick-actions" aria-label="공유 및 오늘의 운세">
@@ -132,12 +133,12 @@
     <div class="vs-row">
       <div class="vs-col">
         <span class="vs-label">개미공탐</span>
-        <span class="vs-score mono" id="vs-our">73</span>
+        <span class="vs-score mono" id="vs-our">50</span>
         <span class="vs-grade" id="vs-our-grade"></span>
       </div>
       <div class="vs-mid">
         <span class="vs-label">괴리</span>
-        <span class="vs-gap mono" id="vs-gap">18.4p</span>
+        <span class="vs-gap mono" id="vs-gap">3.9p</span>
         <div class="vs-bar"><div class="vs-bar-fill" id="vs-bar-fill"></div></div>
       </div>
       <div class="vs-col">
@@ -163,7 +164,7 @@
     </div>
     <div class="stat-card">
       <span class="stat-label">한강 수온</span>
-      <span class="stat-value" id="stat-hangang">6.4°C</span>
+      <span class="stat-value" id="stat-hangang">6.5°C</span>
       <span class="stat-sub" id="stat-hangang-time"></span>
     </div>
   </section>
@@ -222,7 +223,7 @@
   <section class="spark-section" id="spark-section" style="display:none;">
     <div class="spark-head">
       <div class="spark-label">24시간 추이</div>
-      <span class="spark-summary" id="spark-summary">24시간 변화 +40.8p</span>
+      <span class="spark-summary" id="spark-summary">24시간 변화 -6.1p</span>
     </div>
     <svg id="spark-svg" class="spark-svg"></svg>
     <div class="chart-tooltip" id="spark-tooltip"></div>
@@ -343,7 +344,7 @@
       <h3 class="section-title">공탐 달력</h3>
       <div class="cal-nav">
         <button class="cal-btn" id="cal-prev">&lt;</button>
-        <span class="cal-month mono" id="cal-month">2026-04</span>
+        <span class="cal-month mono" id="cal-month">—</span>
         <button class="cal-btn" id="cal-next">&gt;</button>
       </div>
     </div>
@@ -397,7 +398,7 @@
       <a href="/about">소개·문의</a> · <a href="/guide">지수 읽는 법</a> · <a href="/levels">점수 구간별 뜻</a> · <a href="/faq">자주 묻는 질문</a> · <a href="/read/">읽을거리</a>
     </p>
     <p class="footer-links">
-      <a href="/disclaimer">면책조항</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/unse/">오늘의 투자 운세</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터</a>
+      <a href="/disclaimer">면책조항</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/unse/">오늘의 투자 운세</a> · <a href="/game/">개미 생존 60초</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터</a>
     </p>
     <p class="footer-copy">&copy; 2026 개미공탐지수 · gongtam.com</p>
   </footer>

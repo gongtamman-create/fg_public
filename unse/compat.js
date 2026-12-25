@@ -11,8 +11,8 @@
  * 여기서도 난수는 쓰지 않는다.
  */
 
-import { dayGanji, jiRelation, JI } from './saju.js?v=8ba17d6b';
-import { CHINESE } from './zodiac.js?v=8ba17d6b';
+import { dayGanji, jiRelation, JI } from './saju.js?v=d97c0f1f';
+import { CHINESE } from './zodiac.js?v=d97c0f1f';
 
 /** 섹터에 오행을 배속한다. zodiac.js 의 오행→섹터 성향과 앞뒤가 맞도록 정했다. */
 export const SECTOR_ELEMENT = {

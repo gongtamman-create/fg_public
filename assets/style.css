@@ -752,6 +752,10 @@ a:hover { text-decoration: underline; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { padding: 8px 9px; font-size: 12.5px; }
 }
+@media (min-width: 640px) and (max-width: 1039px) {
+  .site-nav { gap: 0 2px; }
+  .site-nav a { padding: 8px 6.5px; font-size: 12px; }
+}
 .ad-slot:empty { display: none; }
 
 @media (min-width: 720px) {

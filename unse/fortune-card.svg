@@ -80,10 +80,10 @@
   <!-- Section 2: Market Mood Badge + Explicitly Separated Last Market Close Date -->
   <rect x="64" y="582" width="952" height="256" rx="22" fill="#ffffff" stroke="#e1e4ea" stroke-width="2"/>
   <text x="100" y="628" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="24" font-weight="800" fill="#8a5a00">오늘 시장의 기운</text>
-  <text x="292" y="627" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="500" fill="#5f6878">50일선 상회 44.8% · 평균 RSI 50.8 · VI…</text>
+  <text x="292" y="627" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="500" fill="#5f6878">50일선 상회 51.9% · 평균 RSI 53.2 · VI…</text>
 
   <rect x="744" y="598" width="236" height="44" rx="22" fill="#fdf0ee" stroke="#f1cac3" stroke-width="1.5"/>
-  <text x="862" y="627" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#c0412f">탐욕 · 61.8점</text>
+  <text x="862" y="627" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#c0412f">탐욕 · 67.9점</text>
 
   <text x="100" y="664" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="21" font-weight="500" fill="#2f3545">온기가 도는 날입니다. 사람들의 표정이 밝고 이야기 소리가 커집니다.</text>
 
@@ -92,7 +92,7 @@
   <text x="540" y="722" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">중립 50</text>
   <text x="980" y="722" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">탐욕 100</text>
   <rect x="100" y="734" width="880" height="12" rx="6" fill="url(#moodScale)" fill-opacity="0.88"/>
-  <circle cx="643.8" cy="740" r="10" fill="#c0412f" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="697.5" cy="740" r="10" fill="#c0412f" stroke="#ffffff" stroke-width="4"/>
 
   <!-- Separated Last Market Close Date Strip -->
   <rect x="96" y="770" width="888" height="48" rx="12" fill="#f6f7f9" stroke="#e9ecf1" stroke-width="1.5"/>

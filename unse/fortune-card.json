@@ -58,8 +58,8 @@
   "market_mood": {
     "badge_label": "탐욕",
     "mood_summary": "온기가 도는 날입니다. 사람들의 표정이 밝고 이야기 소리가 커집니다.",
-    "observed_count": 1317,
-    "score": 61.8,
+    "observed_count": 1344,
+    "score": 67.9,
     "snapshot_format": "fortune-data",
     "tone": "greed"
   },
@@ -74,5 +74,5 @@
     "name_ko": "염소자리",
     "symbol": "♑"
   },
-  "svg_sha256": "dc81d0db64bf7b752f870b03af3d84702b477c756dda2d7747d6febf13561b80"
+  "svg_sha256": "bf37f17ac3101e51fb7356eaca469b28a2edcc3cc6fd934802b6147fa05d31fc"
 }

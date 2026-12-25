@@ -3,10 +3,10 @@
   "daily_score": 64.4,
   "date": "2026-12-25",
   "deltas": {
-    "delta_1h": 4.3,
-    "delta_1h_text": "+4.3p",
-    "delta_24h": 33.6,
-    "delta_24h_text": "+33.6p",
+    "delta_1h": -1.1,
+    "delta_1h_text": "-1.1p",
+    "delta_24h": 30.7,
+    "delta_24h_text": "+30.7p",
     "stale": false
   },
   "dimensions": {
@@ -53,10 +53,10 @@
   "hybrid_score": 61.0,
   "meme_caption": "낙관 우세 구간 · 시장 온기 확산 중",
   "realtime": true,
-  "realtime_time": "2026-12-26 04:30:10",
+  "realtime_time": "2026-12-26 05:00:10",
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 65.9,
-  "updated_at": "2026-12-26T05:00:04+09:00",
+  "updated_at": "2026-12-26T05:05:05+09:00",
   "watermark": "gongtam.com"
 }

@@ -1,0 +1,179 @@
+body.gt-demo {
+  margin: 0;
+  padding: clamp(10px, 3vw, 48px);
+  background: #f2f4ef;
+}
+[data-survival-card] {
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+}
+.gt-check {
+  --ink: #10392f;
+  --green: #146448;
+  --muted: #4b645a;
+  --line: #d4ded5;
+  --wash: #eff5ed;
+  --paper: #fff;
+  --accent: #d2f871;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(14px, 4cqi, 38px);
+  gap: clamp(20px, 4cqi, 46px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 16px/1.45 system-ui, sans-serif;
+  letter-spacing: -.03em;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 12px 36px #10392f09;
+}
+.gt-check, .gt-check * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.gt-check [hidden] { display: none !important; }
+.gt-check .gt-kicker {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  color: var(--green);
+  white-space: pre-wrap;
+}
+.gt-check .gt-title {
+  margin: 10px 0 0;
+  max-width: 14em;
+  font: 800 clamp(24px, 3.3cqi, 34px)/1.22 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.gt-check .gt-fine, .gt-check .gt-message {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gt-check .gt-field {
+  display: block;
+  margin: 17px 0 0;
+  font-weight: 700;
+}
+.gt-check .gt-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gt-check .gt-line b {
+  color: var(--green);
+  font-size: 20px;
+}
+.gt-check input[type=range] {
+  display: block;
+  appearance: none;
+  cursor: pointer;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 46px;
+  border: 0;
+  background: linear-gradient(to right, var(--green) var(--fill), var(--line) var(--fill)) center / 100% 6px no-repeat;
+  accent-color: var(--green);
+}
+.gt-check input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 5px solid var(--green);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 5px #10392f26;
+}
+.gt-check input[type=range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 5px solid var(--green);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.gt-check .gt-options {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.gt-check button {
+  appearance: none;
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1.3 system-ui, sans-serif;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.gt-check button[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.gt-check button:focus-visible, .gt-check input:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.gt-check button:hover { border-color: var(--green); }
+.gt-check button:disabled { opacity: .65; }
+.gt-check .gt-live {
+  margin-top: 22px;
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--wash);
+}
+.gt-check .gt-live strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+}
+.gt-check .gt-live span {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.gt-check .gt-result {
+  align-self: center;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+.gt-check .gt-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.gt-check .gt-result .gt-options { margin-top: 16px; }
+.gt-check .gt-action:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.gt-check .gt-message { text-align: center; }
+.gt-check .gt-message:empty { margin: 0; }
+@container (min-width: 680px) {
+  .gt-check {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}

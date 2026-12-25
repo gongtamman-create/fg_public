@@ -1,20 +1,20 @@
 {
   "dates": {
     "dates_separated": true,
-    "day_pillar": "계유(癸酉)",
-    "fortune_day_korean": "2026년 12월 25일",
-    "fortune_day_kst": "2026-12-25",
+    "day_pillar": "갑술(甲戌)",
+    "fortune_day_korean": "2026년 12월 26일",
+    "fortune_day_kst": "2026-12-26",
     "market_close_available": true,
     "market_close_kr": {
       "date": "2026-12-24",
-      "lag_calendar_days": 1,
+      "lag_calendar_days": 2,
       "lag_weekdays": 1,
       "stale": false,
       "status": "valid"
     },
     "market_close_us": {
       "date": "2026-12-24",
-      "lag_calendar_days": 1,
+      "lag_calendar_days": 2,
       "lag_weekdays": 1,
       "stale": false,
       "status": "valid"
@@ -30,30 +30,30 @@
     "text": "본 카드는 오락·참고 목적이며 투자 자문이나 권유가 아닙니다. 모든 투자 판단과 책임은 본인에게 있습니다 · 운세 기준일과 장 마감일은 별도입니다."
   },
   "fortune": {
-    "advice": "자신감이 오르는 날입니다. 다만 확신과 과신은 종이 한 장 차이입니다.",
-    "band": "high",
-    "basis": "계유(癸酉)일 · 태양 무각(고요하다) · 편재",
-    "good_time": "미시 (13~15시)",
-    "grade_badge": "상승 흐름",
-    "headline": "흐름이 당신 쪽으로 기울어 있습니다",
-    "insight_score": 63,
-    "lucky_number": 8,
-    "score": 67,
-    "ten_god": "편재",
+    "advice": "남과 견주지 말고 어제의 자신과만 견주십시오. 오늘은 그것으로 충분합니다.",
+    "band": "mid",
+    "basis": "갑술(甲戌)일 · 태양 무각(고요하다) · 정관",
+    "good_time": "오시 (11~13시)",
+    "grade_badge": "균형 흐름",
+    "headline": "큰 파도도 큰 바람도 없는 날입니다",
+    "insight_score": 56,
+    "lucky_number": 1,
+    "score": 58,
+    "ten_god": "정관",
     "timing_score": 52,
-    "wealth_score": 70
+    "wealth_score": 58
   },
   "lucky_color": {
-    "border_hex": "#e7d5b2",
-    "hex": "#9c7330",
-    "name_ko": "황토색",
-    "wash_hex": "#fbf6eb"
+    "border_hex": "#e4d5b7",
+    "hex": "#8a6d3b",
+    "name_ko": "베이지",
+    "wash_hex": "#faf5ea"
   },
   "lucky_sector": {
-    "gics": "Real Estate",
-    "name_ko": "부동산",
+    "gics": "Materials",
+    "name_ko": "소재",
     "note": "흙의 원소와 결이 맞는 업종 흐름",
-    "secondary_ko": "소재"
+    "secondary_ko": "필수소비재"
   },
   "market_mood": {
     "badge_label": "탐욕",
@@ -74,5 +74,5 @@
     "name_ko": "염소자리",
     "symbol": "♑"
   },
-  "svg_sha256": "d6698adb90e593c9c820ba1c592fecd5eed8552b1c1d0f45cbb350b4464302dd"
+  "svg_sha256": "e0d74d75a4c36d538e64897a4b98a7a7b7e6f00a5f7fee121be309d73df154e9"
 }

@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP: 종목 이름 같은 외부 글이 innerHTML 로 들어가므로 이스케이프가 풀려도 스크립트가 돌지 않게 하는 둘째 둑.
-     정적 호스팅이라 머리글 대신 meta 로 건다. 광고·분석 스크립트를 붙일 때는 script-src 에 그 출처를 더해야 한다(Cloudflare Pages 가 넣는 웹 분석 비컨은 허용해 둠)
-     (tests/engine.test.js 'CSP' 시험도 함께). style 은 innerHTML 의 style="width:…" 때문에 'unsafe-inline' 을 둔다. -->
+     정적 호스팅이라 머리글 대신 meta 로 건다. 광고·분석 스크립트를 붙일 때는 script-src 에 그 출처를 더해야 한다(Cloudflare Pages 가 넣는 웹 분석 비컨은 허용해 둠). style 은 innerHTML 의 style="width:…" 때문에 'unsafe-inline' 을 둔다. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com https://redalert.red; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -30,14 +29,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="./style.css?v=d97c0f1f">
+<link rel="stylesheet" href="./style.css?v=f04bf7c5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 투자 운세","url":"https://gongtam.com/unse/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
 </head>
 <body>
 
 <div class="stars" aria-hidden="true"></div>
 
-<!-- 공탐 공통 메뉴 (2026-12-23). gongtam.com 머리와 같은 차례다 — 차례를 바꾸면 공탐 쪽과 함께 바꾼다(tests/engine.test.js 가 공개본과 견준다). -->
+<!-- 공탐 공통 메뉴 (2026-12-23). gongtam.com 머리와 같은 차례다 — 차례를 바꾸면 공탐 쪽과 함께 바꾼다. -->
 <div class="site-head">
   <div class="wrap">
     <a class="site-brand" href="/">개미공탐지수</a>
@@ -198,8 +197,8 @@
       <div class="card-head">
         <h2>오늘 당신과 인연이 닿은 종목</h2>
         <div class="market-tabs" id="market-tabs" role="tablist">
-          <button class="mkt active" data-market="KR" role="tab">한국</button>
-          <button class="mkt" data-market="US" role="tab">미국</button>
+          <button class="mkt active" data-market="KR" role="tab" aria-selected="true">한국</button>
+          <button class="mkt" data-market="US" role="tab" aria-selected="false">미국</button>
         </div>
       </div>
       <p class="sub" id="sector-line"></p>
@@ -244,7 +243,7 @@
 
   <!-- ── 오늘의 투자운세 카드 (정적 공유 카드 미리보기) ── -->
   <section class="card fortune-card-preview" id="fortune-card-section"
-           data-card-json="./fortune-card.json?v=1ef2a473" data-card-svg="./fortune-card.svg?v=1ef2a473" hidden>
+           data-card-json="./fortune-card.json?v=b3b85b67" data-card-svg="./fortune-card.svg?v=b3b85b67" hidden>
     <div class="fcp-head">
       <h2>오늘의 투자운세 카드</h2>
       <span class="fcp-meta" id="fcp-meta"></span>
@@ -256,7 +255,7 @@
     <div class="fcp-actions">
       <button type="button" class="primary fcp-btn" id="fcp-save-png">이미지 저장 (PNG)</button>
       <button type="button" class="ghost fcp-btn" id="fcp-share">카드 공유</button>
-      <a class="ghost fcp-btn fcp-link" id="fcp-save-svg" href="./fortune-card.svg?v=1ef2a473" download="오늘의투자운세카드.svg">SVG 저장</a>
+      <a class="ghost fcp-btn fcp-link" id="fcp-save-svg" href="./fortune-card.svg?v=b3b85b67" download="오늘의투자운세카드.svg">SVG 저장</a>
       <button type="button" class="ghost fcp-btn" id="fcp-copy">요약 복사</button>
     </div>
     <p class="note fcp-status" id="fcp-status" role="status" aria-live="polite" hidden></p>
@@ -294,7 +293,7 @@
   <p class="credit footer-links"><a href="/">개미공탐지수 홈</a> · <a href="/game/">개미 생존 60초</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/disclaimer">면책조항</a> · <a href="https://redalert.red/" rel="noopener">글로벌 리스크 모니터 RED ALERT</a></p>
 </footer>
 
-<script type="module" src="./app.js?v=d97c0f1f"></script>
+<script type="module" src="./app.js?v=f04bf7c5"></script>
 <script defer src="/assets/beacon.js"></script>
 </body>
 </html>

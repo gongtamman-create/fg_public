@@ -22,11 +22,11 @@
 import {
   sectorAffinity, SECTOR_KO, ELEMENT_KO, CHINESE,
   getWesternZodiac, getChineseZodiac,
-} from './zodiac.js?v=d97c0f1f';
-import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=d97c0f1f';
-import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=d97c0f1f';
-import { castHexagram } from './iching.js?v=d97c0f1f';
-import { stockCompatibility, compatLine } from './compat.js?v=d97c0f1f';
+} from './zodiac.js?v=f04bf7c5';
+import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=f04bf7c5';
+import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=f04bf7c5';
+import { castHexagram } from './iching.js?v=f04bf7c5';
+import { stockCompatibility, compatLine } from './compat.js?v=f04bf7c5';
 
 /* ── 날짜 (KST 달력 · 시세 기준일 나이) ─────────────────────── */
 
@@ -277,12 +277,26 @@ function tickerOmen(row, rng, used = new Set()) {
   }
 
   if (!lines.length) {
+    // trend 는 200일선 위아래일 뿐이다. 한 달 등락과 어긋나는 '오르막'·'제자리' 문구를 막는다.
+    const ret20 = Number.isFinite(row.ret_20d) ? row.ret_20d : 0;
     lines.push(
-      ...(row.trend === 'UP'
+      ...(row.trend === 'UP' && ret20 >= 0
         ? [
             '큰 굴곡 없이 위쪽을 향해 걸어가고 있습니다.',
             '서두르는 기색 없이 제 걸음으로 오르막을 밟고 있습니다.',
             '요란하지 않게, 그러나 꾸준히 자리를 높여 왔습니다.',
+          ]
+        : ret20 <= -5
+        ? [
+            '한 달 전보다 낮은 자리에 서 있습니다.',
+            '지난 한 달 사이 자리를 낮췄습니다.',
+            '최근 한 달의 걸음은 아래쪽을 향했습니다.',
+          ]
+        : ret20 >= 5
+        ? [
+            '한 달 전보다 높은 자리에 서 있습니다.',
+            '지난 한 달 사이 자리를 높였습니다.',
+            '최근 한 달의 걸음은 위쪽을 향했습니다.',
           ]
         : [
             '뚜렷한 방향 없이 자리를 지키고 있습니다.',

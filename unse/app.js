@@ -9,9 +9,9 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=d97c0f1f';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=d97c0f1f';
-import { SECTOR_KO } from './zodiac.js?v=d97c0f1f';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=f04bf7c5';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=f04bf7c5';
+import { SECTOR_KO } from './zodiac.js?v=f04bf7c5';
 import {
   renderShareCard,
   exportSvgToPng,
@@ -20,7 +20,7 @@ import {
   formatFortuneCardShareText,
   copyTextWithFallback,
   shareTextWithFallback,
-} from './share.js?v=d97c0f1f';
+} from './share.js?v=f04bf7c5';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -493,6 +493,7 @@ function closeSuggest() {
   list.innerHTML = '';
   list.hidden = true;
   suggestIndex = -1;
+  $('lookup').removeAttribute?.('aria-activedescendant');
   $('lookup').setAttribute?.('aria-expanded', 'false');
 }
 
@@ -509,12 +510,12 @@ function renderSuggest(query) {
   }
   const list = $('lookup-suggest');
   list.innerHTML = matches
-    .map((t) => {
+    .map((t, i) => {
       const mkt = t.market === 'KR' ? '한국' : '미국';
       const label = t.market === 'KR' ? t.name : t.ticker;
       return `
       <li role="presentation">
-        <button type="button" class="ls-item" role="option" aria-selected="false"
+        <button type="button" class="ls-item" id="ls-opt-${i}" role="option" aria-selected="false"
                 data-ticker="${escapeHTML(t.ticker)}" data-label="${escapeHTML(label)}">
           <span class="ls-main">
             <b class="ls-name">${escapeHTML(t.name)}</b>
@@ -527,6 +528,7 @@ function renderSuggest(query) {
     .join('');
   list.hidden = false;
   suggestIndex = -1;
+  $('lookup').removeAttribute?.('aria-activedescendant');
   $('lookup').setAttribute?.('aria-expanded', 'true');
 }
 
@@ -539,6 +541,7 @@ function highlightSuggest(nextIndex) {
     btn.classList.toggle('active', active);
     btn.setAttribute?.('aria-selected', active ? 'true' : 'false');
   });
+  $('lookup').setAttribute?.('aria-activedescendant', items[suggestIndex].id);
 }
 
 function pickSuggestion(ticker, label) {
@@ -739,7 +742,10 @@ window.setInterval(() => syncScreen(false), 60 * 1000);
 function selectMarket(market) {
   if (!['KR', 'US'].includes(market)) market = 'KR';
   MARKET = market;
-  for (const button of $('market-tabs').children) button.classList.toggle('active', button.dataset.market === MARKET);
+  for (const button of $('market-tabs').children) {
+    button.classList.toggle('active', button.dataset.market === MARKET);
+    button.setAttribute('aria-selected', String(button.dataset.market === MARKET));
+  }
   renderLookupMarket(MARKET);
   safeStore(() => localStorage.setItem(MARKET_KEY, MARKET));
   history.replaceState(null, '', `#market=${MARKET}`);
@@ -856,7 +862,9 @@ async function shareFortune(triggerBtn) {
   shareBusy = true;
 
   const btn = triggerBtn || $('share-btn');
-  const label = btn?.textContent || '결과 공유하기';
+  // 결과 문구가 떠 있는 동안 다시 눌러도 그 문구를 원래 글자로 읽지 않게 처음 글자만 기억한다.
+  if (btn) btn.dataset.shareLabel ||= btn.textContent || '결과 공유하기';
+  const label = btn?.dataset.shareLabel;
   for (const b of shareButtons()) b.disabled = true;
   if (btn) btn.textContent = '이미지 만드는 중…';
 

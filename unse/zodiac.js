@@ -1,4 +1,4 @@
-import { lichunDate } from './astro.js?v=d97c0f1f';
+import { lichunDate } from './astro.js?v=f04bf7c5';
 
 /**
  * 별자리(12) · 띠(12) 판별과 오행/원소 → 섹터 성향 매핑.
@@ -7,7 +7,7 @@ import { lichunDate } from './astro.js?v=d97c0f1f';
  * 종목 자체의 좋고 나쁨과는 무관하며, 순전히 조합을 갈라주는 역할만 한다.
  */
 
-/** GICS 11개 섹터. screener_snapshot.sector 값과 문자열이 정확히 일치해야 한다. */
+/** GICS 11개 섹터. 미국 종목 자료의 섹터 값과 문자열이 정확히 일치해야 한다. */
 export const SECTORS = [
   'Information Technology',
   'Health Care',

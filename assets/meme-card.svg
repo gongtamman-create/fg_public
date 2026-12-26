@@ -56,8 +56,8 @@
 <text x="86" y="828" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="800" fill="#1a1916">한강수온</text>
 <rect x="336" y="798" width="162" height="40" rx="20" fill="#0a6f9f"/>
 <text x="417" y="825" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#ffffff">냉수 경보</text>
-<text x="86" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#0a6f9f">5.3°C</text>
-<text x="86" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">선유 관측소 · 10:00 측정</text>
+<text x="86" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#0a6f9f">5.1°C</text>
+<text x="86" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">선유 관측소 · 11:00 측정</text>
 
 <!-- Tile 2: Retail vs Wall St Divergence -->
 <rect x="554" y="782" width="470" height="216" rx="14" fill="#faf9f6" stroke="#dcd8cf" stroke-width="2"/>

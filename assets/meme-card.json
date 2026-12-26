@@ -3,10 +3,10 @@
   "daily_score": 51.6,
   "date": "2026-12-26",
   "deltas": {
-    "delta_1h": -8.6,
-    "delta_1h_text": "-8.6p",
-    "delta_24h": 17.6,
-    "delta_24h_text": "+17.6p",
+    "delta_1h": -6.4,
+    "delta_1h_text": "-6.4p",
+    "delta_24h": 17.1,
+    "delta_24h_text": "+17.1p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 2.5,
-    "cnn_gap_text": "+2.5p",
+    "cnn_gap": -1.5,
+    "cnn_gap_text": "-1.5p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 동조 · 월가 차 +2.5p",
+    "divergence_badge": "수급 동조 · 월가 차 -1.5p",
     "divergence_kind": "aligned",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": 5.2,
-    "intraday_gap_text": "+5.2p",
+    "intraday_gap": 1.2,
+    "intraday_gap_text": "+1.2p",
     "is_extreme": false
   },
   "grade": "중립",
@@ -53,10 +53,10 @@
   "hybrid_score": 48.7,
   "meme_caption": "방향 탐색 구간 · 개미 심리 중립 관망세",
   "realtime": true,
-  "realtime_time": "2026-12-27 01:00:12",
+  "realtime_time": "2026-12-27 01:30:30",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 56.8,
-  "updated_at": "2026-12-27T01:30:19+09:00",
+  "score": 52.8,
+  "updated_at": "2026-12-27T01:35:10+09:00",
   "watermark": "gongtam.com"
 }

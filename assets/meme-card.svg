@@ -45,7 +45,7 @@
 
 <rect x="704" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="850" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">보조 지수</text>
-<text x="850" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="800" fill="#1a1916">일일 51.6</text>
+<text x="850" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="800" fill="#1a1916">일일 51.6 · AI 48.7</text>
 
 <!-- Meme Caption Banner -->
 <rect x="56" y="672" width="968" height="84" rx="12" fill="#1a1916"/>

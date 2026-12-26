@@ -49,14 +49,14 @@
     "strength_score": 51,
     "top_short_ticker": "SOXX"
   },
-  "hybrid_grade": null,
-  "hybrid_score": null,
+  "hybrid_grade": "중립",
+  "hybrid_score": 48.7,
   "meme_caption": "낙관 우세 구간 · 시장 온기 확산 중",
   "realtime": true,
   "realtime_time": "2026-12-26 09:30:10",
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 66.9,
-  "updated_at": "2026-12-26T09:50:03+09:00",
+  "updated_at": "2026-12-26T09:55:04+09:00",
   "watermark": "gongtam.com"
 }

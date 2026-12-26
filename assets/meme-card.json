@@ -3,10 +3,10 @@
   "daily_score": 51.6,
   "date": "2026-12-26",
   "deltas": {
-    "delta_1h": 1.6,
-    "delta_1h_text": "+1.6p",
-    "delta_24h": 21.0,
-    "delta_24h_text": "+21.0p",
+    "delta_1h": -4.6,
+    "delta_1h_text": "-4.6p",
+    "delta_24h": 23.7,
+    "delta_24h_text": "+23.7p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 17.9,
-    "cnn_gap_text": "+17.9p",
+    "cnn_gap": 15.7,
+    "cnn_gap_text": "+15.7p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 괴리 · 개미 과열 +17.9p",
+    "divergence_badge": "수급 괴리 · 개미 과열 +15.7p",
     "divergence_kind": "retail_overheated",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": 20.6,
-    "intraday_gap_text": "+20.6p",
+    "intraday_gap": 18.4,
+    "intraday_gap_text": "+18.4p",
     "is_extreme": false
   },
   "grade": "탐욕",
@@ -53,10 +53,10 @@
   "hybrid_score": null,
   "meme_caption": "월가보다 뜨거운 개미 심리 · 수급 온도차 주의",
   "realtime": true,
-  "realtime_time": "2026-12-26 08:30:11",
+  "realtime_time": "2026-12-26 09:00:10",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 72.2,
-  "updated_at": "2026-12-26T09:00:02+09:00",
+  "score": 70.0,
+  "updated_at": "2026-12-26T09:05:02+09:00",
   "watermark": "gongtam.com"
 }

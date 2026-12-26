@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-label="2026-12-26 개미공탐지수 67.5점 탐욕">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-label="2026-12-26 개미공탐지수 65.3점 탐욕">
 <rect x="0" y="0" width="1080" height="1350" fill="#f3f1ec"/>
 <rect x="0" y="0" width="1080" height="12" fill="#d23a2f"/>
 
@@ -8,7 +8,7 @@
 <text x="98" y="95" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="800" fill="#1a1916" letter-spacing="-1">개미공탐지수</text>
 <text x="98" y="124" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a" letter-spacing="1">RETAIL SENTIMENT MEME CARD</text>
 <rect x="648" y="60" width="376" height="52" rx="26" fill="#faf9f6" stroke="#dcd8cf" stroke-width="2"/>
-<text x="836" y="93" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1a1916">2026-12-26 · 23:30 실시간</text>
+<text x="836" y="93" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1a1916">2026-12-26 · 00:00 실시간</text>
 
 <!-- Hero Score Gauge Card -->
 <rect x="56" y="158" width="968" height="490" rx="16" fill="#faf9f6" stroke="#dcd8cf" stroke-width="2"/>
@@ -17,7 +17,7 @@
 <rect x="84" y="184" width="420" height="48" rx="24" fill="#efece6"/>
 <text x="294" y="216" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1a1916">심리 국면 · 탐욕</text>
 <rect x="520" y="184" width="476" height="48" rx="24" fill="#1a1916"/>
-<text x="758" y="216" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#ffffff">수급 괴리 · 장중 급등 +15.9p</text>
+<text x="758" y="216" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#ffffff">수급 괴리 · 장중 급등 +13.7p</text>
 
 <!-- 5-Zone Semicircular Gauge -->
   <path d="M 344.06 467.07 A 196.00 196.00 0 0 1 378.59 360.82" fill="none" stroke="#b8281f" stroke-width="34" stroke-linecap="butt" opacity="0.38"/>
@@ -25,23 +25,23 @@
   <path d="M 484.14 284.13 A 196.00 196.00 0 0 1 595.86 284.13" fill="none" stroke="#7d6719" stroke-width="34" stroke-linecap="butt" opacity="0.38"/>
   <path d="M 605.23 287.17 A 196.00 196.00 0 0 1 695.62 352.85" fill="none" stroke="#2b744c" stroke-width="34" stroke-linecap="butt" opacity="1"/>
   <path d="M 701.41 360.82 A 196.00 196.00 0 0 1 735.94 467.07" fill="none" stroke="#235f3e" stroke-width="34" stroke-linecap="butt" opacity="0.38"/>
-<circle cx="642.41" cy="304.88" r="20" fill="#ffffff" stroke="#1a1916" stroke-width="5"/>
-<circle cx="642.41" cy="304.88" r="8" fill="#2b744c"/>
+<circle cx="630.62" cy="298.21" r="20" fill="#ffffff" stroke="#1a1916" stroke-width="5"/>
+<circle cx="630.62" cy="298.21" r="8" fill="#2b744c"/>
 <text x="330" y="504" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">0 공포</text>
 <text x="750" y="504" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">100 탐욕</text>
 
 <!-- Score & Grade Readout -->
-<text x="540" y="438" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="118" font-weight="800" fill="#2b744c" letter-spacing="-3">67.5</text>
+<text x="540" y="438" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="118" font-weight="800" fill="#2b744c" letter-spacing="-3">65.3</text>
 <text x="540" y="496" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="800" fill="#1a1916">탐욕</text>
 
 <!-- 1h / 24h Delta & Sub-Score Pills -->
 <rect x="84" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="230" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">1시간 변화</text>
-<text x="230" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">-1.0p</text>
+<text x="230" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">-2.9p</text>
 
 <rect x="394" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="540" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">24시간 변화</text>
-<text x="540" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">+16.3p</text>
+<text x="540" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">+20.5p</text>
 
 <rect x="704" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="850" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">보조 지수</text>
@@ -64,8 +64,8 @@
 <text x="584" y="828" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="800" fill="#1a1916">수급 괴리</text>
 <rect x="834" y="798" width="162" height="40" rx="20" fill="#1a1916"/>
 <text x="915" y="825" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#ffffff">장중 급등</text>
-<text x="584" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#1a1916">+13.2p</text>
-<text x="584" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">개미 67.5 vs CNN 54.3 (중립)</text>
+<text x="584" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#1a1916">+11.0p</text>
+<text x="584" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">개미 65.3 vs CNN 54.3 (중립)</text>
 
 <!-- Tile 3: Human Indicator / Crowd Positioning -->
 <rect x="56" y="1022" width="968" height="174" rx="14" fill="#faf9f6" stroke="#dcd8cf" stroke-width="2"/>

@@ -74,10 +74,10 @@
 <line x1="86" y1="1084" x2="994" y2="1084" stroke="#e6e2da" stroke-width="2"/>
 
 <text x="86" y="1120" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="600" fill="#66615a">하락 베팅 주요 종목</text>
-<text x="86" y="1168" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="36" font-weight="800" fill="#1a1916">SOXX</text>
+<text x="86" y="1168" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="36" font-weight="800" fill="#1a1916">AAPL</text>
 
 <text x="516" y="1120" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="600" fill="#66615a">숏 쏠림 강도</text>
-<text x="516" y="1168" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="36" font-weight="800" fill="#1a1916">51점</text>
+<text x="516" y="1168" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="36" font-weight="800" fill="#1a1916">37점</text>
 
 <text x="780" y="1120" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="600" fill="#66615a">활동지수 (평소 100)</text>
 <text x="780" y="1168" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="36" font-weight="800" fill="#1a1916">61</text>

@@ -3,10 +3,10 @@
   "daily_score": 64.9,
   "date": "2026-12-27",
   "deltas": {
-    "delta_1h": 6.8,
-    "delta_1h_text": "+6.8p",
-    "delta_24h": 5.6,
-    "delta_24h_text": "+5.6p",
+    "delta_1h": 3.9,
+    "delta_1h_text": "+3.9p",
+    "delta_24h": 10.9,
+    "delta_24h_text": "+10.9p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 8.1,
-    "cnn_gap_text": "+8.1p",
+    "cnn_gap": 9.4,
+    "cnn_gap_text": "+9.4p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 동조 · 월가 차 +8.1p",
+    "divergence_badge": "수급 동조 · 월가 차 +9.4p",
     "divergence_kind": "aligned",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": -2.5,
-    "intraday_gap_text": "-2.5p",
+    "intraday_gap": -1.2,
+    "intraday_gap_text": "-1.2p",
     "is_extreme": false
   },
   "grade": "탐욕",
@@ -53,10 +53,10 @@
   "hybrid_score": 60.2,
   "meme_caption": "낙관 우세 구간 · 시장 온기 확산 중",
   "realtime": true,
-  "realtime_time": "2026-12-28 01:00:13",
+  "realtime_time": "2026-12-28 01:30:10",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 62.4,
-  "updated_at": "2026-12-28T01:30:02+09:00",
+  "score": 63.7,
+  "updated_at": "2026-12-28T01:35:04+09:00",
   "watermark": "gongtam.com"
 }

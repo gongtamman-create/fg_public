@@ -3,10 +3,10 @@
   "daily_score": 64.9,
   "date": "2026-12-27",
   "deltas": {
-    "delta_1h": 7.4,
-    "delta_1h_text": "+7.4p",
-    "delta_24h": 17.4,
-    "delta_24h_text": "+17.4p",
+    "delta_1h": 11.7,
+    "delta_1h_text": "+11.7p",
+    "delta_24h": 34.2,
+    "delta_24h_text": "+34.2p",
     "stale": false
   },
   "dimensions": {
@@ -15,20 +15,20 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 20.8,
-    "cnn_gap_text": "+20.8p",
+    "cnn_gap": 28.9,
+    "cnn_gap_text": "+28.9p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 괴리 · 개미 과열 +20.8p",
+    "divergence_badge": "수급 괴리 · 개미 과열 +28.9p",
     "divergence_kind": "retail_overheated",
-    "extreme_badge": null,
-    "extreme_kind": "normal",
-    "intraday_gap": 10.2,
-    "intraday_gap_text": "+10.2p",
-    "is_extreme": false
+    "extreme_badge": "극단 구간 · 극단적 탐욕",
+    "extreme_kind": "extreme_greed",
+    "intraday_gap": 18.3,
+    "intraday_gap_text": "+18.3p",
+    "is_extreme": true
   },
-  "grade": "탐욕",
-  "grade_level": 3,
+  "grade": "극단적 탐욕",
+  "grade_level": 4,
   "hangang": {
     "available": true,
     "badge_label": "한강수온 4.3°C · 냉수 경보",
@@ -51,12 +51,12 @@
   },
   "hybrid_grade": "탐욕",
   "hybrid_score": 60.2,
-  "meme_caption": "월가보다 뜨거운 개미 심리 · 수급 온도차 주의",
+  "meme_caption": "전원 환호 모드 · 극단 과열 경고등 점등",
   "realtime": true,
-  "realtime_time": "2026-12-27 12:00:12",
+  "realtime_time": "2026-12-27 12:30:12",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 75.1,
-  "updated_at": "2026-12-27T12:30:03+09:00",
+  "score": 83.2,
+  "updated_at": "2026-12-27T12:35:04+09:00",
   "watermark": "gongtam.com"
 }

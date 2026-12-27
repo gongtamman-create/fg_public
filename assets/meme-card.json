@@ -3,10 +3,10 @@
   "daily_score": 64.9,
   "date": "2026-12-27",
   "deltas": {
-    "delta_1h": 10.3,
-    "delta_1h_text": "+10.3p",
-    "delta_24h": 44.7,
-    "delta_24h_text": "+44.7p",
+    "delta_1h": 0.1,
+    "delta_1h_text": "+0.1p",
+    "delta_24h": 47.5,
+    "delta_24h_text": "+47.5p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 31.1,
-    "cnn_gap_text": "+31.1p",
+    "cnn_gap": 29.0,
+    "cnn_gap_text": "+29.0p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 괴리 · 개미 과열 +31.1p",
+    "divergence_badge": "수급 괴리 · 개미 과열 +29.0p",
     "divergence_kind": "retail_overheated",
     "extreme_badge": "극단 구간 · 극단적 탐욕",
     "extreme_kind": "extreme_greed",
-    "intraday_gap": 20.5,
-    "intraday_gap_text": "+20.5p",
+    "intraday_gap": 18.4,
+    "intraday_gap_text": "+18.4p",
     "is_extreme": true
   },
   "grade": "극단적 탐욕",
@@ -53,10 +53,10 @@
   "hybrid_score": 60.2,
   "meme_caption": "전원 환호 모드 · 극단 과열 경고등 점등",
   "realtime": true,
-  "realtime_time": "2026-12-27 13:00:12",
+  "realtime_time": "2026-12-27 13:30:09",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 85.4,
-  "updated_at": "2026-12-27T13:30:02+09:00",
+  "score": 83.3,
+  "updated_at": "2026-12-27T13:35:03+09:00",
   "watermark": "gongtam.com"
 }

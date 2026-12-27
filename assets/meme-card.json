@@ -1,12 +1,12 @@
 {
-  "daily_grade": "중립",
-  "daily_score": 51.6,
-  "date": "2026-12-26",
+  "daily_grade": "탐욕",
+  "daily_score": 64.9,
+  "date": "2026-12-27",
   "deltas": {
-    "delta_1h": -4.2,
-    "delta_1h_text": "-4.2p",
-    "delta_24h": -10.7,
-    "delta_24h_text": "-10.7p",
+    "delta_1h": 3.3,
+    "delta_1h_text": "+3.3p",
+    "delta_24h": 7.2,
+    "delta_24h_text": "+7.2p",
     "stale": false
   },
   "dimensions": {
@@ -15,33 +15,33 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 1.0,
-    "cnn_gap_text": "+1.0p",
+    "cnn_gap": 17.2,
+    "cnn_gap_text": "+17.2p",
     "cnn_grade": "중립",
     "cnn_score": 54.3,
-    "divergence_badge": "수급 동조 · 월가 차 +1.0p",
-    "divergence_kind": "aligned",
+    "divergence_badge": "수급 괴리 · 개미 과열 +17.2p",
+    "divergence_kind": "retail_overheated",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": 3.7,
-    "intraday_gap_text": "+3.7p",
+    "intraday_gap": 6.6,
+    "intraday_gap_text": "+6.6p",
     "is_extreme": false
   },
-  "grade": "중립",
-  "grade_level": 2,
+  "grade": "탐욕",
+  "grade_level": 3,
   "hangang": {
     "available": true,
-    "badge_label": "한강수온 4.7°C · 냉수 경보",
-    "display_text": "4.7°C",
-    "measured_time": "05:00",
+    "badge_label": "한강수온 4.3°C · 냉수 경보",
+    "display_text": "4.3°C",
+    "measured_time": "11:00",
     "station": "선유",
-    "temp_c": 4.7,
+    "temp_c": 4.3,
     "tier": "cool",
     "tier_label": "냉수 경보"
   },
   "human_indicator": {
     "activity_hot": false,
-    "activity_index": 38,
+    "activity_index": 61,
     "available": true,
     "short_tickers": [
       "SOXX"
@@ -49,14 +49,14 @@
     "strength_score": 51,
     "top_short_ticker": "SOXX"
   },
-  "hybrid_grade": "중립",
-  "hybrid_score": 48.7,
-  "meme_caption": "방향 탐색 구간 · 개미 심리 중립 관망세",
+  "hybrid_grade": "탐욕",
+  "hybrid_score": 60.2,
+  "meme_caption": "월가보다 뜨거운 개미 심리 · 수급 온도차 주의",
   "realtime": true,
-  "realtime_time": "2026-12-27 05:00:10",
+  "realtime_time": "2026-12-27 11:30:53",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 55.3,
-  "updated_at": "2026-12-27T05:30:04+09:00",
+  "score": 71.5,
+  "updated_at": "2026-12-27T11:40:03+09:00",
   "watermark": "gongtam.com"
 }

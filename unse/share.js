@@ -409,12 +409,12 @@ export function formatFortuneCardShareText(meta, url = UNSE_SHARE_URL) {
 export async function copyTextWithFallback(text) {
   const value = typeof text === 'string' ? text : '';
   if (!value) return false;
-  if (typeof globalThis.navigator?.clipboard?.writeText === 'function') {
-    try {
+  try {
+    if (typeof globalThis.navigator?.clipboard?.writeText === 'function') {
       await globalThis.navigator.clipboard.writeText(value);
       return true;
-    } catch { /* 아래 폴백 시도 */ }
-  }
+    }
+  } catch { /* 아래 폴백 시도 */ }
   const doc = globalThis.document;
   if (typeof doc?.createElement === 'function'
     && typeof doc?.execCommand === 'function'

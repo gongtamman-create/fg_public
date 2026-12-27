@@ -1,4 +1,4 @@
-import { lichunDate } from './astro.js?v=f04bf7c5';
+import { lichunDate } from './astro.js?v=de91c1c6';
 
 /**
  * 별자리(12) · 띠(12) 판별과 오행/원소 → 섹터 성향 매핑.

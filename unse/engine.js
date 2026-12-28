@@ -22,11 +22,11 @@
 import {
   sectorAffinity, SECTOR_KO, ELEMENT_KO, CHINESE,
   getWesternZodiac, getChineseZodiac,
-} from './zodiac.js?v=de91c1c6';
-import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=de91c1c6';
-import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=de91c1c6';
-import { castHexagram } from './iching.js?v=de91c1c6';
-import { stockCompatibility, compatLine } from './compat.js?v=de91c1c6';
+} from './zodiac.js?v=d41ee0c5';
+import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=d41ee0c5';
+import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=d41ee0c5';
+import { castHexagram } from './iching.js?v=d41ee0c5';
+import { stockCompatibility, compatLine } from './compat.js?v=d41ee0c5';
 
 /* ── 날짜 (KST 달력 · 시세 기준일 나이) ─────────────────────── */
 
@@ -223,15 +223,15 @@ function tickerOmen(row, rng, used = new Set()) {
   if (Number.isFinite(row.pct_from_high52) && row.pct_from_high52 > -3) {
     lines.push(
       '52주 중 가장 높은 자리 근처에 서 있습니다.',
-      '지난 1년을 통틀어 가장 높은 곳에 올라와 있습니다.',
-      '일 년치 발자국 중 가장 높은 지점에 서 있습니다.'
+      '주가가 지난 1년의 고점 부근에 있습니다.',
+      '52주 최고가 근처에서 장을 마쳤습니다.'
     );
   }
   if (Number.isFinite(row.pct_from_low52) && row.pct_from_low52 < 5) {
     lines.push(
       '52주 중 가장 낮은 자리 근처에 머물러 있습니다.',
-      '지난 1년을 통틀어 가장 낮은 곳에 내려와 있습니다.',
-      '일 년치 발자국 중 가장 깊은 지점에 머물러 있습니다.'
+      '주가가 지난 1년의 저점 부근에 있습니다.',
+      '52주 최저가 근처에서 장을 마쳤습니다.'
     );
   }
 

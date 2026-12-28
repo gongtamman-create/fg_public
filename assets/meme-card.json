@@ -15,11 +15,11 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 3.4,
-    "cnn_gap_text": "+3.4p",
+    "cnn_gap": 3.6,
+    "cnn_gap_text": "+3.6p",
     "cnn_grade": "중립",
-    "cnn_score": 51.1,
-    "divergence_badge": "수급 동조 · 월가 차 +3.4p",
+    "cnn_score": 50.9,
+    "divergence_badge": "수급 동조 · 월가 차 +3.6p",
     "divergence_kind": "aligned",
     "extreme_badge": null,
     "extreme_kind": "normal",
@@ -57,6 +57,6 @@
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 54.5,
-  "updated_at": "2026-12-29T00:20:05+09:00",
+  "updated_at": "2026-12-29T00:25:05+09:00",
   "watermark": "gongtam.com"
 }

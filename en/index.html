@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gongtam Index — Korean Retail Investor Fear &amp; Greed Index</title>
+<meta name="description" content="How fearful or greedy are Korean retail investors today? A 0 to 100 score built from what they write online, refreshed every 30 minutes and compared with CNN's index.">
+<link rel="canonical" href="https://gongtam.com/en/">
+<link rel="alternate" hreflang="ko" href="https://gongtam.com/">
+<link rel="alternate" hreflang="en" href="https://gongtam.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://gongtam.com/en/">
+<meta property="og:title" content="Gongtam Index — Korean Retail Investor Fear &amp; Greed Index">
+<meta property="og:description" content="How fearful or greedy are Korean retail investors today? A 0 to 100 score built from what they write online, refreshed every 30 minutes and compared with CNN's index.">
+<meta property="og:image" content="https://gongtam.com/assets/og-en.png">
+<meta property="og:url" content="https://gongtam.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gongtam Index — Korean Retail Investor Fear & Greed Index","description":"How fearful or greedy are Korean retail investors today? A 0 to 100 score built from what they write online, refreshed every 30 minutes and compared with CNN's index.","url":"https://gongtam.com/en/","inLanguage":"en","isPartOf":{"@type":"WebSite","url":"https://gongtam.com/","name":"Gongtam Index"}}</script>
+</head>
+<body class="en home">
+
+<header class="header">
+  <h1 class="logo">Gongtam Index</h1>
+  <nav class="site-nav" aria-label="Site menu">
+    <a href="/en/" aria-current="page">Today</a>
+    <a href="/en/guide">How to read it</a>
+    <a href="/en/levels">The five levels</a>
+    <a href="/en/faq">FAQ</a>
+    <a href="/en/about">About</a>
+  </nav>
+  <a class="lang-link" href="/?lang=ko" hreflang="ko" lang="ko" data-lang="ko">한국어</a>
+</header>
+
+<div class="layout">
+  <p class="en-intro">This index turns what Korean individual investors write online into one number: <strong>0 is extreme fear, 100 is extreme greed.</strong></p>
+
+  <section class="hero-cockpit" aria-label="Today's fear and greed score">
+    <div class="hero-gauge-col">
+      <div class="hero-eyebrow-row">
+        <span class="hero-eyebrow" id="en-kind">Live score</span>
+        <p class="gauge-date" id="en-asof">Loading</p>
+      </div>
+      <div class="gauge-container">
+        <svg viewBox="0 0 280 170" class="gauge-svg" role="img" aria-label="Fear and greed gauge">
+          <defs>
+            <linearGradient id="gaugeBg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:var(--red)"/>
+              <stop offset="25%" style="stop-color:var(--orange)"/>
+              <stop offset="50%" style="stop-color:var(--yellow)"/>
+              <stop offset="75%" style="stop-color:var(--green)"/>
+              <stop offset="100%" style="stop-color:var(--green-dark)"/>
+            </linearGradient>
+          </defs>
+          <path id="gauge-arc" d="M 20.13 160.65 A 120 120 0 1 1 259.87 160.65" fill="none" stroke="url(#gaugeBg)" stroke-width="16" stroke-linecap="round"/>
+          <circle id="gauge-needle" cx="-100" cy="-100" r="8"/>
+          <circle id="gauge-needle-inner" cx="-100" cy="-100" r="4"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-score mono" id="gauge-score">–</div>
+          <div class="gauge-grade" id="gauge-grade">Loading</div>
+        </div>
+        <div class="gauge-scale" aria-hidden="true"><span>0 Fear</span><span>50 Neutral</span><span>100 Greed</span></div>
+      </div>
+      <div class="score-pills">
+        <div class="pill"><span class="pill-label">Daily (7 a.m.)</span><span class="pill-value mono" id="en-daily">–</span></div>
+        <div class="pill-divider"></div>
+        <div class="pill"><span class="pill-label">With AI</span><span class="pill-value mono" id="en-hybrid">–</span></div>
+        <div class="pill-divider"></div>
+        <div class="pill"><span class="pill-label">Live vs daily</span><span class="pill-value mono" id="en-gap">–</span></div>
+      </div>
+    </div>
+
+    <div class="hero-intel-col">
+      <section class="home-summary" aria-label="Daily summary">
+        <div class="home-summary-head"><h2 class="home-summary-title">Latest daily score</h2></div>
+        <p id="en-summary">The latest numbers are loading.</p>
+        <p class="home-summary-note">The live score covers the most recent posts. The daily score is fixed once a day at 7 a.m. Korea time.</p>
+      </section>
+      <div class="delta-strip">
+        <div class="delta-row">
+          <span class="delta-item"><span class="delta-label">Last hour</span><strong class="delta-val mono" id="en-1h">–</strong></span>
+          <span class="delta-sep"></span>
+          <span class="delta-item"><span class="delta-label">Last 24 hours</span><strong class="delta-val mono" id="en-24h">–</strong></span>
+        </div>
+      </div>
+      <div class="hero-kpi-grid">
+        <section class="stats-row en-stats" aria-label="US market">
+          <div class="stat-card"><span class="stat-label">Nasdaq Composite</span><span class="stat-value mono" id="en-nasdaq">–</span><span class="stat-sub mono" id="en-nasdaq-pct"></span></div>
+        </section>
+        <section class="vs-strip" aria-label="Korean retail investors compared with CNN's index">
+          <div class="vs-row">
+            <div class="vs-col"><span class="vs-label">Gongtam</span><span class="vs-score mono" id="en-our">–</span><span class="vs-grade" id="en-our-grade"></span></div>
+            <div class="vs-mid"><span class="vs-label">Gap</span><span class="vs-gap mono" id="en-vs-gap">–</span><p class="vs-note" id="en-vs-note"></p></div>
+            <div class="vs-col"><span class="vs-label">CNN (US)</span><span class="vs-score mono" id="en-cnn">–</span><span class="vs-grade" id="en-cnn-grade"></span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <main class="bento-main">
+    <section class="card span-8">
+      <div class="chart-header">
+        <div>
+          <h2 class="section-title">Daily score over time</h2>
+          <div class="chart-legend">
+            <span><i class="leg-line" style="background:var(--blue);"></i>Daily score</span>
+            <span><i class="leg-line leg-dash" style="color:var(--orange);"></i>With AI</span>
+          </div>
+        </div>
+        <div class="chart-tabs" role="group" aria-label="Period">
+          <button type="button" class="chart-tab active" data-days="30" aria-pressed="true">30 days</button>
+          <button type="button" class="chart-tab" data-days="60" aria-pressed="false">60 days</button>
+          <button type="button" class="chart-tab" data-days="90" aria-pressed="false">90 days</button>
+        </div>
+      </div>
+      <svg id="en-trend" class="en-trend" viewBox="0 0 720 260" role="img" aria-label="Line chart of the daily score"></svg>
+      <p class="en-point" id="en-point" aria-live="off"></p>
+    </section>
+
+    <section class="card span-4">
+      <h2 class="section-title">Latest 10 daily scores</h2>
+      <table class="recent-days">
+        <caption>Fixed at 7 a.m. Korea time</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Level</th><th scope="col">Change</th></tr></thead>
+        <tbody id="en-days"></tbody>
+      </table>
+    </section>
+
+    <section class="card span-6">
+      <h2 class="section-title">What this index measures</h2>
+      <p class="en-text">In Korea, small individual investors are nicknamed “ants”. Many of them talk about the market on online message boards. We count words of fear and words of greed in the titles of those posts and compare the share with the past average.</p>
+      <p class="en-text">Around 50 means a normal day. Lower means more fear than usual, higher means more excitement than usual. “Gongtam” is short for <em>gongpo</em> (fear) and <em>tamyok</em> (greed).</p>
+      <p class="more-link"><a href="/en/about">How the score is made →</a></p>
+    </section>
+
+    <section class="card span-6">
+      <h2 class="section-title">Why it differs from CNN's index</h2>
+      <p class="en-text">CNN's Fear &amp; Greed Index is built from US market data such as stock prices, options trading and how sharply prices swing. This one is built from what people write. When the two are far apart, Korean retail investors feel something the market data does not show, or the other way around.</p>
+      <p class="en-text">Neither number tells you when to buy or sell.</p>
+      <p class="more-link"><a href="/en/guide">How to read the numbers →</a></p>
+    </section>
+
+    <section class="card span-12">
+      <h2 class="section-title">The five levels</h2>
+      <ul class="en-levels">
+        <li><span class="cal-dot" style="background:var(--red);"></span><b>0 to 20</b> Extreme Fear</li>
+        <li><span class="cal-dot" style="background:var(--orange);"></span><b>above 20 to 40</b> Fear</li>
+        <li><span class="cal-dot" style="background:var(--yellow);"></span><b>above 40 to 60</b> Neutral</li>
+        <li><span class="cal-dot" style="background:var(--green);"></span><b>above 60 to 80</b> Greed</li>
+        <li><span class="cal-dot" style="background:var(--green-dark);"></span><b>above 80</b> Extreme Greed</li>
+      </ul>
+      <p class="more-link"><a href="/en/levels">What people say at each level →</a></p>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <p class="footer-disc">For reference only. Not investment advice. Past results do not guarantee future results.</p>
+  <p class="footer-links"><a href="/en/">Today</a> · <a href="/en/guide">How to read it</a> · <a href="/en/levels">The five levels</a> · <a href="/en/faq">FAQ</a> · <a href="/en/about">About</a> · <a href="/en/privacy">Privacy Policy</a> · <a href="/en/disclaimer">Disclaimer</a></p>
+  <p class="footer-links"><a href="https://redalert.red/en" rel="noopener">Global risk monitor (redalert.red)</a></p>
+  <p class="footer-copy">&copy; 2026 Gongtam Index · gongtam.com</p>
+</footer>
+<script src="/assets/lang.js" defer></script>
+<script src="/assets/en-home.js" defer></script>
+<script src="/assets/beacon.js" defer></script>
+</body>
+</html>

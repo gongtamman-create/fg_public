@@ -3,7 +3,7 @@
 > Public read-only market sentiment index measuring Korean retail investor fear and greed on a 0 (Extreme Fear) to 100 (Extreme Greed) scale. Informational observation only; not investment, financial, or trading advice.
 
 - Canonical Site: https://gongtam.com/
-- Primary Language: Korean (ko)
+- Languages: Korean (ko) at the root, English (en) under /en/
 - Last Updated (KST): 2026-12-28
 - Update Cadence: Real-time sentiment every 30 minutes; daily index finalized at 07:00 KST.
 
@@ -34,6 +34,15 @@
 - [About & Contact (/about)](https://gongtam.com/about): Editorial overview and public data policy.
 - [Privacy Policy (/privacy)](https://gongtam.com/privacy): Privacy notice and local browser storage disclosure.
 - [Disclaimer (/disclaimer)](https://gongtam.com/disclaimer): Informational observation and entertainment notice; not investment advice.
+
+## English Pages
+- [Gongtam Index — Korean Retail Investor Fear & Greed Index](https://gongtam.com/en/): How fearful or greedy are Korean retail investors today? A 0 to 100 score built from what they write online, refreshed every 30 minutes and compared with CNN's index.
+- [How to Read the Fear & Greed Score — Gongtam Index](https://gongtam.com/en/guide): A walk through the Gongtam home page: the live score, the daily score, the score with AI, the gap with CNN's index, and three habits for reading them well.
+- [What Each Score Means: Five Levels from 0 to 100 — Gongtam Index](https://gongtam.com/en/levels): Extreme Fear, Fear, Neutral, Greed and Extreme Greed: what Korean retail investors tend to say at each level, and how often each one appears.
+- [Frequently Asked Questions — Gongtam Index](https://gongtam.com/en/faq): What the Gongtam Index measures, how it differs from CNN's Fear & Greed Index, when it updates, and why it is not a signal to buy or sell.
+- [About and Contact — Gongtam Index](https://gongtam.com/en/about): Who runs the Gongtam Index, where the data comes from, how the score is calculated, which dates are missing, and how to report an error.
+- [Privacy Policy — Gongtam Index](https://gongtam.com/en/privacy): What information gongtam.com handles, how long it is kept, which cookies may be used, and how to make a request.
+- [Disclaimer — Gongtam Index](https://gongtam.com/en/disclaimer): The scores and charts on gongtam.com are for reference only. They are not investment advice.
 
 ## Weekly Summaries
 - [2026-12-08 Weekly Summary](https://gongtam.com/w/2026-12-08/)

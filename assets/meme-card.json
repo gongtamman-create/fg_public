@@ -3,10 +3,10 @@
   "daily_score": 74.2,
   "date": "2026-12-29",
   "deltas": {
-    "delta_1h": 4.2,
-    "delta_1h_text": "+4.2p",
-    "delta_24h": -40.2,
-    "delta_24h_text": "-40.2p",
+    "delta_1h": 8.0,
+    "delta_1h_text": "+8.0p",
+    "delta_24h": -37.6,
+    "delta_24h_text": "-37.6p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": -14.4,
-    "cnn_gap_text": "-14.4p",
+    "cnn_gap": -10.3,
+    "cnn_gap_text": "-10.3p",
     "cnn_grade": "중립",
     "cnn_score": 48.9,
-    "divergence_badge": "수급 괴리 · 장중 냉각 -39.7p",
+    "divergence_badge": "수급 괴리 · 장중 냉각 -35.6p",
     "divergence_kind": "intraday_cool",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": -39.7,
-    "intraday_gap_text": "-39.7p",
+    "intraday_gap": -35.6,
+    "intraday_gap_text": "-35.6p",
     "is_extreme": false
   },
   "grade": "공포",
@@ -53,10 +53,10 @@
   "hybrid_score": 73.9,
   "meme_caption": "심리 위축 구간 · 개미 눈치 게임 진행 중",
   "realtime": true,
-  "realtime_time": "2026-12-30 05:30:11",
+  "realtime_time": "2026-12-30 06:00:10",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 34.5,
-  "updated_at": "2026-12-30T06:00:04+09:00",
+  "score": 38.6,
+  "updated_at": "2026-12-30T06:05:02+09:00",
   "watermark": "gongtam.com"
 }

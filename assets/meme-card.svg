@@ -37,11 +37,11 @@
 <!-- 1h / 24h Delta & Sub-Score Pills -->
 <rect x="84" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="230" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">1시간 변화</text>
-<text x="230" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">-5.3p</text>
+<text x="230" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">--</text>
 
 <rect x="394" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="540" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">24시간 변화</text>
-<text x="540" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">+30.3p</text>
+<text x="540" y="606" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#1a1916">--</text>
 
 <rect x="704" y="544" width="292" height="76" rx="10" fill="#f3f1ec" stroke="#dcd8cf" stroke-width="1.5"/>
 <text x="850" y="572" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="600" fill="#66615a">보조 지수</text>

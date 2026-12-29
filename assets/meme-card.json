@@ -1,12 +1,12 @@
 {
-  "daily_grade": "탐욕",
-  "daily_score": 74.2,
-  "date": "2026-12-29",
+  "daily_grade": "공포",
+  "daily_score": 38.1,
+  "date": "2026-12-30",
   "deltas": {
-    "delta_1h": 6.6,
-    "delta_1h_text": "+6.6p",
-    "delta_24h": -37.5,
-    "delta_24h_text": "-37.5p",
+    "delta_1h": 3.4,
+    "delta_1h_text": "+3.4p",
+    "delta_24h": -36.8,
+    "delta_24h_text": "-36.8p",
     "stale": false
   },
   "dimensions": {
@@ -15,16 +15,16 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": -8.1,
-    "cnn_gap_text": "-8.1p",
+    "cnn_gap": -7.2,
+    "cnn_gap_text": "-7.2p",
     "cnn_grade": "중립",
     "cnn_score": 49.2,
-    "divergence_badge": "수급 괴리 · 장중 냉각 -33.1p",
-    "divergence_kind": "intraday_cool",
+    "divergence_badge": "수급 동조 · 월가 차 -7.2p",
+    "divergence_kind": "aligned",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": -33.1,
-    "intraday_gap_text": "-33.1p",
+    "intraday_gap": 3.9,
+    "intraday_gap_text": "+3.9p",
     "is_extreme": false
   },
   "grade": "중립",
@@ -41,7 +41,7 @@
   },
   "human_indicator": {
     "activity_hot": false,
-    "activity_index": 50,
+    "activity_index": 48,
     "available": true,
     "short_tickers": [
       "NVDA"
@@ -49,14 +49,14 @@
     "strength_score": 45,
     "top_short_ticker": "NVDA"
   },
-  "hybrid_grade": "탐욕",
-  "hybrid_score": 73.9,
+  "hybrid_grade": null,
+  "hybrid_score": null,
   "meme_caption": "방향 탐색 구간 · 개미 심리 중립 관망세",
   "realtime": true,
-  "realtime_time": "2026-12-30 06:30:10",
+  "realtime_time": "2026-12-30 07:00:10",
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 41.1,
-  "updated_at": "2026-12-30T07:00:02+09:00",
+  "score": 42.0,
+  "updated_at": "2026-12-30T07:05:03+09:00",
   "watermark": "gongtam.com"
 }

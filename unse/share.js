@@ -454,13 +454,13 @@ export async function shareTextWithFallback({
     ? (fullText.replace(new RegExp(`(?:\\s*\\n)?${escapedUrl}$`), '').trim() || fullText)
     : fullText;
 
-  if (typeof globalThis.navigator?.share === 'function') {
-    try {
+  try {
+    if (typeof globalThis.navigator?.share === 'function') {
       await globalThis.navigator.share({ title, text: shareBody, url: cleanUrl });
       return { ok: true, method: 'share', aborted: false };
-    } catch (e) {
-      if (e?.name === 'AbortError') return { ok: false, method: 'share', aborted: true };
     }
+  } catch (e) {
+    if (e?.name === 'AbortError') return { ok: false, method: 'share', aborted: true };
   }
 
   const clipPayload = fullText.includes(cleanUrl) ? fullText : `${fullText}\n${cleanUrl}`;

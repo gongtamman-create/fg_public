@@ -96,7 +96,7 @@
 
   <!-- Separated Last Market Close Date Strip -->
   <rect x="96" y="770" width="888" height="48" rx="12" fill="#f6f7f9" stroke="#e9ecf1" stroke-width="1.5"/>
-  <text x="116" y="801" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="700" fill="#2f3545">마지막 장 마감 · KR 2026-12-28 · US 2026-12-28</text>
+  <text x="116" y="801" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="700" fill="#2f3545">마지막 장 마감 · KR 2026-12-29 · US 2026-12-28</text>
   <text x="964" y="801" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="17" font-weight="700" fill="#5f6878">운세 날짜와 별도 기준</text>
 
   <!-- Section 3: Lucky Sector & Lucky Color Motif Grid -->

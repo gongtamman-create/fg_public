@@ -22,11 +22,11 @@
 import {
   sectorAffinity, SECTOR_KO, ELEMENT_KO, CHINESE,
   getWesternZodiac, getChineseZodiac,
-} from './zodiac.js?v=cd6e493c';
-import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=cd6e493c';
-import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=cd6e493c';
-import { castHexagram } from './iching.js?v=cd6e493c';
-import { stockCompatibility, compatLine } from './compat.js?v=cd6e493c';
+} from './zodiac.js?v=ad048597';
+import { dayGanji, jiRelation, tenGod, RELATION_TEXT, RELATION_VERDICT, GAN, JI } from './saju.js?v=ad048597';
+import { sunAspect, ASPECT_TEXT, ASPECT_VERDICT, SIGN_KO, sunSign, TROPICAL_ORDER } from './astro.js?v=ad048597';
+import { castHexagram } from './iching.js?v=ad048597';
+import { stockCompatibility, compatLine } from './compat.js?v=ad048597';
 
 /* ── 날짜 (KST 달력 · 시세 기준일 나이) ─────────────────────── */
 
@@ -253,9 +253,9 @@ function tickerOmen(row, rng, used = new Set()) {
 
   if (Number.isFinite(row.vol_ratio) && row.vol_ratio > 1.8) {
     lines.push(
-      '평소보다 많은 사람이 오가며 발길이 잦아졌습니다.',
-      '유난히 북적이는 자리입니다. 시선이 몰려 있습니다.',
-      '평소와 달리 오가는 손길이 부쩍 늘었습니다.'
+      '최근 며칠간의 평균 거래량이 더 긴 기간의 평균을 웃돌았습니다.',
+      '최근 며칠 동안의 평균 거래량은 더 긴 기간의 평균보다 많았습니다.',
+      '더 긴 기간의 평균과 견줘 보면 최근 며칠간의 평균 거래량이 더 많았습니다.'
     );
   }
 
@@ -263,15 +263,15 @@ function tickerOmen(row, rng, used = new Set()) {
   if (Number.isFinite(row.chg1d)) {
     if (row.chg1d >= 3) {
       lines = [
-        '오늘 하루 성큼 발을 내디뎠습니다.',
+        '마지막 장에서 큰 폭으로 올라 기세가 뜨겁습니다.',
         '하루 사이 기운이 눈에 띄게 솟았습니다.',
-        '오늘만큼은 발걸음이 가벼웠습니다.'
+        '마지막 장에서 힘차게 치솟아 흐름이 밝습니다.'
       ];
     } else if (row.chg1d <= -3) {
       lines = [
-        '오늘 하루 부쩍 몸을 낮췄습니다.',
+        '마지막 장에서 큰 폭으로 내려 숨을 고르고 있습니다.',
         '하루 사이 기운이 눈에 띄게 꺾였습니다.',
-        '오늘은 유난히 발걸음이 무거웠습니다.'
+        '마지막 장에서 깊게 밀려 기운을 가다듬고 있습니다.'
       ];
     }
   }

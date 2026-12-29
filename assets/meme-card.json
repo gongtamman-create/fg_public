@@ -15,10 +15,10 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": 5.8,
-    "cnn_gap_text": "+5.8p",
+    "cnn_gap": 5.7,
+    "cnn_gap_text": "+5.7p",
     "cnn_grade": "중립",
-    "cnn_score": 52.0,
+    "cnn_score": 52.1,
     "divergence_badge": "수급 괴리 · 장중 냉각 -16.4p",
     "divergence_kind": "intraday_cool",
     "extreme_badge": null,
@@ -31,11 +31,11 @@
   "grade_level": 2,
   "hangang": {
     "available": true,
-    "badge_label": "한강수온 4.9°C · 냉수 경보",
-    "display_text": "4.9°C",
-    "measured_time": "23:00",
+    "badge_label": "한강수온 4.6°C · 냉수 경보",
+    "display_text": "4.6°C",
+    "measured_time": "24:00",
     "station": "선유",
-    "temp_c": 4.9,
+    "temp_c": 4.6,
     "tier": "cool",
     "tier_label": "냉수 경보"
   },
@@ -57,6 +57,6 @@
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 57.8,
-  "updated_at": "2026-12-30T00:05:05+09:00",
+  "updated_at": "2026-12-30T00:10:03+09:00",
   "watermark": "gongtam.com"
 }

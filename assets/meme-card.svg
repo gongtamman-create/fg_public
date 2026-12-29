@@ -64,8 +64,8 @@
 <text x="584" y="828" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="800" fill="#1a1916">수급 괴리</text>
 <rect x="834" y="798" width="162" height="40" rx="20" fill="#1a1916"/>
 <text x="915" y="825" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#ffffff">장중 냉각</text>
-<text x="584" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#1a1916">+7.8p</text>
-<text x="584" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">개미 61.2 vs CNN 53.4 (중립)</text>
+<text x="584" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#1a1916">+10.5p</text>
+<text x="584" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">개미 61.2 vs CNN 50.7 (중립)</text>
 
 <!-- Tile 3: Human Indicator / Crowd Positioning -->
 <rect x="56" y="1022" width="968" height="174" rx="14" fill="#faf9f6" stroke="#dcd8cf" stroke-width="2"/>

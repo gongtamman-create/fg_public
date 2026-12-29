@@ -46,7 +46,7 @@
     "short_tickers": [
       "NVDA"
     ],
-    "strength_score": 38,
+    "strength_score": 45,
     "top_short_ticker": "NVDA"
   },
   "hybrid_grade": "탐욕",
@@ -57,6 +57,6 @@
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 41.1,
-  "updated_at": "2026-12-30T06:35:02+09:00",
+  "updated_at": "2026-12-30T06:40:03+09:00",
   "watermark": "gongtam.com"
 }

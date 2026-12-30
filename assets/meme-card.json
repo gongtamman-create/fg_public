@@ -49,14 +49,14 @@
     "strength_score": 45,
     "top_short_ticker": "NVDA"
   },
-  "hybrid_grade": null,
-  "hybrid_score": null,
+  "hybrid_grade": "공포",
+  "hybrid_score": 34.1,
   "meme_caption": "방향 탐색 구간 · 개미 심리 중립 관망세",
   "realtime": true,
   "realtime_time": "2026-12-30 08:30:10",
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 42.7,
-  "updated_at": "2026-12-30T09:50:05+09:00",
+  "updated_at": "2026-12-30T09:55:04+09:00",
   "watermark": "gongtam.com"
 }

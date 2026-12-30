@@ -3,11 +3,11 @@
   "daily_score": 38.1,
   "date": "2026-12-30",
   "deltas": {
-    "delta_1h": 1.8,
-    "delta_1h_text": "+1.8p",
-    "delta_24h": -40.1,
-    "delta_24h_text": "-40.1p",
-    "stale": false
+    "delta_1h": null,
+    "delta_1h_text": "--",
+    "delta_24h": null,
+    "delta_24h_text": "--",
+    "stale": true
   },
   "dimensions": {
     "height": 1350,
@@ -15,20 +15,20 @@
   },
   "disclaimer": "본 카드는 시장 심리 관찰 참고용이며 투자 권유가 아닙니다.",
   "divergence": {
-    "cnn_gap": -6.5,
-    "cnn_gap_text": "-6.5p",
+    "cnn_gap": -11.1,
+    "cnn_gap_text": "-11.1p",
     "cnn_grade": "중립",
     "cnn_score": 49.2,
-    "divergence_badge": "수급 동조 · 월가 차 -6.5p",
+    "divergence_badge": "수급 동조 · 월가 차 -11.1p",
     "divergence_kind": "aligned",
     "extreme_badge": null,
     "extreme_kind": "normal",
-    "intraday_gap": 4.6,
-    "intraday_gap_text": "+4.6p",
+    "intraday_gap": 0.0,
+    "intraday_gap_text": "0.0p",
     "is_extreme": false
   },
-  "grade": "중립",
-  "grade_level": 2,
+  "grade": "공포",
+  "grade_level": 1,
   "hangang": {
     "available": true,
     "badge_label": "한강수온 4.3°C · 냉수 경보",
@@ -51,12 +51,12 @@
   },
   "hybrid_grade": "공포",
   "hybrid_score": 34.1,
-  "meme_caption": "방향 탐색 구간 · 개미 심리 중립 관망세",
-  "realtime": true,
-  "realtime_time": "2026-12-30 08:30:10",
+  "meme_caption": "심리 위축 구간 · 개미 눈치 게임 진행 중",
+  "realtime": false,
+  "realtime_time": null,
   "sanitizer_passed": true,
   "schema_version": 1,
-  "score": 42.7,
-  "updated_at": "2026-12-30T10:30:02+09:00",
+  "score": 38.1,
+  "updated_at": "2026-12-30T10:35:02+09:00",
   "watermark": "gongtam.com"
 }

@@ -17,7 +17,7 @@
 <rect x="84" y="184" width="420" height="48" rx="24" fill="#efece6"/>
 <text x="294" y="216" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1a1916">심리 국면 · 공포</text>
 <rect x="520" y="184" width="476" height="48" rx="24" fill="#efece6"/>
-<text x="758" y="216" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1a1916">수급 동조 · 월가 차 -6.6p</text>
+<text x="758" y="216" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1a1916">수급 동조 · 월가 차 -6.5p</text>
 
 <!-- 5-Zone Semicircular Gauge -->
   <path d="M 344.06 467.07 A 196.00 196.00 0 0 1 378.59 360.82" fill="none" stroke="#b8281f" stroke-width="34" stroke-linecap="butt" opacity="0.38"/>
@@ -64,8 +64,8 @@
 <text x="584" y="828" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="800" fill="#1a1916">수급 괴리</text>
 <rect x="834" y="798" width="162" height="40" rx="20" fill="#efece6"/>
 <text x="915" y="825" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#1a1916">수급 동조</text>
-<text x="584" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#1a1916">-6.6p</text>
-<text x="584" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">개미 38.1 vs CNN 44.7 (공포)</text>
+<text x="584" y="922" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="68" font-weight="800" fill="#1a1916">-6.5p</text>
+<text x="584" y="968" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="600" fill="#66615a">개미 38.1 vs CNN 44.6 (공포)</text>
 
 <!-- Tile 3: Human Indicator / Crowd Positioning -->
 <rect x="56" y="1022" width="968" height="174" rx="14" fill="#faf9f6" stroke="#dcd8cf" stroke-width="2"/>

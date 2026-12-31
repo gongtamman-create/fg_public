@@ -9,9 +9,9 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=455e53bb';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=455e53bb';
-import { SECTOR_KO } from './zodiac.js?v=455e53bb';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=7567322e';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=7567322e';
+import { SECTOR_KO } from './zodiac.js?v=7567322e';
 import {
   renderShareCard,
   exportSvgToPng,
@@ -20,7 +20,7 @@ import {
   formatFortuneCardShareText,
   copyTextWithFallback,
   shareTextWithFallback,
-} from './share.js?v=455e53bb';
+} from './share.js?v=7567322e';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -467,6 +467,8 @@ function renderFortune(f, { quiet = false } = {}) {
  * 티커 또는 회사 이름으로 종목을 찾는다.
  * 칩 이름이 정확히 맞으면 해당 티커를 먼저 보여 준다. 나머지는 티커·이름 완전 일치,
  * 티커·이름 시작 일치, 이름 포함 순으로 정렬한 뒤 개수를 제한한다.
+ * 위 결과가 없을 때만 검색어와 종목명에서 공백을 모두 빼고 이름의 완전·시작·포함
+ * 일치를 다시 찾는다. 칩과 티커는 다시 비교하지 않는다.
  * 이름 완전 일치를 따로 두지 않으면 'SK'·'GS'·'CJ' 같은 지주사가 같은 말로 시작하는
  * 계열사에 밀려 세 자리 밖으로 빠진다.
  */
@@ -503,6 +505,17 @@ function findTickers(query, limit = 3) {
     if (tk === q || nm === q) exact.push(t);
     else if (tk.startsWith(q) || nm.startsWith(q)) starts.push(t);
     else if (nm.includes(q)) contains.push(t);
+  }
+
+  if (promoted.length + exact.length + starts.length + contains.length === 0) {
+    const compactQuery = q.replace(/\s+/g, '');
+    if (!compactQuery) return [];
+    for (const t of TICKERS) {
+      const name = (t.name ?? '').toUpperCase().replace(/\s+/g, '');
+      if (name === compactQuery) exact.push(t);
+      else if (name.startsWith(compactQuery)) starts.push(t);
+      else if (name.includes(compactQuery)) contains.push(t);
+    }
   }
   return [...promoted, ...exact, ...starts, ...contains].slice(0, limit);
 }

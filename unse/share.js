@@ -269,12 +269,24 @@ export async function renderShareCard(fortune) {
   y += 44;
 
   // 인연 종목
-  g.fillStyle = C.gold;
-  g.font = f(24, 800);
-  g.fillText('오늘 인연이 닿은 종목', PAD, y);
-  y += 30;
+  const tickers = Array.isArray(fortune?.tickers)
+    ? fortune.tickers.filter((t) => t !== null && typeof t === 'object' && !Array.isArray(t))
+    : [];
+  if (tickers.length === 0) {
+    g.save();
+    g.fillStyle = C.muted;
+    g.font = f(30, 500);
+    g.textAlign = 'center';
+    g.fillText('표시할 인연 종목이 없습니다', W / 2, (y + H - PAD) / 2);
+    g.restore();
+  } else {
+    g.fillStyle = C.gold;
+    g.font = f(24, 800);
+    g.fillText('오늘 인연이 닿은 종목', PAD, y);
+    y += 30;
+  }
 
-  for (const t of fortune.tickers.slice(0, 3)) {
+  for (const t of tickers.slice(0, 3)) {
     roundRect(g, PAD, y, W - PAD * 2, 108, 18);
     g.fillStyle = C.card;
     g.fill();

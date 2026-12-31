@@ -9,9 +9,9 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=ad048597';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=ad048597';
-import { SECTOR_KO } from './zodiac.js?v=ad048597';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=455e53bb';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=455e53bb';
+import { SECTOR_KO } from './zodiac.js?v=455e53bb';
 import {
   renderShareCard,
   exportSvgToPng,
@@ -20,7 +20,7 @@ import {
   formatFortuneCardShareText,
   copyTextWithFallback,
   shareTextWithFallback,
-} from './share.js?v=ad048597';
+} from './share.js?v=455e53bb';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -465,8 +465,8 @@ function renderFortune(f, { quiet = false } = {}) {
 
 /**
  * 티커 또는 회사 이름으로 종목을 찾는다.
- * 티커 완전 일치, 이름 완전 일치를 가장 앞에 두고, 그다음 이름이 그 말로 시작하는 것,
- * 마지막으로 이름 어딘가에 들어 있는 것 순으로 최대 3개까지 돌려준다.
+ * 칩 이름이 정확히 맞으면 해당 티커를 먼저 보여 준다. 나머지는 티커·이름 완전 일치,
+ * 티커·이름 시작 일치, 이름 포함 순으로 정렬한 뒤 개수를 제한한다.
  * 이름 완전 일치를 따로 두지 않으면 'SK'·'GS'·'CJ' 같은 지주사가 같은 말로 시작하는
  * 계열사에 밀려 세 자리 밖으로 빠진다.
  */
@@ -474,18 +474,37 @@ function findTickers(query, limit = 3) {
   const q = String(query ?? '').trim().toUpperCase();
   if (!q || !Array.isArray(TICKERS)) return [];
 
+  let chipTicker;
+  for (const market of Object.values(MARKET_UI)) {
+    if (!Array.isArray(market?.chips)) continue;
+    const chip = market.chips.find(c =>
+      c && typeof c === 'object' &&
+      typeof c.label === 'string' && c.label.trim().toUpperCase() === q &&
+      typeof c.query === 'string' && c.query.trim()
+    );
+    if (chip) {
+      chipTicker = chip.query.trim().toUpperCase();
+      break;
+    }
+  }
+
+  const promoted = [];
   const exact = [];
   const starts = [];
   const contains = [];
 
   for (const t of TICKERS) {
     const tk = t.ticker.toUpperCase();
+    if (tk === chipTicker) {
+      if (!promoted.length) promoted.push(t);
+      continue;
+    }
     const nm = (t.name ?? '').toUpperCase();
     if (tk === q || nm === q) exact.push(t);
     else if (tk.startsWith(q) || nm.startsWith(q)) starts.push(t);
     else if (nm.includes(q)) contains.push(t);
   }
-  return [...exact, ...starts, ...contains].slice(0, limit);
+  return [...promoted, ...exact, ...starts, ...contains].slice(0, limit);
 }
 
 function closeSuggest() {

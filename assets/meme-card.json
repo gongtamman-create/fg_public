@@ -31,11 +31,11 @@
   "grade_level": 1,
   "hangang": {
     "available": true,
-    "badge_label": "한강수온 3.9°C · 냉수 경보",
-    "display_text": "3.9°C",
-    "measured_time": "11:00",
+    "badge_label": "한강수온 3.8°C · 냉수 경보",
+    "display_text": "3.8°C",
+    "measured_time": "12:00",
     "station": "선유",
-    "temp_c": 3.9,
+    "temp_c": 3.8,
     "tier": "cool",
     "tier_label": "냉수 경보"
   },
@@ -57,6 +57,6 @@
   "sanitizer_passed": true,
   "schema_version": 1,
   "score": 38.1,
-  "updated_at": "2027-01-01T12:05:06+09:00",
+  "updated_at": "2027-01-01T12:10:03+09:00",
   "watermark": "gongtam.com"
 }

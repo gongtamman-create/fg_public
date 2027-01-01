@@ -83,7 +83,7 @@
   <text x="292" y="627" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="500" fill="#5f6878">50일선 상회 35.7% · 평균 RSI 47.5 · VI…</text>
 
   <rect x="744" y="598" width="236" height="44" rx="22" fill="#eef0f4" stroke="#d6dbe3" stroke-width="1.5"/>
-  <text x="862" y="627" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#4f586b">중립 · 46.4점</text>
+  <text x="862" y="627" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#4f586b">중립 · 45.7점</text>
 
   <text x="100" y="664" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="21" font-weight="500" fill="#2f3545">한쪽으로 기울지 않은 균형의 날입니다. 시장이 숨을 고르며 다음을 기다립니다.</text>
 
@@ -92,7 +92,7 @@
   <text x="540" y="722" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">중립 50</text>
   <text x="980" y="722" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="16" font-weight="600" fill="#5f6878">탐욕 100</text>
   <rect x="100" y="734" width="880" height="12" rx="6" fill="url(#moodScale)" fill-opacity="0.88"/>
-  <circle cx="508.3" cy="740" r="10" fill="#4f586b" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="502.2" cy="740" r="10" fill="#4f586b" stroke="#ffffff" stroke-width="4"/>
 
   <!-- Separated Last Market Close Date Strip -->
   <rect x="96" y="770" width="888" height="48" rx="12" fill="#f6f7f9" stroke="#e9ecf1" stroke-width="1.5"/>

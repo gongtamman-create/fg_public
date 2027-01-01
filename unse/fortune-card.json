@@ -59,7 +59,7 @@
     "badge_label": "중립",
     "mood_summary": "한쪽으로 기울지 않은 균형의 날입니다. 시장이 숨을 고르며 다음을 기다립니다.",
     "observed_count": 1321,
-    "score": 46.4,
+    "score": 45.7,
     "snapshot_format": "fortune-data",
     "tone": "neutral"
   },
@@ -74,5 +74,5 @@
     "name_ko": "염소자리",
     "symbol": "♑"
   },
-  "svg_sha256": "cf6fb8a2ce122e04092d8098ce73d5c863b0962c7c6cbd1ae132a80bd49e0ba8"
+  "svg_sha256": "99b16c00a6d80965dc1c5d21ab5ad6cda1962937161c11c240092cdabb42972d"
 }

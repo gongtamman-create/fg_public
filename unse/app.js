@@ -9,9 +9,9 @@
  * 생년월일은 이 브라우저를 떠나지 않으며 localStorage 외에 남지 않는다.
  */
 
-import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=7567322e';
-import { stockCompatibility, compatLine, josa } from './compat.js?v=7567322e';
-import { SECTOR_KO } from './zodiac.js?v=7567322e';
+import { buildFortune, isoDay, kstDate, marketAge } from './engine.js?v=f1b27851';
+import { stockCompatibility, compatLine, josa } from './compat.js?v=f1b27851';
+import { SECTOR_KO } from './zodiac.js?v=f1b27851';
 import {
   renderShareCard,
   exportSvgToPng,
@@ -20,7 +20,7 @@ import {
   formatFortuneCardShareText,
   copyTextWithFallback,
   shareTextWithFallback,
-} from './share.js?v=7567322e';
+} from './share.js?v=f1b27851';
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = 'fortune.birth';
@@ -107,6 +107,15 @@ const fmtPrice = (v, market) => {
 
 const fmtPct = (v) =>
   Number.isFinite(v) ? `${v > 0 ? '+' : ''}${v.toFixed(2)}%` : '—';
+
+function formatRsi(rsi) {
+  if (typeof rsi !== 'number' || !Number.isFinite(rsi)) return '—';
+  const rounded = rsi.toFixed(1);
+  // src/engine.js tickerOmen의 판정 경계와 함께 고친다.
+  if (rsi < 70 && rounded === '70.0') return '69.9';
+  if (rsi > 30 && rounded === '30.0') return '30.1';
+  return rounded;
+}
 
 const signClass = (v) => (!Number.isFinite(v) ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
 
@@ -377,7 +386,7 @@ function tickerCard(t) {
       <div class="tk-meta">
         ${t.marketKo ? `<span class="tk-mkt">${escapeHTML(t.marketKo)}</span>` : ''}
         <span>${escapeHTML(t.sectorKo || '업종 미분류')}</span>
-        <span>RSI ${Number.isFinite(t.rsi14) ? t.rsi14.toFixed(0) : '—'}</span>
+        <span>RSI ${formatRsi(t.rsi14)}</span>
         <span>20일 ${fmtPct(t.ret_20d)}</span>
       </div>
     </li>`;

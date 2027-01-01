@@ -4,7 +4,7 @@
 
 - Canonical Site: https://gongtam.com/
 - Languages: Korean (ko) at the root, English (en) under /en/
-- Last Updated (KST): 2027-01-01
+- Last Updated (KST): 2027-01-02
 - Update Cadence: Real-time sentiment every 30 minutes; daily index finalized at 07:00 KST.
 
 ## Machine-Readable Data & Visual Cards (Read-Only, No Auth)

@@ -15,13 +15,16 @@
 <meta property="og:title" content="개미 생존 60초 — 실제 폭락장 60거래일 매매 터미널">
 <meta property="og:description" content="리먼·코로나·엔캐리·관세 쇼크 실제 차트 60거래일 압축 생존! 블라인드 실전 데일리 챌린지에서 존버 대비 초과수익을 겨루세요.">
 <meta property="og:image" content="https://gongtam.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="개미공탐지수 — 한국 개인 투자자 심리 온도계">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="개미 생존 60초 — 실전 차트 매매 터미널">
 <meta name="twitter:description" content="실제 2008~2026 국내외 시장 60일 차트와 공포·탐욕 지수 기반 매매 생존 게임.">
 <meta name="twitter:image" content="https://gongtam.com/assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e11'/%3E%3Cline x1='10' y1='6' x2='10' y2='26' stroke='%233182f6' stroke-width='2'/%3E%3Crect x='7' y='11' width='6' height='10' fill='%233182f6'/%3E%3Cline x1='22' y1='5' x2='22' y2='25' stroke='%23f04452' stroke-width='2'/%3E%3Crect x='19' y='9' width='6' height='11' fill='%23f04452'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"개미 생존 60초 (ANT SURVIVAL)","alternateName":"ANT SURVIVAL","description":"2008~2026 실제 국내외 시장 60일 차트와 공포·탐욕 지수 데이터를 60초로 압축해 시드 100만 원으로 생존하는 실전 트레이딩 시뮬레이션","url":"https://gongtam.com/game/","applicationCategory":"Game","genre":"Simulation","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
+<link rel="stylesheet" href="./style.css?v=17337985e0cfe10b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"개미 생존 60초 (ANT SURVIVAL)","alternateName":"ANT SURVIVAL","description":"2008~2026 실제 국내외 시장 60일 차트와 공포·탐욕 지수 데이터를 60초로 압축해 시드 100만 원으로 생존하는 실전 트레이딩 시뮬레이션","url":"https://gongtam.com/game/","image":"https://gongtam.com/assets/og-image.png","applicationCategory":"GameApplication","genre":"Simulation","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"개미공탐지수","url":"https://gongtam.com/"}}</script>
 </head>
 <body>
 <header class="site-head">
@@ -135,10 +138,9 @@
 <div class="overlay-meta" id="overlay-meta">
 <span>시드 <strong>₩1,000,000</strong></span>
 <span>기간 <strong>60거래일 (60초)</strong></span>
-<span id="overlay-best">기록 <strong>도전 대기</strong></span>
+<span id="overlay-best">기록 <strong>로딩 중</strong></span>
 </div>
 <p class="sim-notice">교육용 모의매매 시뮬레이터 · 실제 투자·수익 보장이 아닙니다</p>
-<noscript><p class="sim-notice">개미 생존 60초는 2008년 금융위기·2020년 코로나 급락·2024년 엔캐리 청산·국내외 변동성 국면 등 실제 과거 60거래일 차트를 바탕으로 현금·1배·3배·인버스 대응을 연습하는 교육용 모의매매 시뮬레이터입니다. 자바스크립트를 켜면 즉시 플레이할 수 있습니다.</p></noscript>
 <button type="button" class="cta-start" id="btn-start" disabled>주문 시작 · 60일</button>
 <button type="button" class="cta-start cta-retry" id="btn-retry-load" hidden>데이터 다시 불러오기</button>
 <p class="overlay-hint">단축키 <kbd>1</kbd> 관망 <kbd>2</kbd> 매수 1X <kbd>3</kbd> 3X 레버리지 <kbd>4</kbd> 인버스 숏 <kbd>Space</kbd> 시작/정지</p>
@@ -355,6 +357,7 @@
 <span>기록 복사 · 공유</span>
 </button>
 </div>
+<textarea id="share-fallback-text" class="share-fallback-text" hidden readonly spellcheck="false" aria-label="공유용 매매 기록 미리보기"></textarea>
 <div class="res-actions-secondary">
 <button type="button" class="cta-start" id="btn-play-again">이전 기록과 재대결</button>
 </div>
@@ -365,7 +368,7 @@
 </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="./game.js"></script>
+<script type="module" src="./game.js?v=17337985e0cfe10b"></script>
 <script src="/assets/beacon.js" defer></script>
 </body>
 </html>
